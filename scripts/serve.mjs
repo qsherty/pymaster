@@ -55,6 +55,11 @@ server.on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? 'Port ' + port + ' is already in use. Close the earlier local server.' : error.message);
   process.exitCode = 1;
 });
+const stop = () => server.close();
+process.once('SIGINT', stop);
+process.once('SIGTERM', stop);
+if (process.platform === 'win32') process.once('SIGBREAK', stop);
+
 server.listen(port, host, () => {
   console.log('PyMaster ' + address + '  |  Ctrl+C to stop');
   if (process.platform === 'win32' && process.argv.includes('--open') && process.env.PYMASTER_NO_OPEN !== '1') {

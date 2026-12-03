@@ -6,6 +6,10 @@ PyMaster is a local-first Python learning app for turning introductory knowledge
 
 [Українською](README.uk.md) · [Learning path](docs/learning-path.md) · [Architecture](docs/architecture.md)
 
+[**Download PyMaster for Windows**](https://github.com/qsherty/pymaster/releases/download/v1.0.1/PyMaster-Windows-x64.zip)
+
+Download the portable Windows x64 ZIP, extract it, and double-click `Start-PyMaster.cmd`. No additional software installation is required. PyMaster opens in your default browser and works offline.
+
 ![English PyMaster home with the course path and a clean demonstration profile](docs/screenshots/en/01-home.png)
 
 ## Why I built PyMaster
@@ -39,7 +43,7 @@ The interface and curriculum are available in Ukrainian and English. Use **UA / 
 
 ## Getting started on Windows
 
-Install Node.js 22.12 or newer and use a browser with WebAssembly support. In PowerShell:
+To build from source, install Node.js 22.12 or newer and use a browser with WebAssembly support. In PowerShell:
 
 ```powershell
 git clone https://github.com/qsherty/pymaster.git

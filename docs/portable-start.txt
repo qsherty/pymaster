@@ -1,0 +1,25 @@
+PyMaster for Windows x64
+
+1. Extract the entire ZIP into a folder.
+2. Double-click Start-PyMaster.cmd. The app opens in your default browser.
+3. Keep the launcher window open while learning. To stop, press Ctrl+C
+   or close the launcher window.
+
+If your browser does not open, visit http://127.0.0.1:4175/.
+Use the same browser profile and address to keep your existing progress.
+You can export or restore a progress backup in Settings.
+Both languages and all Python exercises work offline.
+License notices are in the licenses folder.
+
+PyMaster для Windows x64
+
+1. Повністю розпакуйте ZIP в окрему папку.
+2. Двічі клацніть Start-PyMaster.cmd. Застосунок відкриється в основному браузері.
+3. Залиште вікно запуску відкритим під час навчання. Для зупинки натисніть
+   Ctrl+C або закрийте вікно запуску.
+
+Якщо браузер не відкрився, перейдіть на http://127.0.0.1:4175/.
+Щоб зберегти свій поступ, користуйтеся тією самою адресою та профілем браузера.
+У налаштуваннях можна експортувати або відновити резервну копію.
+Обидві мови й усі вправи Python працюють офлайн.
+Ліцензії сторонніх компонентів зібрані в папці licenses.

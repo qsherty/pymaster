@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const packagedApp = process.env.PYMASTER_QA_APP_DIR;
 const port = process.env.PYMASTER_QA_PORT ?? '4188';
 const origin = 'http://127.0.0.1:' + port;
 const evidence = join(root, 'test-results', 'localization');
@@ -66,7 +67,14 @@ const en = {
 async function launch() {
   const command = process.platform === 'win32' ? 'cmd.exe' : process.execPath;
   const args = process.platform === 'win32' ? ['/d', '/c', 'Start-PyMaster.cmd'] : ['scripts/serve.mjs'];
-  launcher = spawn(command, args, { env: { ...process.env, ...appOnly }, cwd: root, windowsHide: true });
+  const env = { ...process.env, ...appOnly };
+  if (packagedApp) {
+    assert.equal(process.platform, 'win32');
+    assert.ok(existsSync(join(packagedApp, 'runtime', 'node.exe')));
+    for (const key of Object.keys(env)) if (key.toLowerCase() === 'path') delete env[key];
+    env.Path = join(process.env.SystemRoot, 'System32');
+  }
+  launcher = spawn(command, args, { env, cwd: packagedApp ?? root, windowsHide: true });
   await new Promise((ready, reject) => {
     let output = '';
     const timer = setTimeout(() => reject(new Error('Launcher readiness timeout. ' + output)), 15_000);
@@ -274,6 +282,28 @@ async function lessonSweep(page, labels, canonicalTitles) {
     if (labels === ua) assert.equal(title, canonical.title);
     else assert.doesNotMatch(title, /[\u0400-\u04ff]/u, canonical.id + ': English heading');
     localizedTitles.push(title);
+    if (packagedApp) {
+      const file = canonical.id.slice(1) + '.json';
+      const lesson = await readJSON('content/lessons/' + file);
+      const english = labels === en ? await readJSON('content/en/' + file) : undefined;
+      await button(page, labels.practice).click();
+      assert.equal(await page.locator('.task-list .task-jump').count(), lesson.tasks.length);
+      for (const [ordinal, exercise] of lesson.tasks.entries()) {
+        await task(page, ordinal + 1).click();
+        const expected = english?.exercises[exercise.id].title ?? exercise.title;
+        assert.equal(await showActivity(page).textContent(), expected, exercise.id);
+      }
+      for (const review of lesson.variants) {
+        await page.evaluate(({ lessonId, exerciseId, key }) => {
+          const progress = JSON.parse(localStorage.getItem(key));
+          progress.current = { lesson: lessonId, activity: 'review:' + exerciseId };
+          localStorage.setItem(key, JSON.stringify(progress));
+        }, { lessonId: lesson.id, exerciseId: review.id, key: progressKey });
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        const expected = english?.exercises[review.id].title ?? review.title;
+        assert.equal(await showActivity(page).textContent(), expected, review.id);
+      }
+    }
   }
   assert.equal(new Set(localizedTitles).size, canonicalTitles.length);
 }
@@ -368,6 +398,7 @@ async function checkLegacy(first, outline) {
   await layout(page, 1280, 720);
   await layout(page, 1440, 900);
   mark('All 30 lessons open in each locale across 11 levels and the Ukrainian lesson fits narrow and compact desktop viewports.');
+  if (packagedApp) mark('All 240 scored exercises and 60 review variants open in both languages from the extracted Windows archive.');
   await referenceSearch(page, ua, [['остача', /%|остача/iu], ['append', /append/iu]]);
   await switchHeader(page, en);
   await referenceSearch(page, en, englishQueries);
@@ -516,7 +547,8 @@ try {
     assert.ok(resolve(profile).startsWith(resolve(evidence) + sep));
     await rm(profile, { recursive: true, force: true, maxRetries: 4, retryDelay: 100 });
   }
-  const resultFile = process.argv.includes('--ukrainian-screenshots') ? 'ukrainian-screenshots-results.json' : 'browser-results.json';
+  const resultFile = packagedApp ? 'portable-browser-results.json'
+    : process.argv.includes('--ukrainian-screenshots') ? 'ukrainian-screenshots-results.json' : 'browser-results.json';
   await writeFile(join(evidence, resultFile),
     JSON.stringify({ version, origin, passed, screenshots, browserErrors, offOriginRequests, failure }, null, 2) + '\n');
 }

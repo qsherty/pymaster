@@ -6,6 +6,10 @@ PyMaster — інтерактивний курс для самостійної �
 
 [English](README.md) · [Навчальний шлях](docs/learning-path.md) · [Архітектура](docs/architecture.md)
 
+[**Завантажити PyMaster для Windows**](https://github.com/qsherty/pymaster/releases/download/v1.0.1/PyMaster-Windows-x64.zip)
+
+Завантажте ZIP для Windows x64, розпакуйте його й двічі клацніть `Start-PyMaster.cmd`. Додаткове програмне забезпечення встановлювати не потрібно. PyMaster відкриється в основному браузері й працюватиме офлайн.
+
 ![Головна сторінка PyMaster у демонстраційному профілі](docs/screenshots/home-and-learning-path.png)
 
 ## Навіщо я створив PyMaster
@@ -22,7 +26,7 @@ PyMaster — інтерактивний курс для самостійної �
 
 [Урок із поясненням](docs/screenshots/lesson-and-theory.png) · [Редактор Python](docs/screenshots/python-exercise-editor.png) · [Успішна перевірка](docs/screenshots/successful-assessment.png) · [Виняток Python](docs/screenshots/python-exception.png) · [Довідник](docs/screenshots/searchable-reference.png)
 
-## Запуск у Windows
+## Збирання з вихідного коду у Windows
 
 Встановіть Node.js 22.12 або новіший. У PowerShell виконайте:
 
