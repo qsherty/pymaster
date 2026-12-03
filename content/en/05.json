@@ -1,0 +1,303 @@
+{
+  "title": "Parameters, None, and Side Effects",
+  "summary": "Give parameters useful defaults, use keyword arguments to make calls clearer, and follow the separate effects of printing and returning a value.",
+  "objectives": [
+    "Define a default parameter value and override it with a positional or keyword argument.",
+    "Distinguish console output from the value a function returns.",
+    "Control the separator and ending of print output."
+  ],
+  "reviewed": [
+    "def and return",
+    "Local parameters",
+    "The str, int, and float types"
+  ],
+  "skills": [
+    "Control function parameters and distinguish return values from output"
+  ],
+  "notes": [
+    "A parameter with a default can be omitted when calling the function.",
+    "print writes to the console and returns None.",
+    "sep goes between printed values. end goes after the last one."
+  ],
+  "mentor": {
+    "purpose": "Some arguments are usually the same. A default value avoids repetition, and a keyword argument makes clear what you are changing. Printing to the console is a separate action from calculating a result.",
+    "syntax": "The header `def discount(price, percent=10):` declares one required parameter and a second with a default value. `discount(100)`, `discount(100, 20)`, and `discount(100, percent=20)` are all valid calls. A positional argument supplies a value by position. A keyword argument names its parameter. When these calls use both, the positional arguments go first.",
+    "choice": "Use `return` when the result needs to be available to another expression. Use `print` when you want to show a value to someone. `None` is a real value and the sole instance of NoneType. A function returns it when execution reaches the end without a return, when a bare `return` runs, or when the body explicitly runs `return None`.",
+    "trace": "`print('A', 'B', sep='/', end='!')` puts `/` between the two values and finishes with `!` instead of a newline. The call returns None. A later call to print can continue on the same line.",
+    "repair": "If `def quote(price=10, count):` raises SyntaxError, put the required parameter count before the parameter with the default and update the calls to match. If a variable contains None, check whether the function returned the value you needed."
+  },
+  "examples": [
+    {
+      "title": "A fee with a default value",
+      "trace": [
+        "The first call uses the default fee of 5. The second supplies fee=0.",
+        "The outer print puts \" / \" between the two return values."
+      ]
+    },
+    {
+      "title": "Printing and returning",
+      "trace": [
+        "tag prints A followed by : and leaves the cursor on the same line.",
+        "The function reaches the end and returns None. The next print displays None after the colon."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Parameter With a Default Value",
+      "types": "The call supplies required. If it omits optional, that parameter receives value.",
+      "mutation": "Number and string defaults are immutable.",
+      "applies": "Inside a function definition.",
+      "keywords": [
+        "default value",
+        "optional parameter",
+        "function definition"
+      ]
+    },
+    {
+      "name": "Keyword Argument",
+      "types": "The value must have a type the function can use.",
+      "mutation": "Naming an argument does not change its value.",
+      "applies": "At a function call site.",
+      "keywords": [
+        "keyword argument",
+        "pass by name",
+        "argument"
+      ],
+      "nonexample": "discount(percent=20, 100)"
+    },
+    {
+      "name": "print",
+      "types": "Accepts objects in values and strings in sep and end. Returns None.",
+      "mutation": "Writes text to standard output.",
+      "applies": "A built-in function for console output.",
+      "keywords": [
+        "separator",
+        "no newline",
+        "print"
+      ]
+    },
+    {
+      "name": "None",
+      "types": "The only value of type NoneType.",
+      "mutation": "The value is immutable.",
+      "applies": "Representing the absence of a result.",
+      "keywords": [
+        "no result",
+        "return",
+        "NoneType"
+      ]
+    }
+  ],
+  "id": "L05",
+  "exercises": {
+    "L05-E01": {
+      "title": "Two effects of one call",
+      "prompt": "Write the exact output.\n\ndef mark(value):\n    print(value, end='|')\n\nresult = mark(6)\nprint(result)",
+      "examples": [],
+      "hints": [
+        "Track the console and the variable separately.",
+        "The next output continues on the same line.",
+        "The implicit return value has type NoneType.",
+        "Start with the number and |, then write the displayed form of result."
+      ],
+      "feedback": {
+        "pass": "You accounted for the output and the implicit return value.",
+        "fail": "Check what mark prints and which value gets assigned to result."
+      },
+      "explanation": "mark prints 6| and returns None. The last print displays None immediately after the separator."
+    },
+    "L05-E02": {
+      "title": "Pass a keyword argument",
+      "prompt": "The function `fare(distance, rate=4)` and the variable `distance` are available. Write a call expression that passes the value of `promo_rate` as the keyword argument `rate`.",
+      "examples": [],
+      "hints": [
+        "Use the parameter name even though you know its position.",
+        "Pass distance and the variable holding the rate.",
+        "Put the parameter name rate on the left of = and the provided variable on the right.",
+        "fare(distance, rate=…)"
+      ],
+      "feedback": {
+        "pass": "The call passes promo_rate as the rate argument, including when it is zero.",
+        "fail": "Check that the keyword is rate and the supplied value comes from promo_rate."
+      },
+      "explanation": "In rate=promo_rate, rate identifies the parameter and promo_rate supplies its current value.",
+      "caseNames": [
+        "Promotional rate",
+        "Zero rate"
+      ]
+    },
+    "L05-E03": {
+      "title": "Check the call syntax",
+      "prompt": "For `def label(text, prefix='ID'):`, choose the valid call that supplies prefix by name.",
+      "examples": [],
+      "hints": [
+        "The positional argument goes before the keyword argument.",
+        "Pass text first.",
+        "Use one equals sign to name the parameter in the call.",
+        "The correct option has '123' before the explicit prefix argument."
+      ],
+      "feedback": {
+        "pass": "The call passes the text positionally and supplies the prefix by name.",
+        "fail": "Check the placement and syntax of the keyword argument."
+      },
+      "explanation": "label passes the first argument to text and assigns the supplied keyword value to prefix.",
+      "options": [
+        "label(prefix='REF', '123')",
+        "label('123', 'REF')",
+        "label('123', prefix='REF')",
+        "label('123', prefix=='REF')"
+      ]
+    },
+    "L05-E04": {
+      "title": "Apply a default discount",
+      "prompt": "Write `discount(price, percent=10)`. Return the price after subtracting the given percentage. The checks include calls that omit percent and calls that supply it.",
+      "examples": [
+        "discount(100) → 90",
+        "discount(100, percent=20) → 80"
+      ],
+      "hints": [
+        "The discount is a fraction of the price.",
+        "Convert the percentage into a fraction of 100.",
+        "Put percent=10 in the header and use return for the calculated value.",
+        "def discount(price, percent=10):\n    return price - …"
+      ],
+      "feedback": {
+        "pass": "Both the default discount and explicitly supplied values work.",
+        "fail": "Use the current percent even when it is explicitly set to zero."
+      },
+      "explanation": "The default supplies 10 when the call omits percent. The body uses the actual parameter value in each call.",
+      "caseNames": [
+        "Default percentage",
+        "Explicit percentage",
+        "Zero price",
+        "Explicit zero percentage",
+        "Fractional price"
+      ]
+    },
+    "L05-E05": {
+      "title": "Print a receipt without a newline",
+      "prompt": "Write `receipt(item, count, ending='!')`. Print the item and quantity separated by ` × `, finish the output with ending, and return None. No extra characters may appear after ending.",
+      "examples": [],
+      "hints": [
+        "The required side effect is exact console output.",
+        "One print call can receive two values and the formatting arguments.",
+        "Pass sep and end by name.",
+        "def receipt(item, count, ending='!'):\n    print(item, count, sep=…, end=…)"
+      ],
+      "feedback": {
+        "pass": "The output includes the exact separator and ending, and the function returns None.",
+        "fail": "Check that no newline follows ending unless it is part of ending itself."
+      },
+      "explanation": "sep separates item from count. end uses the supplied ending. Reaching the end of the function returns None.",
+      "caseNames": [
+        "Default ending",
+        "Custom ending"
+      ]
+    },
+    "L05-E06": {
+      "title": "Make the total available to other code",
+      "prompt": "Fix `with_fee(total, fee=5)` so callers can use its result in other calculations. The result is total plus fee. Leave the console output empty.",
+      "examples": [],
+      "hints": [
+        "Change where the calculated sum goes.",
+        "Keep the function header. Change the action in the body.",
+        "return passes the value back to the caller.",
+        "def with_fee(total, fee=5):\n    return …"
+      ],
+      "feedback": {
+        "pass": "The sum is available to the caller, and no text is printed.",
+        "fail": "Use return instead of printing the sum."
+      },
+      "explanation": "The return statement sends total + fee back directly. The same body works with the default or a supplied fee.",
+      "caseNames": [
+        "Default fee",
+        "Explicit fee",
+        "Zero values"
+      ]
+    },
+    "L05-E07": {
+      "title": "Choose a separator and ending",
+      "prompt": "Write a single call to print that displays `left` and `right` separated by `:` and ends with `;`. Do not print a newline.",
+      "examples": [],
+      "hints": [
+        "Treat the middle separator and the ending separately.",
+        "Pass the two objects as positional arguments.",
+        "Use sep for the middle and end for the last character.",
+        "print(left, right, sep=…, end=…)"
+      ],
+      "feedback": {
+        "pass": "The separator appears between the values and the ending appears once.",
+        "fail": "Check which argument formats the gap and which controls the final characters."
+      },
+      "explanation": "print accepts objects of different types. sep and end control how their text is joined and finished.",
+      "caseNames": [
+        "Letters",
+        "Mixed types"
+      ]
+    },
+    "L05-E08": {
+      "title": "Calculate the unpaid balance",
+      "prompt": "Write `balance(price, deposit=0)` to return the unpaid part of the price. The deposit is guaranteed to be no greater than the price.",
+      "examples": [],
+      "hints": [
+        "The deposit reduces the balance.",
+        "Specify the default in the function header.",
+        "Return price minus deposit.",
+        "def balance(price, deposit=0):\n    return …"
+      ],
+      "feedback": {
+        "pass": "The function handles no deposit, partial payment, and full payment.",
+        "fail": "The balance is what remains after subtracting the deposit."
+      },
+      "explanation": "A default of zero leaves the whole price unpaid. Subtracting a full deposit gives zero.",
+      "caseNames": [
+        "No deposit",
+        "Partial payment",
+        "Paid in full"
+      ]
+    },
+    "L05-R01": {
+      "title": "Specify rounding precision by name",
+      "prompt": "The number `reading` and the number of digits `places` are available. Write a call to the provided function `rounded(value, digits=0)` that supplies digits by name.",
+      "examples": [],
+      "hints": [
+        "Use the parameter name from the definition, even though the variable has a different name.",
+        "The names on either side of = have separate roles.",
+        "Put digits on the left and places on the right.",
+        "rounded(reading, digits=…)"
+      ],
+      "feedback": {
+        "pass": "The call uses the supplied precision as a keyword argument.",
+        "fail": "Match the keyword name to the function definition."
+      },
+      "explanation": "digits names the parameter, and places supplies the value it receives.",
+      "caseNames": [
+        "One decimal place",
+        "Two decimal places"
+      ]
+    },
+    "L05-R02": {
+      "title": "Calculate rental charges",
+      "prompt": "Define `rental(days, daily_rate=12)`. Return the charge for the rental days plus a fixed fee of 5. Apply that fee even when the number of days is zero.",
+      "examples": [],
+      "hints": [
+        "Distinguish the charge per day from the fixed fee.",
+        "Add the fixed fee once after multiplying.",
+        "Put the default daily rate in the header.",
+        "def rental(days, daily_rate=12):\n    return … + 5"
+      ],
+      "feedback": {
+        "pass": "The daily charge varies with the supplied rate, and the fixed fee is always included.",
+        "fail": "Keep the fee outside the multiplication."
+      },
+      "explanation": "The product covers the rental days. Adding 5 afterward applies the fee even when the product is zero.",
+      "caseNames": [
+        "Default rate",
+        "Explicit rate",
+        "Fixed fee only",
+        "Zero daily rate"
+      ]
+    }
+  }
+}

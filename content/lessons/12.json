@@ -1,0 +1,956 @@
+{
+  "duration": 55,
+  "id": "L12",
+  "level": 4,
+  "title": "Функції та методи списків",
+  "prerequisites": [
+    "L11"
+  ],
+  "introduced": [
+    "append()",
+    "pop()",
+    "index()",
+    "in",
+    "len()",
+    "sorted()",
+    "sum()",
+    "min()",
+    "max()"
+  ],
+  "reviewed": [
+    "Від’ємні індекси, зміна списку, функція та повернене значення."
+  ],
+  "objectives": [
+    "Відрізнити метод зі зміною списку від функції, яка повертає результат.",
+    "Безпечно шукати перше входження та вилучати останній елемент.",
+    "Зібрати впорядковану копію, кількість і підсумки чисел."
+  ],
+  "mentor": {
+    "purpose": "Список знає, як додати до себе запис або вилучити його. Деякі типові операції доступні як функції для багатьох типів. У звіті іноді важливо зберегти вихідний порядок, а під час редагування — цілеспрямовано змінити той самий список.",
+    "syntax": "data.append(value) викликає метод на списку data, додає один елемент наприкінці й повертає None. data.pop() вилучає останній елемент і повертає його. За потреби передай позицію в data.pop(index). value in data повертає True або False. data.index(value) повертає позицію першого рівного значення. Функції len(data), sum(data), min(data), max(data) та sorted(data) приймають список як аргумент.",
+    "choice": "Для перевірки наявності обирай in. Для позиції спершу перевір наявність, а потім викликай index. Для нового списку в порядку зростання викликай sorted. Для підсумку чисел потрібен sum, для кількості — len, для меж — min і max. Перед min, max або pop перевір, що список має елементи.",
+    "trace": "Почни з cart = [\"яблука\"]. Виклик cart.append(\"чай\") змінює cart на [\"яблука\", \"чай\"], повертаючи None. removed = cart.pop() зберігає \"чай\" у removed, а у cart знову лишаються [\"яблука\"]. Якщо передати cart у sorted(cart), отримаєш новий зовнішній список.",
+    "repair": "У cart = cart.append(\"чай\") права частина спершу змінює наявний список, після чого присвоєння зв’язує cart із None. Залиш cart.append(\"чай\") окремою командою. Якщо index шукає відсутнє значення, виникає ValueError. Якщо pop отримує порожній список або позицію поза межами, виникає IndexError."
+  },
+  "examples": [
+    {
+      "title": "Видима зміна і повернення",
+      "code": "cart = [\"яблука\"]\nadded = cart.append(\"чай\")\nremoved = cart.pop()\nprint(added, removed)\nprint(cart)",
+      "trace": [
+        "append додав товар та повернув None.",
+        "pop отримав і вилучив останній товар.",
+        "У списку лишився перший товар."
+      ],
+      "expect": {
+        "stdout": "None чай\n['яблука']\n"
+      }
+    },
+    {
+      "title": "Копія і підсумки",
+      "code": "speeds = [12, 4, 8]\nprint(sorted(speeds))\nprint(speeds)\nprint(len(speeds), sum(speeds), min(speeds), max(speeds))",
+      "trace": [
+        "sorted створює новий зовнішній список.",
+        "Перевірка speeds показує початковий порядок.",
+        "Чотири функції повертають кількість, суму, мінімум та максимум."
+      ],
+      "expect": {
+        "stdout": "[4, 8, 12]\n[12, 4, 8]\n3 24 4 12\n"
+      }
+    },
+    {
+      "title": "Перше входження",
+      "code": "codes = [\"B\", \"A\", \"B\"]\nprint(\"B\" in codes, codes.index(\"B\"))\nprint(\"X\" in codes)",
+      "trace": [
+        "Перевірка in визначає наявність.",
+        "index повертає 0, позицію першого \"B\".",
+        "Для відсутнього \"X\" безпечна перевірка in дає False."
+      ],
+      "expect": {
+        "stdout": "True 0\nFalse\n"
+      }
+    },
+    {
+      "title": "Пошук відсутнього значення",
+      "code": "print([\"чай\"].index(\"кава\"))",
+      "trace": [
+        "index намагається знайти рівне значення.",
+        "У списку лише \"чай\", тому виникає ValueError."
+      ],
+      "expect": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "title": "Вилучення з порожнього списку",
+      "code": "cart = []\ncart.pop()",
+      "trace": [
+        "У списку немає останньої позиції.",
+        "pop повідомляє IndexError."
+      ],
+      "expect": {
+        "error": "IndexError"
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "list.append()",
+      "signature": "data.append(value)",
+      "types": "list і довільне значення; повертає None.",
+      "mutation": "Додає один елемент у наявний список.",
+      "applies": "Поповнення в кінці",
+      "keywords": [
+        "додати",
+        "наприкінці",
+        "append"
+      ],
+      "example": "items = [1]\nitems.append(2)\nprint(items)",
+      "nonexample": "items = items.append(2) зв’язує items із None."
+    },
+    {
+      "name": "list.pop()",
+      "signature": "data.pop([position])",
+      "types": "list і необов’язкова ціла позиція; повертає вилучений елемент.",
+      "mutation": "Вилучає елемент із наявного списку.",
+      "applies": "Вилучення останнього або заданого",
+      "keywords": [
+        "видалити",
+        "забрати",
+        "pop"
+      ],
+      "example": "items = [1, 2]\nprint(items.pop())",
+      "nonexample": "[].pop() дає IndexError."
+    },
+    {
+      "name": "list.index()",
+      "signature": "data.index(value)",
+      "types": "list і шукане значення; повертає int.",
+      "mutation": "Список зберігається.",
+      "applies": "Позиція першого рівного елемента",
+      "keywords": [
+        "знайти",
+        "перше входження",
+        "позиція"
+      ],
+      "example": "print([4, 1, 4].index(4))",
+      "nonexample": "[4, 1].index(8) дає ValueError."
+    },
+    {
+      "name": "in",
+      "signature": "value in data",
+      "types": "Елемент і list; повертає bool.",
+      "mutation": "Зберігає дані.",
+      "applies": "Перевірка наявності",
+      "keywords": [
+        "належить",
+        "є",
+        "містить",
+        "membership"
+      ],
+      "example": "print(\"A\" in [\"B\", \"A\"])",
+      "nonexample": "in повертає True, а не позицію."
+    },
+    {
+      "name": "len()",
+      "signature": "len(data)",
+      "types": "list; повертає int.",
+      "mutation": "Зберігає дані.",
+      "applies": "Кількість елементів",
+      "keywords": [
+        "довжина",
+        "кількість"
+      ],
+      "example": "print(len([5, 5]))",
+      "nonexample": "len([5, 5]) повертає 2."
+    },
+    {
+      "name": "sorted()",
+      "signature": "sorted(data)",
+      "types": "list порівнюваних елементів; повертає list.",
+      "mutation": "Новий зовнішній список, вихідний порядок зберігається.",
+      "applies": "Впорядкувати копію",
+      "keywords": [
+        "сортування",
+        "порядок",
+        "копія"
+      ],
+      "example": "print(sorted([4, 1, 2]))",
+      "nonexample": "sorted([1, \"2\"]) дає TypeError."
+    },
+    {
+      "name": "sum()",
+      "signature": "sum(data)",
+      "types": "list чисел; повертає число.",
+      "mutation": "Зберігає дані.",
+      "applies": "Сума значень",
+      "keywords": [
+        "підсумок",
+        "загалом",
+        "сума"
+      ],
+      "example": "print(sum([4, 1, 2]))",
+      "nonexample": "sum([]) повертає 0."
+    },
+    {
+      "name": "min()",
+      "signature": "min(data)",
+      "types": "Непорожній list порівнюваних значень; повертає елемент.",
+      "mutation": "Зберігає дані.",
+      "applies": "Найменший елемент",
+      "keywords": [
+        "мінімум",
+        "нижня межа"
+      ],
+      "example": "print(min([7, -2, 4]))",
+      "nonexample": "min([]) дає ValueError."
+    },
+    {
+      "name": "max()",
+      "signature": "max(data)",
+      "types": "Непорожній list порівнюваних значень; повертає елемент.",
+      "mutation": "Зберігає дані.",
+      "applies": "Найбільший елемент",
+      "keywords": [
+        "максимум",
+        "верхня межа"
+      ],
+      "example": "print(max([7, -2, 4]))",
+      "nonexample": "max([]) дає ValueError."
+    }
+  ],
+  "notes": [
+    "Дія методу та його повернене значення — окремі речі.",
+    "Перевіркою in можна запобігти ValueError при пошуку index.",
+    "Для впорядкованої копії збережи результат sorted в окремому імені."
+  ],
+  "summary": "Ти вмієш обирати між зміною списку, пошуком, сортуванням копії та розрахунком підсумків.",
+  "project": {
+    "title": "Список покупок",
+    "length": "6–12 рядків",
+    "prompt": "Підготуй список із двох товарів. Додай третій, скасуй останнє додавання через метод списку і покажи назву вилученого товару. Перевір наявність «чай» перед пошуком його позиції та покажи відсортовану копію.",
+    "checks": [
+      "Для [\"сіль\", \"чай\"] після додавання і вилучення «яблуко» початкові товари зберігають свій порядок.",
+      "Скасування повертає «яблуко».",
+      "Для списку без чаю немає ValueError."
+    ]
+  },
+  "skills": [
+    {
+      "id": "L12.practice",
+      "label": "Пошук, зміна та підсумки списку"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "L12-E01",
+      "title": "Що повертає зміна",
+      "prompt": "Запиши обидва рядки.\n\ncart = [2, 5]\nadded = cart.append(7)\nremoved = cart.pop()\nprint(added, removed)\nprint(cart)",
+      "format": "prediction",
+      "family": "edit",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "Записуй None саме так, як його показує Python."
+      ],
+      "grade": {
+        "kind": "trace",
+        "answer": "None 7\n[2, 5]"
+      },
+      "hints": [
+        "Відстежуй стан і результат окремо.",
+        "append додає 7, але повертає None.",
+        "pop повертає вилучений елемент.",
+        "Перший рядок: None 7."
+      ],
+      "feedback": {
+        "pass": "Повернення методів і кінцевий стан збігаються.",
+        "fail": "Перевір, де саме число 7 лишається після pop."
+      }
+    },
+    {
+      "id": "L12-E02",
+      "title": "Впорядкована копія",
+      "prompt": "Який вираз дає усі елементи data у новому списку за зростанням?",
+      "format": "choice",
+      "family": "reports",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "Для [3, 1, 2] потрібні всі три значення."
+      ],
+      "grade": {
+        "kind": "choice",
+        "options": [
+          "min(data)",
+          "sum(data)",
+          "data[-1]",
+          "sorted(data)"
+        ],
+        "answer": 3
+      },
+      "hints": [
+        "Потрібно зберегти три значення.",
+        "min і sum повертають одне число.",
+        "Функція впорядкування створює список.",
+        "Шукай виклик sorted."
+      ],
+      "feedback": {
+        "pass": "sorted створює впорядкований список.",
+        "fail": "Зверни увагу на тип результату кожного варіанта."
+      }
+    },
+    {
+      "id": "L12-E03",
+      "title": "Чи є запис",
+      "prompt": "Дано name і guests. Запиши один вираз, який повертає True лише тоді, коли name є одним з елементів guests.",
+      "format": "recall",
+      "family": "search",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "Для name = \"Богдан\", guests = [\"Ада\", \"Богдан\"] очікуємо True."
+      ],
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Гість є",
+            "setup": "name = \"Богдан\"\nguests = [\"Ада\", \"Богдан\"]",
+            "expected": true
+          },
+          {
+            "name": "Інше ім’я",
+            "setup": "name = \"Ада\"\nguests = [\"Ада Л.\"]",
+            "expected": false
+          },
+          {
+            "name": "Порожній список",
+            "setup": "name = \"Ада\"\nguests = []",
+            "expected": false
+          }
+        ]
+      },
+      "hints": [
+        "Потрібна відповідь так або ні.",
+        "Ліворуч постав шуканий елемент.",
+        "Скористайся оператором in.",
+        "name ___ guests"
+      ],
+      "feedback": {
+        "pass": "Вираз перевіряє рівність із цілим елементом, включно з порожнім списком.",
+        "fail": "Перевір порядок операндів in."
+      }
+    },
+    {
+      "id": "L12-E04",
+      "title": "Полагодь додавання до каталогу",
+      "prompt": "Дано catalog і label. Виправ код, щоб початковий список змінився та лишився доступним як catalog. Один label треба додати наприкінці.",
+      "format": "code",
+      "family": "edit",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "catalog = catalog.append(label)",
+      "examples": [
+        "Для [\"учора\"] і \"сьогодні\" очікуємо [\"учора\", \"сьогодні\"]."
+      ],
+      "grade": {
+        "kind": "state",
+        "cases": [
+          {
+            "name": "Непорожній каталог",
+            "setup": "catalog = [\"учора\"]\nalias = catalog\nlabel = \"сьогодні\"",
+            "state": {
+              "catalog": [
+                "учора",
+                "сьогодні"
+              ],
+              "alias": [
+                "учора",
+                "сьогодні"
+              ]
+            }
+          },
+          {
+            "name": "Порожній каталог",
+            "setup": "catalog = []\nalias = catalog\nlabel = 4",
+            "state": {
+              "catalog": [
+                4
+              ],
+              "alias": [
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Метод сам змінює список.",
+        "Подивись, що повертає append.",
+        "Щоб ім’я зберегло зв’язок зі списком, не присвоюй результат виклику.",
+        "catalog.append(___)"
+      ],
+      "feedback": {
+        "pass": "Ім’я catalog і друге посилання бачать доданий елемент.",
+        "fail": "Якщо catalog стає None, прибери присвоєння результату append."
+      }
+    },
+    {
+      "id": "L12-E05",
+      "title": "Скасувати останню заявку",
+      "prompt": "Напиши undo(requests). Вилучи останній елемент з початкового списку і поверни його. Для [] поверни None і збережи список.",
+      "format": "code",
+      "family": "edit",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "undo([\"А\", \"Б\"]) → \"Б\", requests змінюється на [\"А\"]."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Кілька заявок",
+            "args": [
+              [
+                "А",
+                "Б"
+              ]
+            ],
+            "expected": "Б",
+            "state": {
+              "$args": [
+                [
+                  "А"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Єдина заявка",
+            "args": [
+              [
+                0
+              ]
+            ],
+            "expected": 0,
+            "state": {
+              "$args": [
+                []
+              ]
+            }
+          },
+          {
+            "name": "Жодної",
+            "args": [
+              []
+            ],
+            "expected": null,
+            "state": {
+              "$args": [
+                []
+              ]
+            }
+          }
+        ],
+        "entry": "undo"
+      },
+      "hints": [
+        "Розглянь порожній список до вилучення.",
+        "Для непорожнього потрібне вилучення праворуч.",
+        "pop і видаляє, і повертає елемент.",
+        "if len(requests) == 0:\n    return None\nreturn requests.___()"
+      ],
+      "feedback": {
+        "pass": "Повернено саме вилучене значення, а порожній випадок безпечний.",
+        "fail": "Перевір і повернене значення, і список після виклику."
+      }
+    },
+    {
+      "id": "L12-E06",
+      "title": "Підсумок температур",
+      "prompt": "Напиши readings_summary(values). Для непорожнього списку поверни список [кількість, сума, мінімум, максимум]. Для [] поверни [0, 0, None, None].",
+      "format": "code",
+      "family": "reports",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "readings_summary([7, -2, 3]) → [3, 8, -2, 7]."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Різні показники",
+            "args": [
+              [
+                7,
+                -2,
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              8,
+              -2,
+              7
+            ]
+          },
+          {
+            "name": "Один нуль",
+            "args": [
+              [
+                0
+              ]
+            ],
+            "expected": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Порожньо",
+            "args": [
+              []
+            ],
+            "expected": [
+              0,
+              0,
+              null,
+              null
+            ]
+          }
+        ],
+        "entry": "readings_summary"
+      },
+      "hints": [
+        "У відповіді чотири позиції.",
+        "Кількість потрібно відрізняти від суми.",
+        "За нульової довжини не викликай min і max.",
+        "return [len(values), ___(values), ___(values), ___(values)]"
+      ],
+      "feedback": {
+        "pass": "Звіт правильно обробляє числа, нуль як єдиний показник і порожній випадок.",
+        "fail": "Відсутність даних і список із нулем вимагають різних відповідей."
+      }
+    },
+    {
+      "id": "L12-E07",
+      "title": "Пошук першої позначки",
+      "prompt": "Напиши first_position(labels, target). Поверни індекс першого target. Якщо його немає, поверни -1. labels — список рядків.",
+      "format": "code",
+      "family": "search",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "first_position([\"x\", \"y\", \"x\"], \"x\") → 0."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Є повтор",
+            "args": [
+              [
+                "x",
+                "y",
+                "x"
+              ],
+              "x"
+            ],
+            "expected": 0
+          },
+          {
+            "name": "Є другий",
+            "args": [
+              [
+                "x",
+                "z"
+              ],
+              "z"
+            ],
+            "expected": 1
+          },
+          {
+            "name": "Немає",
+            "args": [
+              [
+                "x"
+              ],
+              "z"
+            ],
+            "expected": -1
+          },
+          {
+            "name": "Порожній список",
+            "args": [
+              [],
+              "x"
+            ],
+            "expected": -1
+          }
+        ],
+        "entry": "first_position"
+      },
+      "hints": [
+        "Відсутність перевіряй окремо.",
+        "Спочатку скористайся in.",
+        "index автоматично знайде перший збіг.",
+        "if target in labels:\n    return labels.___(target)"
+      ],
+      "feedback": {
+        "pass": "Перший збіг і відсутнє значення мають різні результати без помилки.",
+        "fail": "Якщо виникає ValueError, перевір запобіжну умову перед index."
+      }
+    },
+    {
+      "id": "L12-E08",
+      "title": "Список тарифів для друку",
+      "prompt": "Дано costs. Збережи відсортовану копію в ordered і суму вихідних даних у total. Залиши costs без змін.",
+      "format": "code",
+      "family": "reports",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "[6, 1, 5] → ordered = [1, 5, 6], total = 12."
+      ],
+      "grade": {
+        "kind": "state",
+        "cases": [
+          {
+            "name": "Різний порядок",
+            "setup": "costs = [6, 1, 5]",
+            "state": {
+              "costs": [
+                6,
+                1,
+                5
+              ],
+              "ordered": [
+                1,
+                5,
+                6
+              ],
+              "total": 12
+            }
+          },
+          {
+            "name": "Повтори та нуль",
+            "setup": "costs = [2, 0, 2]",
+            "state": {
+              "costs": [
+                2,
+                0,
+                2
+              ],
+              "ordered": [
+                0,
+                2,
+                2
+              ],
+              "total": 4
+            }
+          },
+          {
+            "name": "Порожній список",
+            "setup": "costs = []",
+            "state": {
+              "costs": [],
+              "ordered": [],
+              "total": 0
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Потрібні окремі імена для двох результатів.",
+        "Функція сортування повертає копію.",
+        "Сума для [] дорівнює нулю.",
+        "ordered = ___(costs)\ntotal = ___(costs)"
+      ],
+      "feedback": {
+        "pass": "Підсумок і впорядкування отримано без зміни вихідного порядку.",
+        "fail": "Не замінюй costs відсортованим результатом."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "L12-R01",
+      "title": "Повернути запис у кінець черги",
+      "prompt": "Напиши put_back(tasks). Для списку з принаймні двох елементів вилучи перший, додай його в кінець цього ж списку й поверни його. Якщо елемент один або жодного, поверни None без зміни списку.",
+      "format": "code",
+      "family": "edit",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "put_back([\"а\", \"б\", \"в\"]) → \"а\", список стає [\"б\", \"в\", \"а\"]."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Звичайна черга",
+            "args": [
+              [
+                "а",
+                "б",
+                "в"
+              ]
+            ],
+            "expected": "а",
+            "state": {
+              "$args": [
+                [
+                  "б",
+                  "в",
+                  "а"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Два записи",
+            "args": [
+              [
+                0,
+                4
+              ]
+            ],
+            "expected": 0,
+            "state": {
+              "$args": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Один запис",
+            "args": [
+              [
+                3
+              ]
+            ],
+            "expected": null,
+            "state": {
+              "$args": [
+                [
+                  3
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Порожньо",
+            "args": [
+              []
+            ],
+            "expected": null,
+            "state": {
+              "$args": [
+                []
+              ]
+            }
+          }
+        ],
+        "entry": "put_back"
+      },
+      "hints": [
+        "Перевір кількість перед зміною.",
+        "Вилучення за позицією 0 дає перший елемент.",
+        "Збережи повернення pop і передай у append.",
+        "first = tasks.pop(___)\ntasks.append(___)\nreturn first"
+      ],
+      "feedback": {
+        "pass": "Перша задача переміщується в кінець за збереження інших позицій.",
+        "fail": "pop без аргументу бере останній елемент. Тут потрібна позиція 0."
+      }
+    },
+    {
+      "id": "L12-R02",
+      "title": "Додати назву один раз",
+      "prompt": "Напиши add_unique(names, new_name). Якщо значення вже є, залиш список без змін і поверни False. Інакше додай у кінець і поверни True.",
+      "format": "code",
+      "family": "search",
+      "skills": [
+        "L12.practice"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "starter": "",
+      "examples": [
+        "add_unique([\"Оля\"], \"Іра\") → True і список [\"Оля\", \"Іра\"]."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Нова назва",
+            "args": [
+              [
+                "Оля"
+              ],
+              "Іра"
+            ],
+            "expected": true,
+            "state": {
+              "$args": [
+                [
+                  "Оля",
+                  "Іра"
+                ],
+                "Іра"
+              ]
+            }
+          },
+          {
+            "name": "Наявна назва",
+            "args": [
+              [
+                "Оля",
+                "Іра"
+              ],
+              "Оля"
+            ],
+            "expected": false,
+            "state": {
+              "$args": [
+                [
+                  "Оля",
+                  "Іра"
+                ],
+                "Оля"
+              ]
+            }
+          },
+          {
+            "name": "Перший запис",
+            "args": [
+              [],
+              "Оля"
+            ],
+            "expected": true,
+            "state": {
+              "$args": [
+                [
+                  "Оля"
+                ],
+                "Оля"
+              ]
+            }
+          }
+        ],
+        "entry": "add_unique"
+      },
+      "hints": [
+        "Відділи пошук від зміни.",
+        "Якщо значення є, поверни відповідь до append.",
+        "Якщо значення відсутнє, append потрібен один раз.",
+        "if new_name in names:\n    return False\nnames.append(___)"
+      ],
+      "feedback": {
+        "pass": "Список поповнюється лише новими значеннями.",
+        "fail": "Повернене значення append дорівнює None. Поверни власну булеву відповідь."
+      }
+    }
+  ],
+  "checkpoint": [
+    "L12-E03",
+    "L12-E04",
+    "L12-E05",
+    "L12-E06",
+    "L12-E07"
+  ],
+  "solutions": {
+    "L12-E01": {
+      "answer": "None 7\n[2, 5]",
+      "explanation": "added дорівнює None, removed дорівнює 7, а cart знову має [2, 5]."
+    },
+    "L12-E02": {
+      "answer": 3,
+      "explanation": "sorted(data) повертає список, а решта варіантів дають одне значення."
+    },
+    "L12-E03": {
+      "answer": "name in guests",
+      "explanation": "Оператор in порівнює name з елементами списку guests."
+    },
+    "L12-E04": {
+      "answer": "catalog.append(label)",
+      "explanation": "Окремий виклик append змінює список. Його None ніде не зберігається."
+    },
+    "L12-E05": {
+      "answer": "def undo(requests):\n    if len(requests) == 0:\n        return None\n    return requests.pop()",
+      "explanation": "pop() працює без явного індексу і повертає те, що вилучив."
+    },
+    "L12-E06": {
+      "answer": "def readings_summary(values):\n    if len(values) == 0:\n        return [0, 0, None, None]\n    return [len(values), sum(values), min(values), max(values)]",
+      "explanation": "Для непорожнього списку кожну позицію звіту обчислює окрема функція."
+    },
+    "L12-E07": {
+      "answer": "def first_position(labels, target):\n    if target in labels:\n        return labels.index(target)\n    return -1",
+      "explanation": "in робить гілку з index безпечною. Python відлічує знайдену позицію з нуля."
+    },
+    "L12-E08": {
+      "answer": "ordered = sorted(costs)\ntotal = sum(costs)",
+      "explanation": "sorted і sum повертають незалежні результати, які зберігаються під двома іменами."
+    },
+    "L12-R01": {
+      "answer": "def put_back(tasks):\n    if len(tasks) < 2:\n        return None\n    first = tasks.pop(0)\n    tasks.append(first)\n    return first",
+      "explanation": "Спочатку pop(0) прибирає голову черги, після чого append додає те саме значення в кінець."
+    },
+    "L12-R02": {
+      "answer": "def add_unique(names, new_name):\n    if new_name in names:\n        return False\n    names.append(new_name)\n    return True",
+      "explanation": "Перевірка in зупиняє дублікати, а True і False описують, чи змінився список."
+    }
+  }
+}

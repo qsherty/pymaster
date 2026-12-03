@@ -1,0 +1,315 @@
+{
+  "title": "while and list comprehensions",
+  "summary": "Write the termination condition in words and in Python. Then decide whether you need a sequence of steps or a single expression that returns a list.",
+  "id": "L18",
+  "objectives": [
+    "Choose while when repetition depends on a changing state.",
+    "Show which step brings the loop closer to termination.",
+    "Compose a list comprehension for simple filtering and transformation."
+  ],
+  "reviewed": [
+    "for and range",
+    "append",
+    "counter, accumulator, if condition"
+  ],
+  "notes": [
+    "while first checks the condition, so it may have zero iterations.",
+    "Find the variable that on each step brings the loop closer to termination.",
+    "In a list comprehension, read from right to left: source, check if, then compute the expression on the left."
+  ],
+  "skills": [
+    "Condition and loop termination in while",
+    "Filtering and transformation in a list comprehension"
+  ],
+  "mentor": {
+    "purpose": "When you want to add steps until a stock is exhausted, and the condition is known in advance, while is appropriate. The number of steps depends on the data. When you already have a list and want to get a new list of simple values, use a list comprehension to filter and transform.",
+    "syntax": "`while condition:` checks the condition before the first and every subsequent step. A false condition immediately skips the body. A list comprehension has the form `[expression for item in source if condition]`. The if part can be omitted. For each item, Python first checks the condition, then computes the expression only for accepted elements.",
+    "choice": "Use for with a fixed sequence. Use while for a process that continues as long as a changing state satisfies a condition. The equivalent of a list comprehension is: create an empty list, iterate over the source, check the condition, and append the result. If multiple actions are needed, or if you need explanatory variables or different branches, a regular loop is easier to read.",
+    "trace": "In «while stock > 0» with stock = 5 and subtracting 2, the sequence of states is: 5 → 3 → 1 → −1. The body executes three times; zero iterations are not required for termination. In `[n * n for n in [5, 2, 4] if n % 2 == 0]`, the first number is discarded, 2 gives 4, and 4 gives 16. The order of accepted elements is preserved.",
+    "repair": "If in `while stock > 0:` stock it is always positive and never changes, the condition will never become False. Check the update rule on the first and next steps. In the list comprehension, make sure the filter is based on the property of the input element. For example, if you need the square of a negative number, check n < 0, not n * n < 0."
+  },
+  "examples": [
+    {
+      "title": "Steps to close the debt",
+      "trace": [
+        "Before the first step, remaining equals 5.",
+        "After three subtractions, we get −1.",
+        "The condition became False, so the counter remains 3."
+      ]
+    },
+    {
+      "title": "Two records of one selection",
+      "trace": [
+        "The condition is checked for all five numbers.",
+        "Multiplication occurs only for four even-numbered pairs.",
+        "Two methods create separate lists with identical values."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "While loop",
+      "types": "Condition → repetition, while bool(condition) is true.",
+      "mutation": "The state changes in the body. The header itself only checks.",
+      "applies": "When the number of steps depends on the state.",
+      "nonexample": "If stock does not change, a true condition will lead to an infinite loop.",
+      "keywords": [
+        "while",
+        "end the loop",
+        "current state"
+      ]
+    },
+    {
+      "name": "List comprehension",
+      "types": "Iterable object, expression, and optional condition → list.",
+      "mutation": "Creates a new list. Input elements themselves are not modified during iteration.",
+      "applies": "For simple selection, transformation, or both.",
+      "nonexample": "For complex operations with multiple updates, use a standard for loop body.",
+      "keywords": [
+        "transform",
+        "filter",
+        "new list",
+        "comprehension"
+      ]
+    }
+  ],
+  "exercises": {
+    "L18-E01": {
+      "title": "Count by steps of one",
+      "prompt": "Predict three lines: `left = 5`, `while left > 0:`, inside the body first `print(left)`, then `left -= 2`.",
+      "examples": [
+        "The first line contains 5."
+      ],
+      "hints": [
+        "List the state before each check.",
+        "While the value is positive, first print it, then decrease it.",
+        "The header condition is checked before entering the block.",
+        "5\\n…"
+      ],
+      "feedback": {
+        "pass": "Printing occurs before update. When left = −1, the condition becomes false, so −1 is not printed.",
+        "fail": "The final state may be negative, but the body no longer executes then."
+      },
+      "explanation": "Printing occurs before update. When left = −1, the condition becomes false, so −1 is not printed."
+    },
+    "L18-E02": {
+      "title": "How much more to load",
+      "prompt": "There is `loaded` and `goal`. Write one boolean expression for the while header that is true exactly while loaded is less than goal.",
+      "examples": [
+        "For loaded = 3 and goal = 3, return False."
+      ],
+      "hints": [
+        "Focus on the condition for the next step.",
+        "Name the cases below: at the boundary, below, and above it.",
+        "For the condition below the threshold, a strict comparison is needed.",
+        "loaded … goal"
+      ],
+      "feedback": {
+        "pass": "A strict comparison stops repetition as soon as loaded reaches or exceeds goal.",
+        "fail": "Equality means no further step is needed."
+      },
+      "explanation": "A strict comparison stops repetition as soon as loaded reaches or exceeds goal.",
+      "caseNames": [
+        "There is space",
+        "The target has been reached",
+        "The reserve has been exceeded"
+      ]
+    },
+    "L18-E03": {
+      "title": "Which squares to take",
+      "prompt": "Write one expression with a list comprehension: squares of negative numbers in the given list `values`, preserving order.",
+      "examples": [
+        "For −2, 0, 7, −1 we get [4, 1]."
+      ],
+      "hints": [
+        "Find three parts: source, selection, and result.",
+        "For each negative value, return its square.",
+        "The if condition is written on the right side in the comprehension.",
+        "[… for value in values if …]"
+      ],
+      "feedback": {
+        "pass": "The condition checks the value before squaring. Each accepted element produces one square.",
+        "fail": "The condition refers to the original value. After squaring, negativity can no longer be determined."
+      },
+      "explanation": "The condition checks the value before squaring. Each accepted element produces one square.",
+      "caseNames": [
+        "Mixed",
+        "Non-negative",
+        "Review"
+      ]
+    },
+    "L18-E04": {
+      "title": "Simulate ball distribution",
+      "prompt": "Fix `serve_balls(stock)`: While stock is positive, give one ball per iteration. Return the number of balls given. Stock is an integer, from zero.",
+      "examples": [
+        "For stock = 0, the body of the loop will not execute at all."
+      ],
+      "hints": [
+        "Find the variable that determines the condition.",
+        "Simultaneously increase the count of given balls and decrease the stock by one.",
+        "The stock update must occur inside the while loop body.",
+        "while stock > 0:\n    served += 1\n    …"
+      ],
+      "feedback": {
+        "pass": "The counter increases, while stock decreases. The final decrease makes the condition false.",
+        "fail": "If execution hangs, check the stock value. It must reach zero."
+      },
+      "explanation": "The counter increases, while stock decreases. The final decrease makes the condition false.",
+      "caseNames": [
+        "Three balls",
+        "Empty basket",
+        "Seven balls"
+      ]
+    },
+    "L18-E05": {
+      "title": "Choose the form of repetition",
+      "prompt": "The charge value increases after each current supply. While charge is below goal, another supply is needed. Which header expresses this condition?",
+      "examples": [
+        "When charge equals goal, no new supply is given."
+      ],
+      "hints": [
+        "We do not know in advance how many supplies are needed.",
+        "Repeat the check before delivering the next supply.",
+        "The condition is true when charge is still less than goal.",
+        "while …:"
+      ],
+      "feedback": {
+        "pass": "While with a pre-condition checks the current state before each supply. If checks it only once.",
+        "fail": "Repetition is needed based on the current state, and equality with the goal ends the process."
+      },
+      "explanation": "While with a pre-condition checks the current state before each supply. If checks it only once.",
+      "options": [
+        "while charge < goal:",
+        "if charge < goal:",
+        "for charge in range(goal):",
+        "while charge >= goal:"
+      ]
+    },
+    "L18-E06": {
+      "title": "Delivery in batches",
+      "prompt": "Write `batches(items, capacity)`. While there are items, one trip subtracts capacity from the remaining amount. Return the number of trips. Items is a non-negative integer, capacity is a positive integer. Use a while loop.",
+      "examples": [
+        "For items = 11 and capacity = 5, 3 trips are needed."
+      ],
+      "hints": [
+        "Track the remaining amount and the number of trips.",
+        "A trip is needed for any positive remaining amount.",
+        "Decrease items by capacity inside the while loop.",
+        "while items …:\n    items -= …\n    trips += …"
+      ],
+      "feedback": {
+        "pass": "Each trip reduces the positive remainder. The condition `items > 0` ends the loop either at exactly zero or after an incomplete final trip.",
+        "fail": "Check if the remainder is less than capacity: it still requires a separate trip."
+      },
+      "explanation": "Each trip reduces the positive remainder. The condition `items > 0` ends the loop either at exactly zero or after an incomplete final trip.",
+      "caseNames": [
+        "Incomplete final trip",
+        "Fully loaded trips",
+        "Zero items"
+      ]
+    },
+    "L18-E07": {
+      "title": "Save even squares",
+      "prompt": "Write `even_squares(values)` that uses inclusion to return the squares of even integers in input order. Support negative numbers, zero, and duplicates.",
+      "examples": [
+        "From [3, −4, 2, 0] we get [16, 4, 0]."
+      ],
+      "hints": [
+        "Combine the selection of even numbers and squaring them.",
+        "Iterate through all values, accept even ones, return their transformations.",
+        "Check evenness using remainder when divided by 2.",
+        "return [ … for value in values if … ]"
+      ],
+      "feedback": {
+        "pass": "Remainder by 2 checks evenness for both positive and negative integers. Square is computed for each accepted element.",
+        "fail": "Zero is also even. Keep it and repeat if the same value appears multiple times."
+      },
+      "explanation": "Remainder by 2 checks evenness for both positive and negative integers. Square is computed for each accepted element.",
+      "caseNames": [
+        "Different signs",
+        "Only odd numbers",
+        "Empty data"
+      ]
+    },
+    "L18-E08": {
+      "title": "Move from inclusion to explicit steps",
+      "prompt": "Write `keep_long(words, minimum)`: return a list of word lengths that are not less than minimum. Implement the algorithm using an explicit for loop and append. Minimum is a non-negative integer.",
+      "examples": [
+        "Words mm, art, i, tool at 3 give [3, 4]."
+      ],
+      "hints": [
+        "Separate length checking from result recording",
+        "Create a list, find the length of the next word, and add only accepted values.",
+        "Use len to get length, and include the boundary using >=",
+        "if size … minimum:\n    lengths.append(…)"
+      ],
+      "feedback": {
+        "pass": "An explicit loop reproduces the parts of inclusion: source, condition, and value for the new list.",
+        "fail": "Expected results are numbers with preserved order. Do not discard a length equal to minimum."
+      },
+      "explanation": "An explicit loop reproduces the parts of inclusion: source, condition, and value for the new list.",
+      "caseNames": [
+        "Boundary lengths",
+        "Empty word",
+        "No words"
+      ]
+    },
+    "L18-R01": {
+      "title": "Loan with time limit",
+      "prompt": "Write `paid_days(debt, payment, max_days)`. Each day, a positive debt decreases by payment. Return how many days were paid, but not beyond max_days. All inputs are integers, payment is positive, others are non-negative. Use while.",
+      "examples": [
+        "For a debt of 18 and payment of 5 with a limit of 2, we get 2."
+      ],
+      "hints": [
+        "A new payment is possible only under two conditions.",
+        "Check the remaining debt and the limit, then update both states.",
+        "Combine conditions using and",
+        "while debt > 0 and …:\n    …"
+      ],
+      "feedback": {
+        "pass": "The loop runs as long as both conditions are true. Debt repayment or reaching the day limit stops the iterations.",
+        "fail": "Check separately the day limit and full settlement. Any condition should break the loop."
+      },
+      "explanation": "The loop runs as long as both conditions are true. Debt repayment or reaching the day limit stops the iterations.",
+      "caseNames": [
+        "Payments are limited",
+        "Settled earlier",
+        "No days available",
+        "No debt exists"
+      ]
+    },
+    "L18-R02": {
+      "title": "Row of price entries for non-empty positions",
+      "prompt": "Write `tags(stock)`: using list comprehension, create strings of the form `\"залишок: 5\"` for quantities greater than zero. The list stock contains integers. Convert the number to a string.",
+      "examples": [
+        "For [0, 5, -1, 2] it gives [\"залишок: 5\", \"залишок: 2\"]."
+      ],
+      "hints": [
+        "Keep only existing positions.",
+        "For each positive quantity, create a string with the prefix and the number.",
+        "str produces text, compatible with string concatenation using +.",
+        "return [\"залишок: \" + … for quantity in stock if …]"
+      ],
+      "feedback": {
+        "pass": "One combined operation selects positive quantities and converts the number to a string.",
+        "fail": "Pay attention to the space after the colon and exclude zero and negative quantities."
+      },
+      "explanation": "One combined operation selects positive quantities and converts the number to a string.",
+      "caseNames": [
+        "Multiple positions",
+        "All sold",
+        "Repeat on two shelves"
+      ]
+    }
+  },
+  "project": {
+    "title": "Number analyzer for measurements",
+    "length": "20–25 lines",
+    "prompt": "Write a small program to analyze a list of integer measurements. Break the work into at least two functions: selection and summary. Obtain two lists — all non-negative values and squares of even values. Print the count, sum, and average for the non-negative group, and the list of even squares. For an empty group, display a clear message instead of the average. Start with an empty editor and test at least two sets.",
+    "checks": [
+      "For [5, −4, 2, 0]: non-negative group is [5, 2, 0]; count is 3, sum is 7, average is approximately 2.33; squares are [16, 4, 0].",
+      "For [] the group is empty; no division by zero occurs.",
+      "For [−3, −2]: the non-negative group is empty, but the list of squares contains 4."
+    ]
+  }
+}

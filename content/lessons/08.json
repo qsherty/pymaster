@@ -1,0 +1,727 @@
+{
+  "id": "L08",
+  "level": 3,
+  "title": "Складні умови",
+  "prerequisites": [
+    "L07"
+  ],
+  "introduced": [
+    "and",
+    "or",
+    "not",
+    "precedence",
+    "bool()",
+    "truthiness"
+  ],
+  "reviewed": [
+    "Порівняння і bool",
+    "Порядок операторів та дужки"
+  ],
+  "objectives": [
+    "Перекласти вимогу з «і», «або», «не» в один вираз",
+    "Пояснити коротке замикання і повернення операндів",
+    "Побудувати умову з потрібним порядком обчислення"
+  ],
+  "skills": [
+    {
+      "id": "L08-application",
+      "label": "Комбінувати умови з урахуванням істинності й порядку"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Одне рішення може залежати від кількох умов. Доступ до кімнати можливий за перепусткою або кодом, але під час ремонту обидва способи вимкнено. Сформулюй умови людською мовою перед записом.",
+    "syntax": "`A and B` для булевих значень істинне лише коли обидва істинні. `A or B` — коли хоча б одне істинне, включно з обома. `not A` повертає протилежний bool. Порядок після порівнянь: `not`, потім `and`, потім `or`; дужки можуть задати інший порядок.",
+    "choice": "Для перевірки користуйся bool або порівняннями. `and` повертає перший хибний операнд чи останній; `or` — перший істинний чи останній. Тому `name or 'Гість'` повертає рядок, а `bool(name)` повертає саме bool. Порожній рядок і числовий нуль хибні; порожні колекції (тема попереду) також хибні.",
+    "trace": "У виразі `not closed and (card or code)` при closed=True права частина не обчислюється. При closed=False, card=False, code=True умова в дужках істинна, отже можна ввійти. Коротке замикання також захищає `size != 0 and total / size >= 2` від ділення на нуль.",
+    "repair": "Рядок 'False' непорожній, тож bool('False') дає True. Для перевірки тексту використовуй явне порівняння. Якщо запис `not closed and card or code` пропускає людей під час ремонту, згрупуй обидва способи входу."
+  },
+  "examples": [
+    {
+      "title": "Доступ до кімнати",
+      "code": "def can_enter(closed, card, code):\n    return not closed and (card or code)\n\nprint(can_enter(True, False, True))\nprint(can_enter(False, False, True))",
+      "expect": {
+        "stdout": "False\nTrue\n"
+      },
+      "trace": [
+        "Під час ремонту жоден спосіб не відкриває доступ.",
+        "За відсутності ремонту одного коду достатньо."
+      ]
+    },
+    {
+      "title": "Рядок як умова і короткий захист",
+      "code": "print(bool('False'), bool(''))\nprint('' or 'Гість')\nsize = 0\nprint(size != 0 and 8 / size >= 2)",
+      "expect": {
+        "stdout": "True False\nГість\nFalse\n"
+      },
+      "trace": [
+        "Непорожній текст істинний незалежно від його значення мовою людини.",
+        "Лівий операнд захищає від обчислення правого."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "and",
+      "signature": "A and B",
+      "types": "Повертає один з операндів",
+      "mutation": "Не обчислює B, коли A хибний",
+      "applies": "Умови, захист від помилки",
+      "keywords": [
+        "одночасно",
+        "обидва",
+        "коротке замикання"
+      ],
+      "example": "size != 0 and total / size > 0"
+    },
+    {
+      "name": "or",
+      "signature": "A or B",
+      "types": "Повертає один з операндів",
+      "mutation": "Не обчислює B, коли A істинний",
+      "applies": "Альтернативи і запасні значення",
+      "keywords": [
+        "хоча б один",
+        "або",
+        "запасний"
+      ],
+      "example": "name or 'Гість'"
+    },
+    {
+      "name": "not / bool",
+      "signature": "not value / bool(value)",
+      "types": "Приймають значення і повертають bool",
+      "mutation": "Не змінюють аргумент",
+      "applies": "Істинність і заперечення",
+      "keywords": [
+        "порожньо",
+        "не",
+        "істинність"
+      ],
+      "example": "not ''  # True",
+      "nonexample": "bool('False') теж True"
+    }
+  ],
+  "notes": [
+    "`not (A and B)` істинне, якщо хоча б одна умова хибна. `not A and B` вимагає додатково істинності B.",
+    "Запасне значення через or застосовується для всіх хибних значень, зокрема нуля.",
+    "Дужки пояснюють читачеві, які альтернативи утворюють ціле."
+  ],
+  "tasks": [
+    {
+      "id": "L08-E01",
+      "format": "prediction",
+      "title": "Дужки і заперечення",
+      "prompt": "Передбач один рядок, розділяючи значення пробілами. Останнє поле залиш порожнім, якщо це порожній рядок.\n\nprint(not (True and False), not True and False, 0 or 5, '' and 5)",
+      "grade": {
+        "kind": "trace",
+        "answer": "True False 5"
+      },
+      "hints": [
+        "Останнє значення може бути порожнім рядком.",
+        "Для перших двох частин спочатку визнач групування.",
+        "and та or можуть повернути операнди.",
+        "Після третього числа четверте поле порожнє; фінальний пробіл відповіді не перевіряється."
+      ],
+      "feedback": {
+        "pass": "Заперечення в дужках діє на результат and. Останній and повернув порожній рядок.",
+        "fail": "Не замінюй 5 на True і зважай на четверте поле."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E02",
+      "format": "recall",
+      "title": "Два альтернативні дозволи",
+      "prompt": "Напиши один вираз, який повертає True, коли `pass_ok` або `staff_ok` є True. Обидва дозволи теж підходять.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Обидва",
+            "expected": true,
+            "setup": "pass_ok = True\nstaff_ok = True"
+          },
+          {
+            "name": "Лише службовий",
+            "expected": true,
+            "setup": "pass_ok = False\nstaff_ok = True"
+          },
+          {
+            "name": "Без дозволу",
+            "expected": false,
+            "setup": "pass_ok = False\nstaff_ok = False"
+          }
+        ],
+        "syntax": [
+          "Or"
+        ]
+      },
+      "hints": [
+        "Потрібен хоча б один дозвіл.",
+        "Запиши два булеві імена з логічним оператором між ними.",
+        "Згадай оператор включного «або».",
+        "pass_ok … staff_ok"
+      ],
+      "feedback": {
+        "pass": "Один і два дозволи однаково відкривають доступ.",
+        "fail": "Якщо використав and, випадок одного дозволу хибний."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-recall",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E03",
+      "format": "choice",
+      "title": "Що означає текст",
+      "prompt": "Яка відповідь коректна для `bool('False')`?",
+      "grade": {
+        "kind": "choice",
+        "answer": 0,
+        "options": [
+          "True, бо рядок непорожній",
+          "False, бо текст буквально False",
+          "TypeError, бо рядок не можна перевірити",
+          "Рядок 'False', бо bool зберігає тип"
+        ]
+      },
+      "hints": [
+        "Тип і вміст рядка мають різні ролі.",
+        "Оціни лише порожнечу рядка.",
+        "bool повертає булеве значення.",
+        "Вибери варіант, що пояснює результат довжиною рядка."
+      ],
+      "feedback": {
+        "pass": "Назва всередині лапок не робить рядок булевим.",
+        "fail": "Перевір відмінність між False без лапок і 'False'."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E04",
+      "format": "code",
+      "title": "Доставка або самовивіз",
+      "prompt": "Створи `deliver(stock, courier, pickup)` для трьох bool. Отримання дозволено лише при наявності товару і хоча б одному з двох способів.",
+      "grade": {
+        "kind": "function",
+        "entry": "deliver",
+        "cases": [
+          {
+            "name": "Є самовивіз",
+            "expected": true,
+            "args": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "name": "Товару нема",
+            "expected": false,
+            "args": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "name": "Без способу",
+            "expected": false,
+            "args": [
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "name": "Тільки кур’єр",
+            "expected": true,
+            "args": [
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Немає товару й кур’єра",
+            "expected": false,
+            "args": [
+              false,
+              false,
+              true
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Наявність потрібна незалежно від способу.",
+        "Згрупуй альтернативи окремо.",
+        "Дужки об’єднують courier or pickup.",
+        "def deliver(stock, courier, pickup):\n    return stock and (…)"
+      ],
+      "feedback": {
+        "pass": "Наявність товару перевіряється для кожного способу.",
+        "fail": "Випадок без товару і лише з pickup виявляє неправильні дужки."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-combine",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E05",
+      "format": "code",
+      "title": "Середнє з коротким захистом",
+      "prompt": "Напиши `worthwhile(total, size)`, що повертає True лише при додатній size і середньому total / size не меншому за 2. Використай один вираз і уникай ділення при size=0.",
+      "grade": {
+        "kind": "function",
+        "entry": "worthwhile",
+        "cases": [
+          {
+            "name": "Порожньо",
+            "expected": false,
+            "args": [
+              8,
+              0
+            ]
+          },
+          {
+            "name": "Межа",
+            "expected": true,
+            "args": [
+              8,
+              4
+            ]
+          },
+          {
+            "name": "Замало",
+            "expected": false,
+            "args": [
+              5,
+              3
+            ]
+          },
+          {
+            "name": "Невірний розмір",
+            "expected": false,
+            "args": [
+              -8,
+              -2
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Спочатку з’ясуй, чи можна ділити.",
+        "Розмісти захист ліворуч від and.",
+        "Правий операнд містить ділення і >=.",
+        "def worthwhile(total, size):\n    return size > 0 and …"
+      ],
+      "feedback": {
+        "pass": "За нульового size ділення не виконується.",
+        "fail": "Якщо ZeroDivisionError зберігається, поміняй порядок умов."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e5",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E06",
+      "format": "code",
+      "title": "Ім’я за замовчуванням",
+      "prompt": "Напиши `display_name(name)`, що повертає непорожній name, а при `''` — `'Гість'`. Скористайся тим, що or може віддати сам операнд.",
+      "grade": {
+        "kind": "function",
+        "entry": "display_name",
+        "cases": [
+          {
+            "name": "Уведене ім’я",
+            "expected": "Оля",
+            "args": [
+              "Оля"
+            ]
+          },
+          {
+            "name": "Порожнє",
+            "expected": "Гість",
+            "args": [
+              ""
+            ]
+          },
+          {
+            "name": "Рядок з пробілом",
+            "expected": " ",
+            "args": [
+              " "
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Порожній рядок обчислюється як хибний.",
+        "Постав name першим операндом.",
+        "Другий операнд — запасний рядок.",
+        "def display_name(name):\n    return … or 'Гість'"
+      ],
+      "feedback": {
+        "pass": "Результат має тип str у двох гілках виразу.",
+        "fail": "Не повертай bool(name), бо це лише перевірка істинності."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e6",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-E07",
+      "format": "code",
+      "title": "Скасована бронь",
+      "prompt": "Виправ `confirmed(paid, cancelled)`. Бронь підтверджена лише коли вона оплачена і не скасована.",
+      "grade": {
+        "kind": "function",
+        "entry": "confirmed",
+        "cases": [
+          {
+            "name": "Усе гаразд",
+            "expected": true,
+            "args": [
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Скасована",
+            "expected": false,
+            "args": [
+              true,
+              true
+            ]
+          },
+          {
+            "name": "Не оплачена",
+            "expected": false,
+            "args": [
+              false,
+              false
+            ]
+          },
+          {
+            "name": "Нічого не діє",
+            "expected": false,
+            "args": [
+              false,
+              true
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Потрібні оплата і відсутність скасування.",
+        "Заперечуй лише cancelled.",
+        "Заміни альтернативу на одночасність.",
+        "return paid … not cancelled"
+      ],
+      "feedback": {
+        "pass": "Обидві необхідні умови враховано.",
+        "fail": "Якщо лишив or, одна умова сама підтвердить бронь."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e7",
+      "starter": "def confirmed(paid, cancelled):\n    return paid or not cancelled",
+      "examples": []
+    },
+    {
+      "id": "L08-E08",
+      "format": "code",
+      "title": "Заняття з винятком на ремонт",
+      "prompt": "Створи `open_room(booked, public, maintenance)`. Вхід дозволено для відкритої для всіх або заброньованої кімнати, але під час ремонту ніколи. Усі входи bool.",
+      "grade": {
+        "kind": "function",
+        "entry": "open_room",
+        "cases": [
+          {
+            "name": "Відкрита",
+            "expected": true,
+            "args": [
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Бронь",
+            "expected": true,
+            "args": [
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "name": "Ремонт",
+            "expected": false,
+            "args": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "name": "Немає доступу",
+            "expected": false,
+            "args": [
+              false,
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Ремонт перекриває обидва способи входу.",
+        "Спочатку сформулюй альтернативи, потім спільний виняток.",
+        "Використай or у дужках і not для maintenance.",
+        "return (… or …) and not …"
+      ],
+      "feedback": {
+        "pass": "Ремонт відсіює і бронь, і вільний доступ.",
+        "fail": "Звір випадок, де є бронь і водночас ремонт."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L08-R01",
+      "format": "recall",
+      "title": "Заперечення спільної вимоги",
+      "prompt": "Запиши один вираз, який дає True, якщо пара документів `ticket` і `id_card` ще не зібрана повністю. Змінні bool. Потрібне заперечення згрупованої умови.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Зібрано",
+            "expected": false,
+            "setup": "ticket = True\nid_card = True"
+          },
+          {
+            "name": "Немає квитка",
+            "expected": true,
+            "setup": "ticket = False\nid_card = True"
+          },
+          {
+            "name": "Немає обох",
+            "expected": true,
+            "setup": "ticket = False\nid_card = False"
+          }
+        ],
+        "syntax": [
+          "Not",
+          "And"
+        ]
+      },
+      "hints": [
+        "Заперечити треба всю ознаку готовності.",
+        "Побудуй вираз «є обидва», а потім його запереч.",
+        "Дужки задають область дії not.",
+        "not (…)"
+      ],
+      "feedback": {
+        "pass": "Повертається True навіть при відсутності обох документів.",
+        "fail": "Варіант not ticket and id_card не охоплює відсутність обох."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-recall",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L08-R02",
+      "format": "code",
+      "title": "Сигнал тривоги на посту",
+      "prompt": "Створи `alarm(armed, motion, door, muted)`. Поверни True, коли система увімкнена, є рух або відкриті двері, а режим mute вимкнено. Усі параметри bool.",
+      "grade": {
+        "kind": "function",
+        "entry": "alarm",
+        "cases": [
+          {
+            "name": "Рух",
+            "expected": true,
+            "args": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "name": "Двері",
+            "expected": true,
+            "args": [
+              true,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Без звуку",
+            "expected": false,
+            "args": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "name": "Вимкнено",
+            "expected": false,
+            "args": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Спокійно",
+            "expected": false,
+            "args": [
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Сформулюй три частини однієї вимоги.",
+        "Об’єднай події в одну групу, потім додай обмеження.",
+        "Рух і двері — or, вимкнений mute — not.",
+        "return armed and (…) and not muted"
+      ],
+      "feedback": {
+        "pass": "Кожна з подій спрацьовує лише за двох спільних умов.",
+        "fail": "Якщо відкриті двері обходять armed, перевір дужки."
+      },
+      "prerequisites": [
+        "L07"
+      ],
+      "skills": [
+        "L08-application"
+      ],
+      "family": "L08-combine",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L08-E01",
+    "L08-E02",
+    "L08-E04",
+    "L08-E05",
+    "L08-E08"
+  ],
+  "summary": "Користуйся дужками для груп альтернатив. Порядок обчислення визначає і результат, і те, чи буде виконано правий операнд.",
+  "solutions": {
+    "L08-E01": {
+      "answer": "True False 5",
+      "explanation": "Заперечення в дужках діє на результат and. Останній and повернув порожній рядок."
+    },
+    "L08-E02": {
+      "answer": "pass_ok or staff_ok",
+      "explanation": "Один і два дозволи однаково відкривають доступ."
+    },
+    "L08-E03": {
+      "answer": 0,
+      "explanation": "Назва всередині лапок не робить рядок булевим."
+    },
+    "L08-E04": {
+      "answer": "def deliver(stock, courier, pickup):\n    return stock and (courier or pickup)",
+      "explanation": "Наявність товару перевіряється для кожного способу."
+    },
+    "L08-E05": {
+      "answer": "def worthwhile(total, size):\n    return size > 0 and total / size >= 2",
+      "explanation": "За нульового size ділення не виконується."
+    },
+    "L08-E06": {
+      "answer": "def display_name(name):\n    return name or 'Гість'",
+      "explanation": "Результат має тип str у двох гілках виразу."
+    },
+    "L08-E07": {
+      "answer": "def confirmed(paid, cancelled):\n    return paid and not cancelled",
+      "explanation": "Обидві необхідні умови враховано."
+    },
+    "L08-E08": {
+      "answer": "def open_room(booked, public, maintenance):\n    return (booked or public) and not maintenance",
+      "explanation": "Ремонт відсіює і бронь, і вільний доступ."
+    },
+    "L08-R01": {
+      "answer": "not (ticket and id_card)",
+      "explanation": "Повертається True навіть при відсутності обох документів."
+    },
+    "L08-R02": {
+      "answer": "def alarm(armed, motion, door, muted):\n    return armed and (motion or door) and not muted",
+      "explanation": "Кожна з подій спрацьовує лише за двох спільних умов."
+    }
+  }
+}

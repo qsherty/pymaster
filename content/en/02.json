@@ -1,0 +1,369 @@
+{
+  "title": "Arithmetic and Order of Operations",
+  "summary": "You can predict which operations happen first, distinguish division from complete groups and a remainder, and use them in a short program.",
+  "objectives": [
+    "Calculate a quantity in several steps and use parentheses to express the intended order.",
+    "Choose an operator for division, complete groups, or a remainder.",
+    "Explain how the divisor’s sign and the operands’ types affect the result."
+  ],
+  "reviewed": [
+    "Assignment, int, float, str, and output with print."
+  ],
+  "skills": [
+    "Arithmetic expressions and precedence",
+    "Division, complete groups, and remainders"
+  ],
+  "notes": [
+    "For integers a and nonzero b, (a // b) * b + a % b reconstructs a.",
+    "Floor division rounds negative quotients down. The next lesson shows how int instead truncates toward zero.",
+    "The / operator returns a float even for an exact whole-number quotient. For example, 4 / 2 gives 2.0."
+  ],
+  "mentor": {
+    "purpose": "The same numbers can answer different questions. There are two complete hours and 17 extra minutes in 137 minutes. An analyst can calculate 137 / 60 for a chart in hours. A timetable can use 137 // 60 together with 137 % 60 to show hours and minutes separately.",
+    "syntax": "An operand is a value an operator acts on. + adds, - subtracts, * multiplies, / gives a float for ordinary int and float operands, // rounds the quotient down, % gives the remainder, and ** raises a base to a power. Unary minus changes the sign of one value. Parentheses group a subexpression. Exponentiation binds more tightly than unary minus on its left, so -3 ** 2 gives -9 and (-3) ** 2 gives 9. Multiplication, division, and remainder operations take precedence over addition and subtraction.",
+    "choice": "Use // and % with the same positive divisor to split a nonnegative quantity into complete groups and a remainder. Use / when you want the quotient with any fractional part. Group the part you want evaluated together with parentheses. With an integer repetition count, * can also repeat text. For example, \".\" * 3 gives \"...\".",
+    "trace": "For -5 // 2, the exact quotient is -2.5. The greatest integer less than or equal to it is -3. To get back to -5, use -3 * 2 + 1, so -5 % 2 gives 1. For 5 // -2, the quotient is again -3, but 5 % -2 gives -1. A nonzero remainder has the divisor’s sign. Exact division leaves a remainder of zero.",
+    "repair": "If total = base + fee * count is too low, check which charges apply to every unit. If both the base price and the fee apply to each unit, use (base + fee) * count. Operand types matter as well. For example, \"3\" * 2 gives \"33\", whereas 3 * 2 gives 6. Division by zero raises ZeroDivisionError. The group-size exercises already supply positive divisors."
+  },
+  "examples": [
+    {
+      "title": "Four Questions About Division",
+      "trace": [
+        "5 / 2 gives 2.5.",
+        "-5 // 2 rounds the quotient down to -3.",
+        "In the last two expressions, a nonzero remainder has the same sign as the divisor."
+      ]
+    },
+    {
+      "title": "Group an Intermediate Value",
+      "trace": [
+        "The first formula multiplies only the fee by 3, giving 30 + 15.",
+        "The second formula groups 30 and 5 first, so the total is 35 * 3 = 105."
+      ]
+    },
+    {
+      "title": "Powers and Text Repetition",
+      "trace": [
+        "In the first expression, Python applies minus after exponentiation.",
+        "In the second expression, the base is already negative.",
+        "The final * repeats the character four times."
+      ]
+    },
+    {
+      "title": "Division by Zero",
+      "trace": [
+        "Python tries to evaluate the division before calling print.",
+        "It raises ZeroDivisionError."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Addition and Subtraction",
+      "types": "Two numbers give a numeric result. Joining two strings with + gives a string.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "int and float. The + operator also works with str.",
+      "keywords": [
+        "sum",
+        "difference",
+        "addition",
+        "subtraction"
+      ],
+      "nonexample": "\"9\" - \"2\" raises TypeError."
+    },
+    {
+      "name": "Multiplication",
+      "types": "Two numbers give a numeric result. A string and an integer can give a repeated string.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "Numeric operands or a string with an integer repetition count.",
+      "keywords": [
+        "product",
+        "repeat a string",
+        "multiply",
+        "times"
+      ],
+      "nonexample": "\".\" * 3.5 raises TypeError."
+    },
+    {
+      "name": "Division",
+      "types": "For int and float operands, / returns a float. The divisor must be nonzero.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "Calculating a quotient with its fractional part.",
+      "keywords": [
+        "quotient",
+        "division",
+        "fraction"
+      ],
+      "nonexample": "6 / 3 returns 2.0."
+    },
+    {
+      "name": "Floor Division and Remainder",
+      "types": "Results have type int for two integers and float if either operand is a float. The divisor must be nonzero.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "Dividing into full groups and finding what remains.",
+      "keywords": [
+        "floor division",
+        "remainder",
+        "modulo",
+        "complete groups"
+      ],
+      "nonexample": "-5 // 2 returns -3."
+    },
+    {
+      "name": "Powers and Unary Minus",
+      "types": "In the cases covered here, the result is numeric.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "Numeric powers and signs.",
+      "keywords": [
+        "exponent",
+        "square",
+        "negative sign",
+        "unary minus"
+      ],
+      "nonexample": "3 * 3 ** 2 gives 27."
+    },
+    {
+      "name": "Parentheses",
+      "types": "Group a subexpression. Its result type depends on what is inside.",
+      "mutation": "Leaves the original values unchanged.",
+      "applies": "Setting the order of operations.",
+      "keywords": [
+        "precedence",
+        "order of operations",
+        "grouping"
+      ],
+      "nonexample": "1 + 2 * 3 gives 7."
+    }
+  ],
+  "id": "L02",
+  "exercises": {
+    "L02-E01": {
+      "title": "Quotients and signs",
+      "prompt": "Write the three lines of output.\n\nprint(5 / 2)\nprint(-5 // 2)\nprint(5 % -2)",
+      "examples": [
+        "Python uses a decimal point in numeric output."
+      ],
+      "hints": [
+        "Read each operation separately.",
+        "For //, find the ordinary quotient and round it down to the nearest integer.",
+        "The nonzero remainder of 5 divided by -2 has the divisor’s sign.",
+        "The first two lines are 2.5 and -3. Find the third with 5 - (-3) * (-2)."
+      ],
+      "feedback": {
+        "pass": "The result reflects both fractional division and the rules for negative operands.",
+        "fail": "For the second line, round -2.5 toward the smaller integer."
+      },
+      "explanation": "/ keeps the fractional part. The floor of -2.5 is -3, and 5 = (-3) * (-2) + (-1) gives a remainder of -1."
+    },
+    "L02-E02": {
+      "title": "Count full containers",
+      "prompt": "Write one expression that returns the number of full containers using the provided items and capacity. Both are integers, and capacity is positive. You do not need to print the remainder.",
+      "examples": [
+        "items = 17 and capacity = 5 give 3."
+      ],
+      "hints": [
+        "You need only complete containers.",
+        "Divide the total number of items by the container capacity.",
+        "Choose the operator that rounds the quotient down.",
+        "items ___ capacity"
+      ],
+      "feedback": {
+        "pass": "The expression returns the number of full containers.",
+        "fail": "/ keeps the fractional part. Use an integer quotient for full groups."
+      },
+      "explanation": "Floor division gives the number of full containers for a positive capacity.",
+      "caseNames": [
+        "Items left over",
+        "Too few items for one container",
+        "Every container is full"
+      ]
+    },
+    "L02-E03": {
+      "title": "Convert minutes to hours and minutes",
+      "prompt": "Given total_minutes, store the number of complete hours in hours and the remaining minutes in minutes. Print both numbers on one line with a space, hours first. total_minutes is a nonnegative integer.",
+      "examples": [
+        "137 gives «2 17».",
+        "60 gives «1 0»."
+      ],
+      "hints": [
+        "Split the total into groups of 60.",
+        "The first variable needs the group count, and the second needs what is left over.",
+        "Use // for full hours and % for the remaining minutes.",
+        "hours = total_minutes ___ 60\nminutes = total_minutes ___ 60\nprint(hours, minutes)"
+      ],
+      "feedback": {
+        "pass": "The conversion works for zero and exact multiples of an hour.",
+        "fail": "Check that both operations use total_minutes and a divisor of 60."
+      },
+      "explanation": "// counts complete hours. % gives the minutes left after those hours.",
+      "caseNames": [
+        "Minutes left over",
+        "Exactly one hour",
+        "Zero minutes",
+        "Less than an hour"
+      ]
+    },
+    "L02-E04": {
+      "title": "Find the leftover batteries",
+      "prompt": "A tray holds slot batteries. Which expression returns how many batteries remain after filling complete trays from a total of total batteries? total is a nonnegative integer, and slot is a positive integer.",
+      "examples": [
+        "With 19 batteries and 6 slots per tray, 1 battery remains."
+      ],
+      "hints": [
+        "Look for the batteries outside full trays.",
+        "Try total = 19 and slot = 6.",
+        "Put the total first and the group size second with the remainder operator between them.",
+        "19 ___ 6 = 1."
+      ],
+      "feedback": {
+        "pass": "The remainder counts the batteries outside full trays.",
+        "fail": "Check the order of the operands and the difference between // and %."
+      },
+      "explanation": "19 % 6 gives 1. Reversing the operands changes the calculation. / and // give quotients.",
+      "options": [
+        "total / slot",
+        "total // slot",
+        "total % slot",
+        "slot % total"
+      ]
+    },
+    "L02-E05": {
+      "title": "Find the midpoint",
+      "prompt": "The numbers low and high are available. Write one expression for their arithmetic mean. Add the numbers first, then divide their sum by two.",
+      "examples": [
+        "If low = 4 and high = 9, expect 6.5."
+      ],
+      "hints": [
+        "Find the number halfway between the two values.",
+        "Calculate one sum, then divide it.",
+        "Parentheses make the sum the left operand of /.",
+        "(___ + ___) / 2"
+      ],
+      "feedback": {
+        "pass": "Division applies to the whole sum.",
+        "fail": "Without parentheses, Python divides only high first."
+      },
+      "explanation": "The parentheses make Python calculate low + high first. / keeps any fractional part.",
+      "caseNames": [
+        "Positive bounds",
+        "Bounds on opposite sides of zero",
+        "Equal fractional bounds"
+      ]
+    },
+    "L02-E06": {
+      "title": "Charge a group",
+      "prompt": "The values base, fee, count, and coupon are available. Each unit costs base plus fee. Subtract coupon once from the total for the group. Store the result in total and print the number without a label.",
+      "examples": [
+        "For 30, 5, 3, and 2, expect 103."
+      ],
+      "hints": [
+        "Start with the cost of one unit.",
+        "Multiply the unit cost by count, then subtract coupon.",
+        "Group base and fee with parentheses.",
+        "total = (___ + ___) * ___ - ___\nprint(total)"
+      ],
+      "feedback": {
+        "pass": "The fee applies to every unit, and the coupon applies once.",
+        "fail": "Try a group of three and count how often the fee and coupon apply."
+      },
+      "explanation": "The parentheses give the cost per unit. The coupon is subtracted after multiplication.",
+      "caseNames": [
+        "One coupon for three units",
+        "Fractional price without a fee",
+        "No coupon"
+      ]
+    },
+    "L02-E07": {
+      "title": "Repeat a marker",
+      "prompt": "The variables marker (a string) and copies (a nonnegative integer) are provided. Store marker repeated copies times in banner. Print banner on its own line, even if it is empty.",
+      "examples": [
+        "If marker = \"ab\" and copies = 3, expect «ababab»."
+      ],
+      "hints": [
+        "Repeat the entire marker each time.",
+        "Build banner, then print it.",
+        "A string can be multiplied by an integer.",
+        "banner = ___ * ___\nprint(banner)"
+      ],
+      "feedback": {
+        "pass": "The repetition keeps the original characters and spaces.",
+        "fail": "Check that no separators are added inside banner."
+      },
+      "explanation": "* repeats the string in its original order. Zero repetitions give an empty string.",
+      "caseNames": [
+        "Two characters per repetition",
+        "An empty output line",
+        "One repetition with a space"
+      ]
+    },
+    "L02-E08": {
+      "title": "Square a signed difference",
+      "prompt": "The program should store the square of the opposite of delta in squared and print it. Fix the formula so the sign is applied to the base before exponentiation.",
+      "examples": [
+        "When delta = 3, expect 9."
+      ],
+      "hints": [
+        "The sign must change the base.",
+        "Find the opposite of delta first, then square it.",
+        "Put unary minus and delta inside parentheses.",
+        "squared = (___) ** 2\nprint(squared)"
+      ],
+      "feedback": {
+        "pass": "The parentheses make the base explicit.",
+        "fail": "With standard precedence, -delta ** 2 can be negative."
+      },
+      "explanation": "Python evaluates -delta inside the parentheses first. Squaring the resulting base gives a nonnegative value.",
+      "caseNames": [
+        "Positive difference",
+        "Negative difference"
+      ]
+    },
+    "L02-R01": {
+      "title": "Organize guests into rows",
+      "prompt": "Given guests (a nonnegative integer) and row_size (a positive integer), store the number of full rows in full_rows and the number of guests in a partial row in remaining. Print the remainder on the first line and the number of full rows on the second.",
+      "examples": [
+        "With guests = 8 and row_size = 3, expect 2, then 2.",
+        "With 2 guests and 5 seats per row, expect 2, then 0."
+      ],
+      "hints": [
+        "The number of seats per row can change.",
+        "Find how many groups fit and how many guests are left.",
+        "Use row_size as the divisor for both // and %.",
+        "full_rows = guests ___ row_size\nremaining = guests ___ row_size\nprint(remaining)\nprint(full_rows)"
+      ],
+      "feedback": {
+        "pass": "The result adapts to different row sizes and shows the remainder first.",
+        "fail": "Use the current row_size and check the order of the output lines."
+      },
+      "explanation": "The divisor comes from row_size. Separate calls print the values in the requested order.",
+      "caseNames": [
+        "Less than one row",
+        "Several rows",
+        "Exactly two rows"
+      ]
+    },
+    "L02-R02": {
+      "title": "Find the area inside a border",
+      "prompt": "Given width, height, and border, remove a strip of width border from each edge of the rectangle. Store the remaining area in area and print the number. Both dimensions are guaranteed to remain nonnegative.",
+      "examples": [
+        "When width = 10, height = 8, and border = 1, the area is 48."
+      ],
+      "hints": [
+        "Two strips affect each dimension.",
+        "Find the inner width and height, then multiply them.",
+        "Subtract 2 * border from each dimension.",
+        "area = (width - ___) * (height - ___)\nprint(area)"
+      ],
+      "feedback": {
+        "pass": "The two groups in parentheses give the inner dimensions.",
+        "fail": "Count how many edges reduce the width and how many reduce the height."
+      },
+      "explanation": "Remove twice the border width from each dimension. The product of the remaining dimensions is the area.",
+      "caseNames": [
+        "Thin border",
+        "Zero inner height",
+        "Different side lengths"
+      ]
+    }
+  }
+}

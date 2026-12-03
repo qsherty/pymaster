@@ -1,0 +1,337 @@
+{
+  "title": "Tuples and unpacking",
+  "summary": "A tuple returns a group of values. Unpacking assigns its parts to variables, and simultaneous assignment preserves both values during exchange.",
+  "id": "L13",
+  "objectives": [
+    "Create a single-element and a multi-element tuple.",
+    "Unpack positions into variables and swap two variables.",
+    "Return multiple related results as a tuple."
+  ],
+  "reviewed": [
+    "Lists, indices, methods, and return values."
+  ],
+  "notes": [
+    "A comma is needed even for a single element.",
+    "Before unpacking, check the expected number and order of parts.",
+    "Tuples are immutable in terms of their positions. A nested list can be modified."
+  ],
+  "skills": [
+    "Creating and unpacking tuples"
+  ],
+  "mentor": {
+    "purpose": "A fixed record, such as start and end time, is conveniently packed into a tuple. Positions have shared meaning and remain as they were at creation. A tuple can be passed or returned as a single value, then unpacked for further operations.",
+    "syntax": "In point = (3, 8), the comma separates tuple elements. (3,) creates a single-element tuple, while (3) groups a single number. In left, right = point, Python unpacks two elements into two names. return low, high returns one tuple. To swap variables, write low, high = high, low.",
+    "choice": "Choose a list for a collection that needs to be extended or modified by position. Choose a tuple for a group of results in fixed order. Unpacking is useful when each element deserves a meaningful name.",
+    "trace": "In last, first = first, last, Python first reads both values on the right, then distributes them between the left-hand names. Thus, the first assignment does not destroy data needed by the second.",
+    "repair": "Assigning item[0] a new value to a tuple results in a TypeError. If item contains a list, you can modify that inner list, as long as the reference to it in the tuple remains unchanged. In normal unpacking, the number of variables must equal the number of elements; otherwise, a ValueError occurs."
+  },
+  "examples": [
+    {
+      "title": "A comma defines a single-element tuple",
+      "trace": [
+        "In (6), parentheses group the number.",
+        "In (6,), the comma creates a tuple.",
+        "Index 0 reads the single element."
+      ]
+    },
+    {
+      "title": "Return a pair and unpack it",
+      "trace": [
+        "bounds returns (2, 8).",
+        "Unpacking gives low = 2, high = 8.",
+        "Swap reads both names before changing them."
+      ]
+    },
+    {
+      "title": "Prohibition of position swapping",
+      "trace": [
+        "Attempt to rewrite a position in a tuple.",
+        "Tuple does not support such assignment."
+      ]
+    },
+    {
+      "title": "Tuple with a working list",
+      "trace": [
+        "Position 1 contains a list.",
+        "append modifies this list; the reference in the tuple does not change."
+      ]
+    },
+    {
+      "title": "Too many names during unpacking",
+      "trace": [
+        "Three names require three positions.",
+        "Two elements are insufficient."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Tuple",
+      "types": "Arbitrary elements; creates a tuple.",
+      "mutation": "Positions in a tuple cannot be rewritten.",
+      "applies": "Fixed sequence",
+      "nonexample": "(5) — just a number.",
+      "keywords": [
+        "tuple",
+        "tuple",
+        "comma",
+        "one element"
+      ]
+    },
+    {
+      "name": "Unpacking",
+      "types": "Two elements for two names.",
+      "mutation": "Changes name bindings. The input tuple is preserved.",
+      "applies": "Positional assignments to meaningful names",
+      "nonexample": "first, second = (5,) causes ValueError.",
+      "keywords": [
+        "unpack",
+        "unpack",
+        "positions"
+      ]
+    },
+    {
+      "name": "Returns a pair",
+      "types": "Two expressions in one returned tuple.",
+      "mutation": "A tuple is created at the moment of return.",
+      "applies": "Multiple interrelated results",
+      "nonexample": "Two separate return statements do not return both values.",
+      "keywords": [
+        "return a pair",
+        "return",
+        "swap"
+      ]
+    },
+    {
+      "name": "Swap",
+      "types": "Two values of any types.",
+      "mutation": "Two names receive the right-hand values read.",
+      "applies": "Simultaneous assignment",
+      "nonexample": "Running left = right and then right = left loses the old value of left.",
+      "keywords": [
+        "swap",
+        "swap",
+        "swap"
+      ]
+    }
+  ],
+  "exercises": {
+    "L13-E01": {
+      "title": "Operation on a position",
+      "prompt": "What class exception name does the last line raise? Enter the name in English.\n\nseat = (\"Б\", 7)\nseat[0] = \"А\"",
+      "examples": [
+        "The initial assignment of seat is successful."
+      ],
+      "hints": [
+        "Determine the type of seat.",
+        "A comma between values creates a tuple.",
+        "Changing positions of this type is forbidden.",
+        "The exception name starts with 'Type'."
+      ],
+      "feedback": {
+        "pass": "The exception was caused by an attempt to modify a tuple's position.",
+        "fail": "Index 0 is valid. Check whether the type allows assignment."
+      },
+      "explanation": "You can access a tuple's current position for reading. Attempting assignment raises TypeError."
+    },
+    "L13-E02": {
+      "title": "Register both parts",
+      "prompt": "Arrange the lines so that 'A 12' is printed. Each variable must be created before use.",
+      "examples": [
+        "The record is first prepared, then individual names are assigned."
+      ],
+      "hints": [
+        "Find the source of both values.",
+        "ticket must appear before unpacking.",
+        "print uses short names after they are assigned.",
+        "The first line starts with ticket =."
+      ],
+      "feedback": {
+        "pass": "Names are formed from a ready tuple and passed to output.",
+        "fail": "Read each line and find where it gets its data from."
+      },
+      "explanation": "Record creation precedes unpacking, and output receives individual variables."
+    },
+    "L13-E03": {
+      "title": "A tuple with a single element",
+      "prompt": "Given a marker, write one expression that creates a single-element tuple with this value.",
+      "examples": [
+        "If marker = \"A\", the result should be (\"A\",)."
+      ],
+      "hints": [
+        "Store the marker as a single element.",
+        "Parentheses with a single expression only group the value.",
+        "A comma changes the form of the result.",
+        "(marker___)"
+      ],
+      "feedback": {
+        "pass": "The result must have exactly one position of type tuple.",
+        "fail": "Add a comma, even if the element is single."
+      },
+      "explanation": "A comma collects the value into a tuple. Parentheses make the boundaries easy to read.",
+      "caseNames": [
+        "Marker",
+        "Zero",
+        "Tuple as an element"
+      ]
+    },
+    "L13-E04": {
+      "title": "Fix the booking unpacking",
+      "prompt": "Given a booking with three positions: room, row, seat. Fix the unpacking, store the values in room, row, seat, and print them separated by spaces.",
+      "examples": [
+        "For (\"синя\", 2, 9) we expect \"синя 2 9\"."
+      ],
+      "hints": [
+        "Count the positions in booking.",
+        "Each position needs a name.",
+        "The order of variables matches the order of assignment.",
+        "room, ___, seat = booking"
+      ],
+      "feedback": {
+        "pass": "The length of unpacking equals the length of the assignment.",
+        "fail": "The sequence of names must match the sequence of room, row, and seat."
+      },
+      "explanation": "Three positions are unpacked into three variables, and print preserves their order.",
+      "caseNames": [
+        "Standard booking",
+        "Another room"
+      ]
+    },
+    "L13-E05": {
+      "title": "Numeric bounds",
+      "prompt": "Write bounds(values) that returns a pair (minimum, maximum) as a tuple. For [] return (None, None).",
+      "examples": [
+        "bounds([5, 2, 8]) → (2, 8)."
+      ],
+      "hints": [
+        "Protect the function from empty lists.",
+        "Preserve order: first the lower bound.",
+        "A comma after return packages the pair.",
+        "if len(values) == 0:\n    return None, None\nreturn ___(values), ___(values)"
+      ],
+      "feedback": {
+        "pass": "Both bounds are returned in a tuple and the empty result form is preserved.",
+        "fail": "A list of values differs from a tuple, and min of an empty list causes an error."
+      },
+      "explanation": "A comma after return gives a tuple, and the early branch ensures the same two positions with no data.",
+      "caseNames": [
+        "Regular numbers",
+        "One element",
+        "Empty input"
+      ]
+    },
+    "L13-E06": {
+      "title": "Swap the two ends",
+      "prompt": "Given names left and right with arbitrary values, swap their values with a single simultaneous assignment.",
+      "examples": [
+        "If left = \"Б\", right = 4, after swapping left = 4, right = \"Б\"."
+      ],
+      "hints": [
+        "Two old values are needed simultaneously.",
+        "Write the assignment destinations to the left.",
+        "Read names on the right in reverse order.",
+        "left, right = ___, ___"
+      ],
+      "feedback": {
+        "pass": "One assignment swaps both values.",
+        "fail": "Sequential assignments without an intermediate variable lose one previous value."
+      },
+      "explanation": "Both values on the right are evaluated before assignment to the variables on the left.",
+      "caseNames": [
+        "Different types",
+        "Two numbers",
+        "Same text"
+      ]
+    },
+    "L13-E07": {
+      "title": "Session duration",
+      "prompt": "Write session_length(slot). slot is a tuple (start, end) in minutes, where end is not before start. Unpack the tuple and return the difference between end and start.",
+      "examples": [
+        "session_length((15, 45)) → 30."
+      ],
+      "hints": [
+        "Give names to the two parts of the tuple.",
+        "Duration is the difference between end and start.",
+        "Assignment with a list of names unpacks positions.",
+        "start, end = ___\nreturn end - ___"
+      ],
+      "feedback": {
+        "pass": "The difference is calculated with correct positions, including for zero duration.",
+        "fail": "Check the order of unpacking and subtraction."
+      },
+      "explanation": "Unpacking gives individual names, and end - start is more readable than index differences.",
+      "caseNames": [
+        "Thirty minutes",
+        "A momentary event",
+        "From the start of counting"
+      ]
+    },
+    "L13-E08": {
+      "title": "Add a participant to a group",
+      "prompt": "Write enroll(group, person). group is a tuple (name, list of participants). Add person to the end of the nested list in the original tuple and return the number of participants after the change.",
+      "examples": [
+        "For (\"Хор\", [\"Іра\"]) and \"Саша\", the result is 2, and the updated tuple becomes (\"Хор\", [\"Іра\", \"Саша\"])."
+      ],
+      "hints": [
+        "Determine what can be modified.",
+        "Unpacking gives references to the inner list.",
+        "Add using append to this list.",
+        "title, members = group\nmembers.___(person)\nreturn len(___)"
+      ],
+      "feedback": {
+        "pass": "The existing list inside the tuple has been modified.",
+        "fail": "A tuple does not accept new values at a position. The inner list accepts append."
+      },
+      "explanation": "The name members refers to the same list that is stored in the second position.",
+      "caseNames": [
+        "Second person",
+        "First participant"
+      ]
+    },
+    "L13-R01": {
+      "title": "Two results for the report",
+      "prompt": "Write summary(values) that returns (count, sum) as a tuple. The list contains integers. Handle an empty list the same way as usual.",
+      "examples": [
+        "summary([3, -1, 5]) → (3, 7)."
+      ],
+      "hints": [
+        "Distinguish between count and sum.",
+        "Both results can be returned together.",
+        "len and sum already handle an empty list.",
+        "return ___(values), ___(values)"
+      ],
+      "feedback": {
+        "pass": "The count and sum maintain the same order for all inputs.",
+        "fail": "For [] both functions return zero."
+      },
+      "explanation": "Each position is computed independently. The comma forms the required response format.",
+      "caseNames": [
+        "Mixed signs",
+        "No measurements",
+        "There is a zero value"
+      ]
+    },
+    "L13-R02": {
+      "title": "Point label",
+      "prompt": "Write tag_point(point, label). point is a tuple of coordinates (x, y). Return a new tuple (label, x, y).",
+      "examples": [
+        "tag_point((4, 8), \"А\") → (\"А\", 4, 8)."
+      ],
+      "hints": [
+        "A group of three positions is needed.",
+        "First, get the coordinates from point.",
+        "The new label comes first.",
+        "x, y = ___\nreturn label, ___, ___"
+      ],
+      "feedback": {
+        "pass": "A tuple is created with the label and individual coordinates.",
+        "fail": "If returning label and point, the outer tuple will have only two positions."
+      },
+      "explanation": "Unpacking gives separate x and y. Three values in return form a new triple tuple.",
+      "caseNames": [
+        "Positive coordinates",
+        "Negative coordinate"
+      ]
+    }
+  }
+}

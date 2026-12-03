@@ -1,0 +1,263 @@
+{
+  "title": "Independent final project",
+  "summary": "Pass the control, choose a specification and build your own solution. After basic scenarios, explain your solution and check the change in requirements.",
+  "id": "L30",
+  "objectives": [
+    "Complete mixed control and select a project topic.",
+    "Check normal, empty, and invalid scenarios.",
+    "Explain the connection between the data model and the new requirement."
+  ],
+  "reviewed": [
+    "Functions, lists, and dictionaries",
+    "Input and validation",
+    "Boundary tests"
+  ],
+  "notes": [
+    "Criteria relate to behavior and explanations. The number of lines is just a guideline.",
+    "Check output, empty data, duplicates, and incorrect input through individual scenarios.",
+    "Save your own code in a .py file and re-run previous tests after adding a new requirement."
+  ],
+  "skills": [
+    "Check behavior and transfer rules to the new requirement"
+  ],
+  "mentor": {
+    "purpose": "Choose one specification. Record what actions the user can perform, what data should remain between actions, and what should happen after an error. Create your own implementation order.",
+    "syntax": "For a single rule, use `assert actual == expected`. For a menu-based program, record input lines in order using input(), including the exit command. The built-in reference is available and indicates access by reference.",
+    "choice": "Data selection depends on operations. Think about whether order matters and whether data can repeat. A test of the entire command checks interaction, while a test of a single function checks a specific rule.",
+    "trace": "For a rule expecting 9 to pass and 10 to fail, if the limit is 10 and the rule is strictly less: when the boundary becomes inclusive, change the expectation to 10 and save the test for 9.",
+    "repair": "Explain one error through input, expected behavior, actual result, and correction. After basic scenarios, open a new condition in the final project and repeat the same checks."
+  },
+  "examples": [
+    {
+      "title": "Boundary test before changing the requirement",
+      "trace": [
+        "Two tests check the value before and on the boundary.",
+        "If you replace < with <=, the second assert will stop execution."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Behavioral scenario",
+      "types": "State, input data, observed result",
+      "mutation": "Invalid input must leave data intact as per contract",
+      "applies": "Check sequence of commands",
+      "keywords": [
+        "total",
+        "Project",
+        "check"
+      ],
+      "signatureText": "Starting state → input → expected result",
+      "exampleText": "After an invalid command, print the data and compare it with the previous state."
+    }
+  ],
+  "exercises": {
+    "L30-E01": {
+      "title": "Sum and count in the test",
+      "prompt": "Expect exactly one output line\n\nminutes = [2, 2, 5]\nprint(len(minutes[:2]), sum(minutes[:2]), minutes[-1])",
+      "examples": [],
+      "hints": [
+        "Slice from the last element onward",
+        "Record the slice value before computation",
+        "len counts elements, sum adds values",
+        "The slice contains two twos; index -1 reads the last element"
+      ],
+      "feedback": {
+        "pass": "The slice preserves both identical elements",
+        "fail": "Verify the difference between count and sum"
+      },
+      "explanation": "The slice preserves both identical elements"
+    },
+    "L30-E02": {
+      "title": "Safe check of the last value",
+      "prompt": "Write one expression that returns True if `visits` is non-empty and the last value is strictly greater than `limit`. The result must be a boolean",
+      "examples": [],
+      "hints": [
+        "Check whether the last element exists at all",
+        "The left part should return False for an empty list",
+        "bool defines the type, and avoids unsafe access",
+        "bool(…) and …[-1] > …"
+      ],
+      "feedback": {
+        "pass": "Short-circuiting protects index access",
+        "fail": "An empty list must return exactly False"
+      },
+      "explanation": "Short-circuiting protects index access",
+      "caseNames": [
+        "Empty input",
+        "Boundary",
+        "More"
+      ]
+    },
+    "L30-E03": {
+      "title": "Unique open days",
+      "prompt": "Write `open_days(rows)`. Records have `day` and boolean `open`. Return days in order of first open appearance, without duplicates.",
+      "examples": [],
+      "hints": [
+        "Consider the first open appearance.",
+        "Add a day only if it is open and hasn't been recorded yet.",
+        "in checks for duplicates, append preserves order.",
+        "if row['open'] and day not in days:\n    …"
+      ],
+      "feedback": {
+        "pass": "Closed records do not block a later open appearance.",
+        "fail": "If Monday is gone, check when you add a day."
+      },
+      "explanation": "Closed records do not block a later open appearance.",
+      "caseNames": [
+        "Order",
+        "Empty input",
+        "Only closed"
+      ]
+    },
+    "L30-E04": {
+      "title": "Fix the summary hours",
+      "prompt": "Fix `hours_by_room(rows)`. Records have `room` and numeric `hours`. Calculate total hours for each room, keep zero sums.",
+      "examples": [],
+      "hints": [
+        "Find the assignment that overwrites old hours.",
+        "A starting zero is needed only on the first appearance of a room.",
+        "in checks the key, += adds current hours.",
+        "if room not in totals:\n    totals[room] = …\ntotals[room] += …"
+      ],
+      "feedback": {
+        "pass": "Now duplicates are added, and zero keys are retained.",
+        "fail": "A new assignment during each iteration overwrites the sum."
+      },
+      "explanation": "Now duplicates are added, and zero keys are retained.",
+      "caseNames": [
+        "Review",
+        "Empty input",
+        "Correction"
+      ]
+    },
+    "L30-E05": {
+      "title": "Write tests against regressions",
+      "prompt": "There is `ready(count, minimum)` that returns True from minimum inclusive. Write an assert for (2, 3), (3, 3), and (1, 1). The check replaces the ready function so your tests find errors.",
+      "examples": [],
+      "hints": [
+        "Write checks that can catch incorrect functions.",
+        "Define expectations for each pair before execution.",
+        "assert raises AssertionError when the condition is false.",
+        "assert ready(…, …) == …"
+      ],
+      "feedback": {
+        "pass": "Different boundaries were checked to ensure the parameter is actually considered.",
+        "fail": "A test for (3, 3) needs to be separate from (2, 3)."
+      },
+      "explanation": "Different boundaries were checked to ensure the parameter is actually considered.",
+      "caseNames": [
+        "Correct",
+        "Boundary missed",
+        "Extra value",
+        "Fixed boundary"
+      ]
+    },
+    "L30-E06": {
+      "title": "Voting for books",
+      "prompt": "Write a console program. `vote` reads a book name and adds a vote; for an empty name, print `порожньо`. `count` reads a book name and prints its vote count (0 for unknown names). `exit` exits; any other command prints `невідомо`. Use input() without a prompt.",
+      "examples": [],
+      "hints": [
+        "Determine what should survive one command.",
+        "Match the command with the action and the moment of additional reading.",
+        "For a new name, initialize the counter, then add a vote.",
+        "votes = {}\nwhile True:\n    command = input()\n    if command == …:\n        break\n    …"
+      ],
+      "feedback": {
+        "pass": "Several consecutive commands in one state have been verified.",
+        "fail": "vote and count read one additional line; exit does not read it."
+      },
+      "explanation": "Several consecutive commands in one state have been verified.",
+      "caseNames": [
+        "Empty state",
+        "Repeat",
+        "Early exit"
+      ]
+    },
+    "L30-E07": {
+      "title": "Move the rule to an exception",
+      "prompt": "Write `notice(count, minimum, urgent)`. If urgent is True, return `терміново`. Otherwise, return `готово` if count reaches minimum, or `чекаємо`.",
+      "examples": [],
+      "hints": [
+        "State the priority of a new exception.",
+        "Check that urgency works with different numbers.",
+        "An early return separates the priority response.",
+        "if urgent:\n    return …\nif count >= minimum:\n    return …"
+      ],
+      "feedback": {
+        "pass": "The new exception preserves old results for normal cases.",
+        "fail": "Check the case when urgency and readiness are both true."
+      },
+      "explanation": "The new exception preserves old results for normal cases.",
+      "caseNames": [
+        "Urgent until the limit",
+        "Urgent at the limit",
+        "Ready",
+        "Not ready"
+      ]
+    },
+    "L30-E08": {
+      "title": "Separate computation from output",
+      "prompt": "Create `average(values)`: return the average of numbers or None for an empty list. For the given `values`, call the function. Print `немає` if None, otherwise the number with one decimal place. Zero can be the average.",
+      "examples": [],
+      "hints": [
+        "No average and average zero are different.",
+        "Return a number or None, then choose the text.",
+        "The condition is None checks specifically for None.",
+        "result = average(values)\nif result is None:\n    …\nelse:\n    …"
+      ],
+      "feedback": {
+        "pass": "Zero and empty input are shown differently.",
+        "fail": "If 0.0 is replaced by a message, check the output condition."
+      },
+      "explanation": "Zero and empty input are shown differently.",
+      "caseNames": [
+        "Fractional",
+        "Empty input",
+        "Zero"
+      ]
+    },
+    "L30-R01": {
+      "title": "Protect against an unknown key",
+      "prompt": "Given `stock`, name `name`, and number `needed`. Write a boolean expression that checks whether the key exists and whether its count is not less than needed.",
+      "examples": [],
+      "hints": [
+        "Check key availability before accessing it.",
+        "The right operand makes sense only after a successful left operand.",
+        "in checks for keys in a dictionary.",
+        "… in stock and stock[…] >= …"
+      ],
+      "feedback": {
+        "pass": "The absence of a key does not cause a KeyError.",
+        "fail": "Check the order of operands and whether the boundary is inclusive."
+      },
+      "explanation": "The absence of a key does not cause a KeyError.",
+      "caseNames": [
+        "Unknown",
+        "Equal",
+        "Insufficient"
+      ]
+    },
+    "L30-R02": {
+      "title": "Select badges for the event",
+      "prompt": "Write `choose_badges(entries)` for records with `badge` and `approved` (bool). Return badges longer than one character. Preserve order and duplicates.",
+      "examples": [],
+      "hints": [
+        "Two conditions are needed for filtering.",
+        "Collect a new list in the order of iteration.",
+        "Use len on badge, not on the record.",
+        "[row['badge'] for row in entries if … and …]"
+      ],
+      "feedback": {
+        "pass": "Duplicates are retained by contract.",
+        "fail": "A single character does not pass, even if approved is True."
+      },
+      "explanation": "Duplicates are retained by contract.",
+      "caseNames": [
+        "Two matches",
+        "No records",
+        "Empty title"
+      ]
+    }
+  }
+}

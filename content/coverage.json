@@ -1,0 +1,644 @@
+{
+  "lessons": 30,
+  "levels": 11,
+  "originals": 240,
+  "reviewVariants": 60,
+  "references": 135,
+  "projects": 8,
+  "examples": 95,
+  "pythonSolutions": 241,
+  "pythonCases": 743,
+  "fixedSolutions": 59,
+  "capstoneSpecifications": 3,
+  "coverage": [
+    {
+      "id": "L01",
+      "level": 1,
+      "title": "Змінні та виконання коду",
+      "concepts": [
+        "assignment",
+        "reassignment",
+        "print()",
+        "comments",
+        "indentation",
+        "str/int/float",
+        "type()"
+      ],
+      "prerequisites": [],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 5
+    },
+    {
+      "id": "L02",
+      "level": 1,
+      "title": "Арифметика та порядок операцій",
+      "concepts": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "//",
+        "%",
+        "**",
+        "unary -",
+        "parentheses",
+        "string repetition"
+      ],
+      "prerequisites": [
+        "L01"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 6
+    },
+    {
+      "id": "L03",
+      "level": 1,
+      "title": "Вбудовані функції та перетворення",
+      "concepts": [
+        "min()",
+        "max()",
+        "abs()",
+        "round()",
+        "int()",
+        "float()",
+        "str()",
+        "type()"
+      ],
+      "prerequisites": [
+        "L02"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 8,
+      "project": "Калькулятор покупки"
+    },
+    {
+      "id": "L04",
+      "level": 2,
+      "title": "Власна функція",
+      "concepts": [
+        "def",
+        "function name",
+        "parameters",
+        "arguments",
+        "call",
+        "return",
+        "scope basics"
+      ],
+      "prerequisites": [
+        "L03"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 3
+    },
+    {
+      "id": "L05",
+      "level": 2,
+      "title": "Параметри, None та побічні ефекти",
+      "concepts": [
+        "default arguments",
+        "keyword and positional args",
+        "None",
+        "print vs return",
+        "side effects",
+        "print sep/end"
+      ],
+      "prerequisites": [
+        "L04"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 4
+    },
+    {
+      "id": "L06",
+      "level": 2,
+      "title": "Документація та функції як аргументи",
+      "concepts": [
+        "help()",
+        "docstrings",
+        "reference vs call",
+        "higher-order functions",
+        "max(key=...)"
+      ],
+      "prerequisites": [
+        "L05"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 3
+    },
+    {
+      "id": "L07",
+      "level": 3,
+      "title": "Булеві значення та порівняння",
+      "concepts": [
+        "bool",
+        "True",
+        "False",
+        "==",
+        "!=",
+        "<",
+        ">",
+        "<=",
+        ">=",
+        "%"
+      ],
+      "prerequisites": [
+        "L06"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 4
+    },
+    {
+      "id": "L08",
+      "level": 3,
+      "title": "Складні умови",
+      "concepts": [
+        "and",
+        "or",
+        "not",
+        "precedence",
+        "bool()",
+        "truthiness"
+      ],
+      "prerequisites": [
+        "L07"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 3
+    },
+    {
+      "id": "L09",
+      "level": 3,
+      "title": "Розгалуження",
+      "concepts": [
+        "if",
+        "elif",
+        "else",
+        "indentation",
+        "first matching branch",
+        "nested if"
+      ],
+      "prerequisites": [
+        "L08"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 2
+    },
+    {
+      "id": "L10",
+      "level": 4,
+      "title": "Списки та індекси",
+      "concepts": [
+        "list",
+        "nested lists",
+        "zero/negative index",
+        "len()",
+        "IndexError"
+      ],
+      "prerequisites": [
+        "L09"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 3
+    },
+    {
+      "id": "L11",
+      "level": 4,
+      "title": "Зрізи і зміна елементів",
+      "concepts": [
+        "start:stop",
+        "omitted boundaries",
+        "negative slices",
+        "list mutation and slice assignment"
+      ],
+      "prerequisites": [
+        "L10"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 3
+    },
+    {
+      "id": "L12",
+      "level": 4,
+      "title": "Функції та методи списків",
+      "concepts": [
+        "append()",
+        "pop()",
+        "index()",
+        "in",
+        "len()",
+        "sorted()",
+        "sum()",
+        "min()",
+        "max()"
+      ],
+      "prerequisites": [
+        "L11"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 9,
+      "project": "Список покупок"
+    },
+    {
+      "id": "L13",
+      "level": 5,
+      "title": "Кортежі та розпакування",
+      "concepts": [
+        "tuple",
+        "immutability",
+        "tuple syntax",
+        "unpacking",
+        "multiple returns",
+        "swap"
+      ],
+      "prerequisites": [
+        "L12"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 4
+    },
+    {
+      "id": "L14",
+      "level": 5,
+      "title": "Об’єкти, атрибути та методи",
+      "concepts": [
+        "dot syntax",
+        "attribute",
+        "method reference/call",
+        "type()",
+        "help()",
+        "int.imag",
+        "bit_length()",
+        "float.as_integer_ratio()"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 6
+    },
+    {
+      "id": "L15",
+      "level": 5,
+      "title": "Змішана практика колекцій",
+      "concepts": [
+        "lists",
+        "tuples",
+        "nested access",
+        "function call",
+        "mutation",
+        "membership"
+      ],
+      "prerequisites": [
+        "L14"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 4,
+      "project": "Редактор числових показників"
+    },
+    {
+      "id": "L16",
+      "level": 6,
+      "title": "Цикл for",
+      "concepts": [
+        "for ... in ...",
+        "iteration variable",
+        "lists",
+        "tuples",
+        "strings",
+        "print(end=...)"
+      ],
+      "prerequisites": [
+        "L15"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 3
+    },
+    {
+      "id": "L17",
+      "level": 6,
+      "title": "range та накопичення",
+      "concepts": [
+        "range()",
+        "accumulator",
+        "counter",
+        "+=",
+        "conditional filtering",
+        "multiplication product"
+      ],
+      "prerequisites": [
+        "L16"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 3
+    },
+    {
+      "id": "L18",
+      "level": 6,
+      "title": "while та list comprehensions",
+      "concepts": [
+        "while",
+        "termination",
+        "infinite loop",
+        "list comprehensions",
+        "filter and transform"
+      ],
+      "prerequisites": [
+        "L17"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 2,
+      "references": 2,
+      "project": "Числовий аналізатор замірів"
+    },
+    {
+      "id": "L19",
+      "level": 7,
+      "title": "Рядки як послідовності",
+      "concepts": [
+        "single/double/triple quotes",
+        "escape sequences",
+        "newline",
+        "immutable str",
+        "indexing",
+        "slicing",
+        "iteration"
+      ],
+      "prerequisites": [
+        "L18"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 5
+    },
+    {
+      "id": "L20",
+      "level": 7,
+      "title": "Методи рядків і форматування",
+      "concepts": [
+        "upper()",
+        "lower()",
+        "index()",
+        "startswith()",
+        "endswith()",
+        "split()",
+        "join()",
+        "str()",
+        "concatenation",
+        "str.format()",
+        "format specifiers"
+      ],
+      "prerequisites": [
+        "L19"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 10,
+      "project": "Аналізатор рядка"
+    },
+    {
+      "id": "L21",
+      "level": 8,
+      "title": "Ключі та значення",
+      "concepts": [
+        "dict",
+        "key/value",
+        "access",
+        "assignment",
+        "in",
+        "KeyError",
+        "nested access"
+      ],
+      "prerequisites": [
+        "L20"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 5
+    },
+    {
+      "id": "L22",
+      "level": 8,
+      "title": "Перебір словника та частоти",
+      "concepts": [
+        "keys()",
+        "values()",
+        "items()",
+        "for k",
+        "v",
+        "dict comprehensions",
+        "counting",
+        "list of dicts"
+      ],
+      "prerequisites": [
+        "L21"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 5,
+      "project": "Аналізатор частот слів"
+    },
+    {
+      "id": "L23",
+      "level": 9,
+      "title": "Імпорт та документація",
+      "concepts": [
+        "import",
+        "from",
+        "as",
+        "modules",
+        "namespaces",
+        "submodules",
+        "math",
+        "dir()",
+        "help()",
+        "type()"
+      ],
+      "prerequisites": [
+        "L22"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 10
+    },
+    {
+      "id": "L24",
+      "level": 9,
+      "title": "NumPy та оператори",
+      "concepts": [
+        "numpy as np",
+        "array/asarray",
+        "shape",
+        "mean()",
+        "tolist()",
+        "indexing",
+        "vector arithmetic",
+        "Boolean arrays",
+        "operator overloading"
+      ],
+      "prerequisites": [
+        "L23"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 5,
+      "references": 7
+    },
+    {
+      "id": "L25",
+      "level": 10,
+      "title": "Алгоритм перед кодом",
+      "concepts": [
+        "inputs",
+        "outputs",
+        "constraints",
+        "pseudocode",
+        "decomposition",
+        "selecting known functions"
+      ],
+      "prerequisites": [
+        "L24"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 3,
+      "references": 4
+    },
+    {
+      "id": "L26",
+      "level": 10,
+      "title": "Введення користувача та меню",
+      "concepts": [
+        "input()",
+        "int/float conversion",
+        "basic try/except ValueError",
+        "break/continue",
+        "while menu"
+      ],
+      "prerequisites": [
+        "L25"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 4
+    },
+    {
+      "id": "L27",
+      "level": 10,
+      "title": "Дебаг та тестування",
+      "concepts": [
+        "traceback",
+        "edge cases",
+        "pure functions",
+        "incremental implementation",
+        "basic assert"
+      ],
+      "prerequisites": [
+        "L26"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 4,
+      "references": 4,
+      "project": "Мініпроєкт: облік залишків"
+    },
+    {
+      "id": "L28",
+      "level": 11,
+      "title": "Проєктування без шаблону",
+      "concepts": [
+        "requirements",
+        "input/output",
+        "data model",
+        "function boundaries",
+        "tests"
+      ],
+      "prerequisites": [
+        "L27"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 1,
+      "references": 2
+    },
+    {
+      "id": "L29",
+      "level": 11,
+      "title": "Інтеграція і перевірка",
+      "concepts": [
+        "menu loop",
+        "function integration",
+        "validation",
+        "formatting",
+        "edge cases",
+        "refactoring"
+      ],
+      "prerequisites": [
+        "L28"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 1,
+      "references": 3,
+      "project": "Репетиція · черга звернень"
+    },
+    {
+      "id": "L30",
+      "level": 11,
+      "title": "Фінальний самостійний проєкт",
+      "concepts": [
+        "independent capstone",
+        "testing",
+        "explanation",
+        "transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "scored": 8,
+      "review": 2,
+      "examples": 1,
+      "references": 1
+    }
+  ]
+}

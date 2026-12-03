@@ -1,0 +1,708 @@
+{
+  "id": "L09",
+  "level": 3,
+  "title": "Розгалуження",
+  "prerequisites": [
+    "L08"
+  ],
+  "introduced": [
+    "if",
+    "elif",
+    "else",
+    "indentation",
+    "first matching branch",
+    "nested if"
+  ],
+  "reviewed": [
+    "Умови і булеві вирази",
+    "Параметри та return",
+    "Включні межі"
+  ],
+  "objectives": [
+    "Побудувати ланцюжок if / elif / else",
+    "Вибрати порядок для умов, які перетинаються",
+    "Порівняти вкладені та незалежні перевірки"
+  ],
+  "skills": [
+    {
+      "id": "L09-application",
+      "label": "Перетворювати правила на впорядковані гілки"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Порівняння дає відповідь. Коли від неї залежить дія, потрібне розгалуження. Наприклад, система вентиляції може бути вимкнена, працювати в звичайному режимі або з максимальною потужністю.",
+    "syntax": "`if умова:` відкриває перший блок. Наступна гілка `elif умова:` перевіряється лише якщо попередні були хибні. `else:` без умови виконується, коли інших збігів не було. Заголовки вирівняй, код під кожним відсунь на чотири пробіли.",
+    "choice": "Коли результат має бути один, ланцюжок з elif відповідає задачі. Коли дві незалежні дії можуть відбутися разом, використай два if. Вкладений if доречний, якщо внутрішня умова має сенс лише після проходження зовнішньої, наприклад спершу перевір наявність товару.",
+    "trace": "Для температури 31 перша перевірка `temperature >= 29` істинна, тож гілка повертає «максимум». Для 26 перша умова хибна, друга `temperature >= 24` істинна й повертає «норма». Для 23 обидві хибні й виконується else.",
+    "repair": "Якщо перевірити `temperature >= 24` перед `temperature >= 29`, вищі температури потраплять у ширшу гілку раніше. Аналізуй межі та відступи: else належить заголовку на тому самому рівні."
+  },
+  "examples": [
+    {
+      "title": "Режим вентиляції",
+      "code": "def fan_mode(temperature):\n    if temperature >= 29:\n        return 'максимум'\n    elif temperature >= 24:\n        return 'норма'\n    else:\n        return 'вимкнено'\n\nprint(fan_mode(31), fan_mode(24), fan_mode(23))",
+      "expect": {
+        "stdout": "максимум норма вимкнено\n"
+      },
+      "trace": [
+        "Перша гілка охоплює температуру 31.",
+        "Значення 24 потрапляє до середньої гілки, а 23 до останньої."
+      ]
+    },
+    {
+      "title": "Дві незалежні дії",
+      "code": "missing = True\nurgent = True\nif missing:\n    print('Запитати постачальника')\nif urgent:\n    print('Сповістити клієнта')",
+      "expect": {
+        "stdout": "Запитати постачальника\nСповістити клієнта\n"
+      },
+      "trace": [
+        "Спрацьовує перший if і друкує запит.",
+        "Другий if перевіряється окремо і друкує сповіщення."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "if",
+      "signature": "if condition: …",
+      "types": "Умова оцінюється за істинністю",
+      "mutation": "Запускає лише відповідне тіло",
+      "applies": "Початок гілок і незалежна умова",
+      "keywords": [
+        "якщо",
+        "дія",
+        "вкладена перевірка"
+      ],
+      "example": "if stock:\n    if urgent:\n        print('сьогодні')"
+    },
+    {
+      "name": "elif / else",
+      "signature": "elif condition: … / else: …",
+      "types": "elif перевіряє умову; else умови не має",
+      "mutation": "Запускається лише перша гілка, що підходить",
+      "applies": "Після if на тому ж рівні",
+      "keywords": [
+        "інакше",
+        "класифікація",
+        "перша гілка"
+      ],
+      "example": "if seats > 9:\n    print('група')\nelse:\n    print('звичайний')",
+      "nonexample": "else seats < 10:"
+    }
+  ],
+  "notes": [
+    "if / elif / else — максимум одна гілка, незалежні if — скільки умов істинні.",
+    "Відступи визначають вкладеність і належність else.",
+    "Випиши конкретні значення на кожній межі перед запуском."
+  ],
+  "tasks": [
+    {
+      "id": "L09-E01",
+      "format": "prediction",
+      "title": "Перша гілка проти всіх перевірок",
+      "prompt": "Що надрукують ці гілки? Запиши слова у порядку появи, по одному на рядок.\n\nage = 25\nif age >= 18:\n    print('A')\nelif age >= 21:\n    print('B')\nif age >= 21:\n    print('C')",
+      "grade": {
+        "kind": "trace",
+        "answer": "A\nC"
+      },
+      "hints": [
+        "Другий if починає незалежну перевірку.",
+        "Рядок elif пропускається після True.",
+        "Перша умова вже охоплює 25.",
+        "Перевір ланцюжок A/B, потім перевір C."
+      ],
+      "feedback": {
+        "pass": "Спрацювала гілка A, а незалежний if додав C.",
+        "fail": "Те, що 25 підходить також під age >= 21, не робить elif активним."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E02",
+      "format": "recall",
+      "title": "Умова біля першої гілки",
+      "prompt": "Запиши лише булевий вираз для заголовка if: значення `total` має бути 500 або більше, а `has_stock` має бути True.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Є на межі",
+            "expected": true,
+            "setup": "total = 500\nhas_stock = True"
+          },
+          {
+            "name": "Суми не вистачає",
+            "expected": false,
+            "setup": "total = 499\nhas_stock = True"
+          },
+          {
+            "name": "Немає товару",
+            "expected": false,
+            "setup": "total = 800\nhas_stock = False"
+          }
+        ],
+        "syntax": [
+          "And"
+        ]
+      },
+      "hints": [
+        "Гілка потребує обох умов.",
+        "Порогове порівняння включає 500.",
+        "Використай and між порогом та наявністю.",
+        "total … 500 and …"
+      ],
+      "feedback": {
+        "pass": "Обидві умови перевірені на межових випадках.",
+        "fail": "Сама наявність або сама сума недостатня."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-condition",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E03",
+      "format": "order",
+      "title": "Постав вузьку умову першою",
+      "prompt": "Упорядкуй п’ять рядків заголовків і дій, щоб спочатку обрати преміальний рівень від 1000, потім стандартний від 500; останнім повинен стояти `else:` (його тіло вже є далі).",
+      "grade": {
+        "kind": "order",
+        "answer": [
+          3,
+          1,
+          0,
+          4,
+          2
+        ],
+        "options": [
+          "elif total >= 500:",
+          "    print('преміум')",
+          "else:",
+          "if total >= 1000:",
+          "    print('стандарт')"
+        ]
+      },
+      "hints": [
+        "Великі суми повинні пройти окремо.",
+        "Почни з if, а блок став одразу під заголовком.",
+        "Під elif постав стандарт, після нього else.",
+        "Вузька гілка, ширша гілка, залишок."
+      ],
+      "feedback": {
+        "pass": "Перша умова охоплює правильний піднабір.",
+        "fail": "Перевір, що дії належать гілкам за відступом."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E04",
+      "format": "code",
+      "title": "Класифікатор доставки",
+      "prompt": "Напиши `shipping(total)`: від 1000 поверни 0, від 500 включно до 1000 невключно — 50, нижче 500 — 90. Точні значення 500 та 1000 входять у вищі категорії.",
+      "grade": {
+        "kind": "function",
+        "entry": "shipping",
+        "cases": [
+          {
+            "name": "Початок",
+            "expected": 90,
+            "args": [
+              0
+            ]
+          },
+          {
+            "name": "Майже середня",
+            "expected": 90,
+            "args": [
+              499
+            ]
+          },
+          {
+            "name": "Середня межа",
+            "expected": 50,
+            "args": [
+              500
+            ]
+          },
+          {
+            "name": "Перед верхньою",
+            "expected": 50,
+            "args": [
+              999
+            ]
+          },
+          {
+            "name": "Верхня межа",
+            "expected": 0,
+            "args": [
+              1000
+            ]
+          },
+          {
+            "name": "Велика сума",
+            "expected": 0,
+            "args": [
+              1820
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Віддай кожній сумі лише один тариф.",
+        "Спершу запитай про найвищий поріг.",
+        "Заверши останню категорію через else або фінальний return.",
+        "def shipping(total):\n    if total >= …:\n        return …\n    elif …:\n        return …\n    return …"
+      ],
+      "feedback": {
+        "pass": "Точні межі й усі три категорії пройшли перевірку.",
+        "fail": "Сума 1000 також підходить під >=500; перевір порядок."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-bands",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E05",
+      "format": "code",
+      "title": "Готовність замовлення",
+      "prompt": "Створи `order_status(total, available, category)`. Без наявності поверни `'немає'`. Інакше для категорії `'gift'` та суми від 300 поверни `'подарунок'`. Для решти наявних замовлень поверни `'звичайне'`.",
+      "grade": {
+        "kind": "function",
+        "entry": "order_status",
+        "cases": [
+          {
+            "name": "Немає незалежно від категорії",
+            "expected": "немає",
+            "args": [
+              400,
+              false,
+              "gift"
+            ]
+          },
+          {
+            "name": "Подарунок на межі",
+            "expected": "подарунок",
+            "args": [
+              300,
+              true,
+              "gift"
+            ]
+          },
+          {
+            "name": "Нижче межі",
+            "expected": "звичайне",
+            "args": [
+              299,
+              true,
+              "gift"
+            ]
+          },
+          {
+            "name": "Інша категорія",
+            "expected": "звичайне",
+            "args": [
+              500,
+              true,
+              "book"
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Спочатку відсікай випадок без товару.",
+        "Після раннього return залишаються наявні замовлення.",
+        "Для подарунка поєднай два порівняння через and.",
+        "if not available:\n    return …\nif …:\n    return …\nreturn …"
+      ],
+      "feedback": {
+        "pass": "Перевірка наявності має пріоритет над категорією і сумою.",
+        "fail": "Подарункова категорія сама не обходить наявність."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e5",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E06",
+      "format": "code",
+      "title": "Одна знижка замість двох",
+      "prompt": "Виправ `saving(total)`: поверни 30 при total від 300, 10 при total від 100 до 299, 0 інакше. Нараховуй один найбільший варіант.",
+      "grade": {
+        "kind": "function",
+        "entry": "saving",
+        "cases": [
+          {
+            "name": "Без знижки",
+            "expected": 0,
+            "args": [
+              99
+            ]
+          },
+          {
+            "name": "Перша межа",
+            "expected": 10,
+            "args": [
+              100
+            ]
+          },
+          {
+            "name": "Друга межа",
+            "expected": 30,
+            "args": [
+              300
+            ]
+          },
+          {
+            "name": "Велика сума",
+            "expected": 30,
+            "args": [
+              400
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "У великій сумі обидві початкові умови виконуються.",
+        "Зв’яжи дві умови в один ланцюжок.",
+        "Найбільший поріг уже стоїть першим, зміни другий заголовок.",
+        "if total >= 300:\n    saving_amount = 30\n… total >= 100:\n    saving_amount = 10"
+      ],
+      "feedback": {
+        "pass": "Ланцюжок виконує тільки один варіант.",
+        "fail": "Другий незалежний if перезаписує першу знижку."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e6",
+      "starter": "def saving(total):\n    saving_amount = 0\n    if total >= 300:\n        saving_amount = 30\n    if total >= 100:\n        saving_amount = 10\n    return saving_amount",
+      "examples": []
+    },
+    {
+      "id": "L09-E07",
+      "format": "code",
+      "title": "Сповіщення різним адресатам",
+      "prompt": "Для наданих булевих `delayed` і `first_order` надрукуй `'склад'`, якщо є затримка, і `'підтримка'`, якщо це перше замовлення. Коли працюють обидві умови, надрукуй обидва слова у цьому порядку, окремими рядками.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Обидва",
+            "setup": "delayed = True\nfirst_order = True",
+            "stdout": "склад\nпідтримка\n"
+          },
+          {
+            "name": "Перше без затримки",
+            "setup": "delayed = False\nfirst_order = True",
+            "stdout": "підтримка\n"
+          },
+          {
+            "name": "Затримка",
+            "setup": "delayed = True\nfirst_order = False",
+            "stdout": "склад\n"
+          },
+          {
+            "name": "Без сповіщень",
+            "setup": "delayed = False\nfirst_order = False",
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Є дві дії, які не виключають одна одну.",
+        "Перевір кожну змінну незалежно.",
+        "Для другої умови також потрібен if.",
+        "if delayed:\n    print(…)\nif …:\n    print(…)"
+      ],
+      "feedback": {
+        "pass": "Дві дії можуть відбутися разом і зберігають порядок.",
+        "fail": "elif пропускає другу дію, якщо сталася перша."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e7",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-E08",
+      "format": "code",
+      "title": "Вкладена перевірка кімнати",
+      "prompt": "Створи `meeting(available, remote)`. Якщо кімната доступна і remote=True, поверни `'гібрид'`; якщо кімната доступна без remote — `'кімната'`; якщо кімната недоступна, але remote=True — `'онлайн'`; інакше — `'скасовано'`. Спробуй вкладений if.",
+      "grade": {
+        "kind": "function",
+        "entry": "meeting",
+        "cases": [
+          {
+            "name": "Гібрид",
+            "expected": "гібрид",
+            "args": [
+              true,
+              true
+            ]
+          },
+          {
+            "name": "Лише кімната",
+            "expected": "кімната",
+            "args": [
+              true,
+              false
+            ]
+          },
+          {
+            "name": "Онлайн",
+            "expected": "онлайн",
+            "args": [
+              false,
+              true
+            ]
+          },
+          {
+            "name": "Нічого",
+            "expected": "скасовано",
+            "args": [
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Спочатку розділи випадки за наявністю кімнати.",
+        "У кожному з двох шляхів перевір remote.",
+        "Перший вкладений if має ще один рівень відступів.",
+        "if available:\n    if remote:\n        return …\n    return …\nif remote:\n    return …"
+      ],
+      "feedback": {
+        "pass": "Окремо оброблено всі чотири комбінації.",
+        "fail": "Якщо завжди повертається кімната при available, вкладена перевірка недосяжна."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L09-R01",
+      "format": "recall",
+      "title": "Сувора верхня межа",
+      "prompt": "Для наданої `minutes` напиши умову заголовка if, яка дає True, якщо `minutes` строго менша за 15 або 60 і більше. Запиши тільки вираз.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Менший",
+            "expected": true,
+            "setup": "minutes = 14"
+          },
+          {
+            "name": "Початок вікна",
+            "expected": false,
+            "setup": "minutes = 15"
+          },
+          {
+            "name": "Поза вікном",
+            "expected": true,
+            "setup": "minutes = 60"
+          }
+        ],
+        "syntax": [
+          "Or"
+        ]
+      },
+      "hints": [
+        "Умови описують частини з різних боків дозволеного вікна.",
+        "Межа 15 не входить, а 60 входить.",
+        "Для двох альтернатив потрібне or.",
+        "minutes … 15 or minutes … 60"
+      ],
+      "feedback": {
+        "pass": "Два порівняння відділяють обидві зовнішні частини.",
+        "fail": "Перевір точні значення 15 і 60."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-condition",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L09-R02",
+      "format": "code",
+      "title": "Квиток у музеї",
+      "prompt": "Напиши `admission(age, member)`: член музею заходить безкоштовно; без членства діти до 7 років теж безкоштовно, вік від 7 до 17 — 40, дорослі — 80.",
+      "grade": {
+        "kind": "function",
+        "entry": "admission",
+        "cases": [
+          {
+            "name": "Член дорослий",
+            "expected": 0,
+            "args": [
+              42,
+              true
+            ]
+          },
+          {
+            "name": "Молодша дитина",
+            "expected": 0,
+            "args": [
+              6,
+              false
+            ]
+          },
+          {
+            "name": "Нижня межа",
+            "expected": 40,
+            "args": [
+              7,
+              false
+            ]
+          },
+          {
+            "name": "Верхня дитяча",
+            "expected": 40,
+            "args": [
+              17,
+              false
+            ]
+          },
+          {
+            "name": "Дорослий",
+            "expected": 80,
+            "args": [
+              18,
+              false
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Спершу відсікай тих, кому оплата не потрібна.",
+        "Поєднай членство і молодший вік як альтернативи.",
+        "Друга умова перевіряє верхню межу дитячої ціни.",
+        "if member or age < …:\n    return …\nelif age < …:\n    return …\nreturn …"
+      ],
+      "feedback": {
+        "pass": "Членство діє незалежно від віку, і обидва пороги перевірені.",
+        "fail": "Тест 7 і 18 допомагає перевірити потрібний знак."
+      },
+      "prerequisites": [
+        "L08"
+      ],
+      "skills": [
+        "L09-application"
+      ],
+      "family": "L09-bands",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L09-E02",
+    "L09-E03",
+    "L09-E04",
+    "L09-E05",
+    "L09-E07"
+  ],
+  "summary": "Перевір, чи потрібен один вибір або кілька незалежних дій. Для одного вибору розмісти правила в порядку пріоритету і протестуй межі.",
+  "solutions": {
+    "L09-E01": {
+      "answer": "A\nC",
+      "explanation": "Спрацювала гілка A, а незалежний if додав C."
+    },
+    "L09-E02": {
+      "answer": "total >= 500 and has_stock",
+      "explanation": "Обидві умови перевірені на межових випадках."
+    },
+    "L09-E03": {
+      "answer": [
+        3,
+        1,
+        0,
+        4,
+        2
+      ],
+      "explanation": "Перша умова охоплює правильний піднабір."
+    },
+    "L09-E04": {
+      "answer": "def shipping(total):\n    if total >= 1000:\n        return 0\n    elif total >= 500:\n        return 50\n    else:\n        return 90",
+      "explanation": "Точні межі й усі три категорії пройшли перевірку."
+    },
+    "L09-E05": {
+      "answer": "def order_status(total, available, category):\n    if not available:\n        return 'немає'\n    if category == 'gift' and total >= 300:\n        return 'подарунок'\n    return 'звичайне'",
+      "explanation": "Перевірка наявності має пріоритет над категорією і сумою."
+    },
+    "L09-E06": {
+      "answer": "def saving(total):\n    saving_amount = 0\n    if total >= 300:\n        saving_amount = 30\n    elif total >= 100:\n        saving_amount = 10\n    return saving_amount",
+      "explanation": "Ланцюжок виконує тільки один варіант."
+    },
+    "L09-E07": {
+      "answer": "if delayed:\n    print('склад')\nif first_order:\n    print('підтримка')",
+      "explanation": "Дві дії можуть відбутися разом і зберігають порядок."
+    },
+    "L09-E08": {
+      "answer": "def meeting(available, remote):\n    if available:\n        if remote:\n            return 'гібрид'\n        return 'кімната'\n    if remote:\n        return 'онлайн'\n    return 'скасовано'",
+      "explanation": "Окремо оброблено всі чотири комбінації."
+    },
+    "L09-R01": {
+      "answer": "minutes < 15 or minutes >= 60",
+      "explanation": "Два порівняння відділяють обидві зовнішні частини."
+    },
+    "L09-R02": {
+      "answer": "def admission(age, member):\n    if member or age < 7:\n        return 0\n    elif age < 18:\n        return 40\n    else:\n        return 80",
+      "explanation": "Членство діє незалежно від віку, і обидва пороги перевірені."
+    }
+  }
+}

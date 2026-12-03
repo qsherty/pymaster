@@ -1,0 +1,663 @@
+{
+  "id": "L04",
+  "level": 2,
+  "title": "Власна функція",
+  "prerequisites": [
+    "L03"
+  ],
+  "introduced": [
+    "def",
+    "function name",
+    "parameters",
+    "arguments",
+    "call",
+    "return",
+    "scope basics"
+  ],
+  "reviewed": [
+    "Присвоєння",
+    "Арифметичні вирази",
+    "Виклики min() та abs()"
+  ],
+  "objectives": [
+    "Відрізнити заголовок функції від виклику",
+    "Передати аргументи, повернути значення і перевірити його на межі",
+    "Простежити, як у кожному виклику створюються локальні імена"
+  ],
+  "skills": [
+    {
+      "id": "L04-application",
+      "label": "Визначати, викликати й перевіряти функцію з результатом"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Коли треба застосовувати однакову формулу до різних вимірів, дай їй ім’я. Власна функція описує, що зробити з вхідними даними, і може повернути результат.",
+    "syntax": "У `def to_minutes(hours, extra):` ім’я функції стоїть після def, параметри — у дужках, двокрапка відкриває тіло. Рядки тіла відсуваємо на чотири пробіли. `to_minutes(2, 15)` — виклик з аргументами. `return hours * 60 + extra` завершує цей виклик і віддає значення.",
+    "choice": "Один арифметичний рядок можна записати прямо там, де він потрібен. Функція доречна, коли правило повторюється або має змістовну назву. Вибери `return`, коли результат піде в наступні обчислення.",
+    "trace": "Після def ім’я to_minutes доступне, а тіло ще не виконалося. У `duration = to_minutes(2, 15)` локальні hours і extra отримують 2 та 15. Вираз дає 135, і return передає 135 у duration.",
+    "repair": "Ім’я, створене всередині функції, доступне у її локальній області. Поверни потрібне значення через return і збережи його під час виклику. Код нижче за виконаний return у цьому виклику вже не виконається."
+  },
+  "examples": [
+    {
+      "title": "Зведення годин і хвилин",
+      "code": "def to_minutes(hours, extra):\n    total_minutes = hours * 60 + extra\n    return total_minutes\n\nprint(to_minutes(2, 15))\nprint(to_minutes(0, 35))",
+      "expect": {
+        "stdout": "135\n35\n"
+      },
+      "trace": [
+        "Перший виклик складає 120 і 15.",
+        "Другий виклик створює власні локальні значення; годин немає, тому маємо 35 хвилин."
+      ]
+    },
+    {
+      "title": "Локальне ім’я",
+      "code": "def width_in_cm(width):\n    cm = width * 100\n    return cm\n\nprint(cm)",
+      "expect": {
+        "error": "NameError"
+      },
+      "trace": [
+        "Зовнішній print шукає cm у своїй області імен.",
+        "Виклич width_in_cm і використай її результат."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "def",
+      "signature": "def name(parameter): …",
+      "types": "Параметри набувають типів переданих значень",
+      "mutation": "Визначення зв’язує ім’я з функцією",
+      "applies": "Заголовок і тіло функції",
+      "keywords": [
+        "описати",
+        "параметр",
+        "відступ"
+      ],
+      "example": "def double(value):\n    return value * 2",
+      "nonexample": "def double(value) — пропущено двокрапку"
+    },
+    {
+      "name": "Виклик",
+      "signature": "name(argument)",
+      "types": "Тип результату визначає тіло",
+      "mutation": "Залежить від тіла",
+      "applies": "Функції та інші значення, які можна викликати",
+      "keywords": [
+        "аргумент",
+        "виконати",
+        "дужки"
+      ],
+      "example": "double(5)  # 10",
+      "nonexample": "double — посилання на функцію"
+    },
+    {
+      "name": "return",
+      "signature": "return expression",
+      "types": "Повертає значення виразу зовнішньому коду",
+      "mutation": "Завершує поточний виклик",
+      "applies": "Лише в тілі функції",
+      "keywords": [
+        "повернути",
+        "результат",
+        "локальний"
+      ],
+      "example": "return value * 2",
+      "nonexample": "print(value) лише показує його"
+    }
+  ],
+  "notes": [
+    "У заголовку пишемо параметр, а під час виклику передаємо аргумент.",
+    "Зовнішнє ім’я і локальне ім’я можуть мати однакове написання та різні значення.",
+    "Виклик можна підставити у вираз: print(to_minutes(2, 15))."
+  ],
+  "tasks": [
+    {
+      "id": "L04-E01",
+      "format": "prediction",
+      "title": "Коли виконається тіло",
+      "prompt": "Що надрукує код? Запиши цілі числа в порядку, по одному на рядок.\n\ndef increment(value):\n    print(value)\n    return value + 1\n\nprint(2)\nprint(increment(8))",
+      "grade": {
+        "kind": "trace",
+        "answer": "2\n8\n9"
+      },
+      "hints": [
+        "Відокрем визначення від виконання.",
+        "Спочатку простеж зовнішні рядки, потім зайди в тіло виклику.",
+        "Вкладений виклик завершується раніше за зовнішній print.",
+        "Намалюй три рядки: число до виклику, параметр, повернене число."
+      ],
+      "feedback": {
+        "pass": "Визначення не виконує тіло, а виклик друкує 8 перед поверненням 9.",
+        "fail": "Перевір, чи ти поставив внутрішній print до друку результату."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L04-E02",
+      "format": "recall",
+      "title": "Аргумент із наданої змінної",
+      "prompt": "Запиши один вираз, який викликає надану функцію `convert` з аргументом `hours`. Виклик має віддати кількість хвилин.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Дві години",
+            "expected": 120,
+            "setup": "hours = 2\ndef convert(value):\n    return value * 60"
+          },
+          {
+            "name": "Нуль годин",
+            "expected": 0,
+            "setup": "hours = 0\ndef convert(value):\n    return value * 60"
+          }
+        ],
+        "syntax": [
+          "Call"
+        ]
+      },
+      "hints": [
+        "Передай існуюче значення у готову функцію.",
+        "Постав ім’я функції перед дужками.",
+        "Потрібна функція convert; hours є аргументом.",
+        "convert(…)"
+      ],
+      "feedback": {
+        "pass": "Аргумент передається за його поточним значенням.",
+        "fail": "Звичайний запис імені convert не виконує її."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-call",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L04-E03",
+      "format": "order",
+      "title": "Визначення до використання",
+      "prompt": "Розмісти рядки так, щоб створити функцію, обчислити вартість і вивести її. Відступ у варіанті тіла вже додано.",
+      "grade": {
+        "kind": "order",
+        "answer": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "options": [
+          "cost = fare(3)",
+          "def fare(zones):",
+          "    return zones * 15",
+          "print(cost)"
+        ]
+      },
+      "hints": [
+        "Спочатку зроби доступною функцію.",
+        "Після заголовка одразу йде її тіло з відступом.",
+        "Виклик створює значення для cost.",
+        "Порядок блоків: заголовок, тіло, виклик, друк."
+      ],
+      "feedback": {
+        "pass": "Ім’я fare уже існує на момент виклику.",
+        "fail": "Перевір, чи кожне ім’я визначене до використання."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L04-E04",
+      "format": "choice",
+      "title": "Де живе параметр",
+      "prompt": "Функція `def scale(factor): return factor * 10` уже визначена. Після `result = scale(3)` що доступне зовні?",
+      "grade": {
+        "kind": "choice",
+        "answer": 1,
+        "options": [
+          "factor зі значенням 3",
+          "result зі значенням 30",
+          "factor зі значенням 30",
+          "result із самою функцією"
+        ]
+      },
+      "hints": [
+        "Розглянь область імен параметра.",
+        "Знайди, в яке зовнішнє ім’я присвоєно виклик.",
+        "Параметр належить одному виклику.",
+        "Правильний варіант називає зовнішню змінну і результат множення."
+      ],
+      "feedback": {
+        "pass": "Параметр локальний, а результат збережено у result.",
+        "fail": "Зовнішнє присвоєння використовує повернене значення."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e4",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L04-E05",
+      "format": "code",
+      "title": "Вартість замовлення",
+      "prompt": "Створи `total_price(price, count)`. Вона повертає добуток ціни одиниці й кількості.",
+      "grade": {
+        "kind": "function",
+        "entry": "total_price",
+        "cases": [
+          {
+            "name": "Звичайне замовлення",
+            "expected": 45,
+            "args": [
+              15,
+              3
+            ]
+          },
+          {
+            "name": "Безкоштовне",
+            "expected": 0,
+            "args": [
+              0,
+              10
+            ]
+          },
+          {
+            "name": "Немає одиниць",
+            "expected": 0,
+            "args": [
+              8,
+              0
+            ]
+          },
+          {
+            "name": "Дробова ціна",
+            "expected": 7.5,
+            "args": [
+              2.5,
+              3
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Вартість — та сама ціна для кожної одиниці.",
+        "Передай обидва числа в заголовок і поверни обчислення.",
+        "Між параметрами потрібна кома, для добутку — зірочка.",
+        "def total_price(price, count):\n    return …"
+      ],
+      "feedback": {
+        "pass": "Параметри працюють для довільної ціни і кількості.",
+        "fail": "Перевір, чи повертаєш добуток і не підставляєш числа з прикладу."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-return",
+      "starter": "",
+      "examples": [
+        "total_price(15, 3) → 45",
+        "total_price(0, 10) → 0"
+      ]
+    },
+    {
+      "id": "L04-E06",
+      "format": "code",
+      "title": "Розкид температур",
+      "prompt": "Напиши `spread(morning, noon, night)`. Вона повертає різницю між найбільшим і найменшим з трьох чисел.",
+      "grade": {
+        "kind": "function",
+        "entry": "spread",
+        "cases": [
+          {
+            "name": "Зміна протягом дня",
+            "expected": 17,
+            "args": [
+              2,
+              14,
+              -3
+            ]
+          },
+          {
+            "name": "Однакові",
+            "expected": 0,
+            "args": [
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "name": "Мінімум усередині",
+            "expected": 6,
+            "args": [
+              4,
+              -2,
+              1
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Дізнайся крайні значення незалежно від порядку.",
+        "Обчисли максимум і мінімум, потім відніми друге від першого.",
+        "У min і max можна передати три аргументи.",
+        "def spread(morning, noon, night):\n    return max(…) - min(…)"
+      ],
+      "feedback": {
+        "pass": "Порядок температур не змінює розкид.",
+        "fail": "Перевір, чи враховані всі три значення навіть коли вони однакові."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e6",
+      "starter": "",
+      "examples": [
+        "spread(2, 14, -3) → 17"
+      ]
+    },
+    {
+      "id": "L04-E07",
+      "format": "code",
+      "title": "Поверни дані для обчислення",
+      "prompt": "Виправ `area(width, height)`: функція має віддати площу для наступної формули. Друкувати під час виклику не потрібно.",
+      "grade": {
+        "kind": "function",
+        "entry": "area",
+        "cases": [
+          {
+            "name": "Прямокутник",
+            "expected": 28,
+            "args": [
+              4,
+              7
+            ],
+            "stdout": ""
+          },
+          {
+            "name": "Нульова ширина",
+            "expected": 0,
+            "args": [
+              0,
+              9
+            ],
+            "stdout": ""
+          },
+          {
+            "name": "Дробова ширина",
+            "expected": 12,
+            "args": [
+              1.5,
+              8
+            ],
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Замінити слід дію після обчислення.",
+        "Віддай значення зовнішньому коду через вихід із функції.",
+        "Ключове слово return і вираз праворуч.",
+        "def area(width, height):\n    return …"
+      ],
+      "feedback": {
+        "pass": "Зовнішній код може використовувати повернену площу без зайвого виводу.",
+        "fail": "Вивід print не зберігає площу як результат виклику."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e7",
+      "starter": "def area(width, height):\n    print(width * height)",
+      "examples": []
+    },
+    {
+      "id": "L04-E08",
+      "format": "code",
+      "title": "Дві частини квитанції",
+      "prompt": "Створи `invoice(price, count, delivery)` і поверни вартість покупки з доставкою. Використай окрему локальну назву для вартості товару, щоб було легко прочитати формулу.",
+      "grade": {
+        "kind": "function",
+        "entry": "invoice",
+        "cases": [
+          {
+            "name": "Повна ціна",
+            "expected": 65,
+            "args": [
+              10,
+              4,
+              25
+            ]
+          },
+          {
+            "name": "Немає доставки",
+            "expected": 5,
+            "args": [
+              2.5,
+              2,
+              0
+            ]
+          },
+          {
+            "name": "Лише доставка",
+            "expected": 30,
+            "args": [
+              12,
+              0,
+              30
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Покупка і доставка — окремі частини суми.",
+        "У тілі збережи добуток, потім додай доставку.",
+        "Назви проміжне значення subtotal.",
+        "def invoice(price, count, delivery):\n    subtotal = …\n    return …"
+      ],
+      "feedback": {
+        "pass": "Кожен виклик обчислює підсумок зі своїх аргументів.",
+        "fail": "Доставку додай до всього замовлення один раз."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L04-R01",
+      "format": "recall",
+      "title": "Використай готовий перерахунок",
+      "prompt": "У середовищі є функція `included(amount, fee)` та змінні `amount`, `fee`. Запиши вираз виклику, який дасть результат суми з комісією.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Комісія",
+            "expected": 24,
+            "setup": "amount = 20\nfee = 4\ndef included(value, extra):\n    return value + extra"
+          },
+          {
+            "name": "Без комісії",
+            "expected": 9,
+            "setup": "amount = 9\nfee = 0\ndef included(value, extra):\n    return value + extra"
+          }
+        ],
+        "syntax": [
+          "Call"
+        ]
+      },
+      "hints": [
+        "Згадай форму виклику з двома значеннями.",
+        "Постав назви змінних на місця аргументів.",
+        "Між amount і fee потрібна кома.",
+        "included(…, …)"
+      ],
+      "feedback": {
+        "pass": "Запис передає обидва зовнішні значення.",
+        "fail": "Заміни числа на надані імена."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-call",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L04-R02",
+      "format": "code",
+      "title": "Об’єм посилки",
+      "prompt": "Створи `volume(width, height, depth)`, що повертає добуток трьох величин. Покажи, що функція працює з дробовими розмірами.",
+      "grade": {
+        "kind": "function",
+        "entry": "volume",
+        "cases": [
+          {
+            "name": "Коробка",
+            "expected": 30,
+            "args": [
+              2,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "Плоска посилка",
+            "expected": 0,
+            "args": [
+              5,
+              0,
+              2
+            ]
+          },
+          {
+            "name": "Тонка коробка",
+            "expected": 8,
+            "args": [
+              0.5,
+              2,
+              8
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Врахуй усі три виміри.",
+        "У тілі виконай два множення і поверни результат.",
+        "У заголовку потрібні width, height і depth.",
+        "def volume(width, height, depth):\n    return …"
+      ],
+      "feedback": {
+        "pass": "Множники беруться з аргументів поточного виклику.",
+        "fail": "Перевір, чи враховано глибину разом із висотою і шириною."
+      },
+      "prerequisites": [
+        "L03"
+      ],
+      "skills": [
+        "L04-application"
+      ],
+      "family": "L04-return",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L04-E02",
+    "L04-E03",
+    "L04-E05",
+    "L04-E06",
+    "L04-E08"
+  ],
+  "summary": "Функція задає правило під час визначення і застосовує його під час виклику. Перенеси результат в інше обчислення через return.",
+  "solutions": {
+    "L04-E01": {
+      "answer": "2\n8\n9",
+      "explanation": "Визначення не виконує тіло, а виклик друкує 8 перед поверненням 9."
+    },
+    "L04-E02": {
+      "answer": "convert(hours)",
+      "explanation": "Аргумент передається за його поточним значенням."
+    },
+    "L04-E03": {
+      "answer": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "explanation": "Ім’я fare уже існує на момент виклику."
+    },
+    "L04-E04": {
+      "answer": 1,
+      "explanation": "Параметр локальний, а результат збережено у result."
+    },
+    "L04-E05": {
+      "answer": "def total_price(price, count):\n    return price * count",
+      "explanation": "Параметри працюють для довільної ціни і кількості."
+    },
+    "L04-E06": {
+      "answer": "def spread(morning, noon, night):\n    return max(morning, noon, night) - min(morning, noon, night)",
+      "explanation": "Порядок температур не змінює розкид."
+    },
+    "L04-E07": {
+      "answer": "def area(width, height):\n    return width * height",
+      "explanation": "Зовнішній код може використовувати повернену площу без зайвого виводу."
+    },
+    "L04-E08": {
+      "answer": "def invoice(price, count, delivery):\n    subtotal = price * count\n    return subtotal + delivery",
+      "explanation": "Кожен виклик обчислює підсумок зі своїх аргументів."
+    },
+    "L04-R01": {
+      "answer": "included(amount, fee)",
+      "explanation": "Запис передає обидва зовнішні значення."
+    },
+    "L04-R02": {
+      "answer": "def volume(width, height, depth):\n    return width * height * depth",
+      "explanation": "Множники беруться з аргументів поточного виклику."
+    }
+  }
+}

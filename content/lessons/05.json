@@ -1,0 +1,683 @@
+{
+  "id": "L05",
+  "level": 2,
+  "title": "Параметри, None та побічні ефекти",
+  "prerequisites": [
+    "L04"
+  ],
+  "introduced": [
+    "default arguments",
+    "keyword and positional args",
+    "None",
+    "print vs return",
+    "side effects",
+    "print sep/end"
+  ],
+  "reviewed": [
+    "def і return",
+    "Локальні параметри",
+    "Типи str, int, float"
+  ],
+  "objectives": [
+    "Викликати функцію з типовим, позиційним або іменованим аргументом",
+    "Спостерігати різницю між виводом і поверненням None",
+    "Оформити текст print за допомогою sep і end"
+  ],
+  "skills": [
+    {
+      "id": "L05-application",
+      "label": "Керувати параметрами функції і розрізняти значення та вивід"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Деякі аргументи зазвичай однакові. Типове значення параметра прибирає повторення, а іменований аргумент пояснює, що саме ти змінюєш. Вивід у консоль — окрема дія, яку варто відділяти від обчислення.",
+    "syntax": "Заголовок `def discount(price, percent=10):` задає звичайний параметр і типовий. `discount(100)`, `discount(100, 20)` і `discount(100, percent=20)` — три допустимі форми виклику. Позиційний аргумент розпізнається за місцем, іменований — за ім’ям, позиційні пишуться першими.",
+    "choice": "Використовуй `return`, якщо значення має піти в інший вираз. Використовуй `print`, щоб показати значення людині. `None` — справжнє значення, єдиний екземпляр NoneType. Його повертає функція, яка досягла кінця без return, виконала `return` без виразу або явно `return None`.",
+    "trace": "Виклик `print('A', 'B', sep='/', end='!')` спочатку з’єднує два аргументи через `/`, потім додає `!` замість нового рядка. Результат самого виклику — None. Наступний print може продовжити на тому ж рядку.",
+    "repair": "Якщо `def quote(price=10, count):` дає SyntaxError, розмісти обов’язковий count перед параметром за замовчуванням і відповідно зміни виклики. Якщо у змінній опинився None, перевір, чи функція справді повернула потрібне значення."
+  },
+  "examples": [
+    {
+      "title": "Комісія з типовим значенням",
+      "code": "def quote(price, fee=5):\n    return price + fee\n\nprint(quote(40), quote(40, fee=0), sep=' / ')",
+      "expect": {
+        "stdout": "45 / 40\n"
+      },
+      "trace": [
+        "Перший виклик використовує типову комісію 5.",
+        "Явний нуль скасовує комісію в другому виклику."
+      ]
+    },
+    {
+      "title": "Друк і повернення",
+      "code": "def tag(item):\n    print(item, end=':')\n\nresult = tag('A')\nprint(result)",
+      "expect": {
+        "stdout": "A:None\n"
+      },
+      "trace": [
+        "Друк A: не завершує рядок через end.",
+        "Після тіла tag повертає None, і наступний print додає його до рядка."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Типовий параметр",
+      "signature": "def name(required, optional=value): …",
+      "types": "Тип required задає виклик, типовим є value",
+      "mutation": "Числові й рядкові типові значення не змінюються",
+      "applies": "Опис функції",
+      "keywords": [
+        "типово",
+        "необов’язковий",
+        "параметр"
+      ],
+      "example": "def quote(price, fee=5):\n    return price + fee"
+    },
+    {
+      "name": "Іменований аргумент",
+      "signature": "name(first, parameter=value)",
+      "types": "Тип має підходити функції",
+      "mutation": "Сам запис не змінює аргумент",
+      "applies": "Виклик функції",
+      "keywords": [
+        "іменований",
+        "уточнити",
+        "аргумент"
+      ],
+      "example": "discount(100, percent=20)",
+      "nonexample": "discount(percent=20, 100)"
+    },
+    {
+      "name": "print",
+      "signature": "print(*values, sep=' ', end='\\n')",
+      "types": "values: об’єкти; sep і end: рядки; повертає None",
+      "mutation": "Додає текст до стандартного виводу",
+      "applies": "Вбудована функція",
+      "keywords": [
+        "роздільник",
+        "без переносу",
+        "друк"
+      ],
+      "example": "print('A', 'B', sep='/', end='!')"
+    },
+    {
+      "name": "None",
+      "signature": "None",
+      "types": "Значення NoneType",
+      "mutation": "Саме значення незмінне",
+      "applies": "Відсутність корисного результату",
+      "keywords": [
+        "відсутність",
+        "повернення",
+        "NoneType"
+      ],
+      "example": "result = print('готово')  # result має значення None"
+    }
+  ],
+  "notes": [
+    "Типовий параметр спрацьовує, коли аргумент пропущено. Переданий нуль залишається нулем.",
+    "Виклик із ключовим аргументом записується як `percent=20`, порівняння тут не виконується.",
+    "sep ставиться між аргументами; end дописується один раз наприкінці виклику."
+  ],
+  "tasks": [
+    {
+      "id": "L05-E01",
+      "format": "prediction",
+      "title": "Два наслідки одного виклику",
+      "prompt": "Запиши точний вивід.\n\ndef mark(value):\n    print(value, end='|')\n\nresult = mark(6)\nprint(result)",
+      "grade": {
+        "kind": "trace",
+        "answer": "6|None"
+      },
+      "hints": [
+        "Простеж консоль і змінну окремо.",
+        "Приєднай наступний друк до поточного рядка.",
+        "Неявний результат функції має тип NoneType.",
+        "Спочатку число та |, потім рядковий вигляд result."
+      ],
+      "feedback": {
+        "pass": "Друк 6 не стає поверненим значенням.",
+        "fail": "Перевір символ end і значення після завершення функції."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-E02",
+      "format": "recall",
+      "title": "Назви аргумент явно",
+      "prompt": "Є `fare(distance, rate=4)` і змінна `distance`. Запиши вираз виклику, передавши значення змінної `promo_rate` саме іменованим аргументом `rate`.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Акція",
+            "expected": 21,
+            "setup": "distance = 7\npromo_rate = 3\ndef fare(distance, rate=4):\n    return distance * rate"
+          },
+          {
+            "name": "Нульовий тариф",
+            "expected": 0,
+            "setup": "distance = 8\npromo_rate = 0\ndef fare(distance, rate=4):\n    return distance * rate"
+          }
+        ],
+        "syntax": [
+          "Call",
+          "keyword"
+        ]
+      },
+      "hints": [
+        "Використай назву параметра, навіть якщо знаєш його позицію.",
+        "Виклик має передати distance і змінну тарифу.",
+        "Ліворуч від = — параметр rate, праворуч — надана змінна.",
+        "fare(distance, rate=…)"
+      ],
+      "feedback": {
+        "pass": "Іменований параметр однозначно вказує, яке типове значення замінено.",
+        "fail": "Звичайний другий позиційний аргумент не відтворює запитаний синтаксис."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-keyword",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-E03",
+      "format": "choice",
+      "title": "Перевірка виклику",
+      "prompt": "Для `def label(text, prefix='ID'):` вибери синтаксично коректний виклик, який задає prefix явним іменем.",
+      "grade": {
+        "kind": "choice",
+        "answer": 2,
+        "options": [
+          "label(prefix='REF', '123')",
+          "label('123', 'REF')",
+          "label('123', prefix='REF')",
+          "label('123', prefix=='REF')"
+        ]
+      },
+      "hints": [
+        "Позиційний аргумент стоїть перед іменованим.",
+        "Передай спочатку text.",
+        "Для назви параметра у виклику використовують один знак рівності.",
+        "Правильний варіант містить '123' перед присвоєнням prefix."
+      ],
+      "feedback": {
+        "pass": "Виклик має позиційний текст і один іменований префікс.",
+        "fail": "Відрізни правильний позиційний виклик від прямо запитаного іменованого."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-E04",
+      "format": "code",
+      "title": "Знижка за замовчуванням",
+      "prompt": "Напиши `discount(price, percent=10)`; поверни ціну після віднімання заданого відсотка. Перевірка використовує як пропущений, так і переданий percent.",
+      "grade": {
+        "kind": "function",
+        "entry": "discount",
+        "cases": [
+          {
+            "name": "Типове значення",
+            "expected": 90,
+            "args": [
+              100
+            ]
+          },
+          {
+            "name": "Явний відсоток",
+            "expected": 80,
+            "args": [
+              100,
+              20
+            ]
+          },
+          {
+            "name": "Нульова ціна",
+            "expected": 0,
+            "args": [
+              0
+            ]
+          },
+          {
+            "name": "Явний нуль",
+            "expected": 20,
+            "args": [
+              20
+            ],
+            "kwargs": {
+              "percent": 0
+            }
+          },
+          {
+            "name": "Дробова сума",
+            "expected": 15.4,
+            "args": [
+              17.5,
+              12
+            ]
+          }
+        ],
+        "tolerance": 1e-08
+      },
+      "hints": [
+        "Знижка — лише частина ціни.",
+        "Спочатку обчисли відсоток як частку від ста.",
+        "Вкажи percent=10 у заголовку і повертай через return.",
+        "def discount(price, percent=10):\n    return price - …"
+      ],
+      "feedback": {
+        "pass": "Типове значення працює, а явний нуль зберігається.",
+        "fail": "Не замінюй переданий відсоток на 10 всередині функції."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-default",
+      "starter": "",
+      "examples": [
+        "discount(100) → 90",
+        "discount(100, percent=20) → 80"
+      ]
+    },
+    {
+      "id": "L05-E05",
+      "format": "code",
+      "title": "Квитанція без переносу",
+      "prompt": "Напиши `receipt(item, count, ending='!')`. Вона друкує назву і кількість через ` × `, завершує рядок ending і повертає None. Після ending не повинно бути додаткових символів.",
+      "grade": {
+        "kind": "function",
+        "entry": "receipt",
+        "cases": [
+          {
+            "name": "Типовий кінець",
+            "expected": null,
+            "args": [
+              "Tea",
+              2
+            ],
+            "stdout": "Tea × 2!"
+          },
+          {
+            "name": "Свій кінець",
+            "expected": null,
+            "args": [
+              "Milk",
+              0
+            ],
+            "kwargs": {
+              "ending": " | "
+            },
+            "stdout": "Milk × 0 | "
+          }
+        ],
+        "strictOutput": true
+      },
+      "hints": [
+        "Цього разу потрібен побічний ефект — точний вивід.",
+        "Один print може отримати два значення і параметри форматування.",
+        "sep і end треба задавати іменами.",
+        "def receipt(item, count, ending='!'):\n    print(item, count, sep=…, end=…)"
+      ],
+      "feedback": {
+        "pass": "Функція друкує точний текст, після чого повертається None.",
+        "fail": "Перевір роздільник між полями, а також пробіли й символи після кількості."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-print",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-E06",
+      "format": "code",
+      "title": "Повторне використання ціни",
+      "prompt": "Полагодь функцію `with_fee(total, fee=5)` так, щоб її результат можна було передавати в інші формули. Ціна має дорівнювати сумі total і fee; вивід має бути порожнім.",
+      "grade": {
+        "kind": "function",
+        "entry": "with_fee",
+        "cases": [
+          {
+            "name": "Типовий збір",
+            "expected": 11,
+            "args": [
+              6
+            ],
+            "stdout": ""
+          },
+          {
+            "name": "Явний збір",
+            "expected": 10,
+            "args": [
+              8
+            ],
+            "kwargs": {
+              "fee": 2
+            },
+            "stdout": ""
+          },
+          {
+            "name": "Нульові значення",
+            "expected": 0,
+            "args": [
+              0,
+              0
+            ],
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Полагодь те, куди потрапляє сума.",
+        "Зміни дію всередині функції, збережи заголовок.",
+        "return передає значення виклику.",
+        "def with_fee(total, fee=5):\n    return …"
+      ],
+      "feedback": {
+        "pass": "Результат тепер можна використати поза функцією.",
+        "fail": "Однакове число в консолі не є результатом виклику."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-e6",
+      "starter": "def with_fee(total, fee=5):\n    print(total + fee)",
+      "examples": []
+    },
+    {
+      "id": "L05-E07",
+      "format": "recall",
+      "title": "Кінець рядка за вибором",
+      "prompt": "Запиши один вираз виклику print, який друкує значення `left` та `right` через знак `:` і завершує їх знаком `;` без нового рядка.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Літери",
+            "expected": null,
+            "setup": "left = 'A'\nright = 'B'",
+            "stdout": "A:B;"
+          },
+          {
+            "name": "Змішані типи",
+            "expected": null,
+            "setup": "left = 'кімната'\nright = 3",
+            "stdout": "кімната:3;"
+          }
+        ],
+        "syntax": [
+          "Call",
+          "keyword"
+        ],
+        "strictOutput": true
+      },
+      "hints": [
+        "Розрізни проміжок і завершення.",
+        "Передай два об’єкти як звичайні аргументи.",
+        "Іменовані параметри print — sep для середини, end для кінця.",
+        "print(left, right, sep=…, end=…)"
+      ],
+      "feedback": {
+        "pass": "Розділювач і завершення працюють незалежно.",
+        "fail": "Не додавай третій позиційний аргумент замість end."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-e7",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-E08",
+      "format": "code",
+      "title": "Сума з необов’язковим завдатком",
+      "prompt": "Напиши функцію `balance(price, deposit=0)`, яка повертає несплачену частину ціни. За умовою deposit не перевищує price.",
+      "grade": {
+        "kind": "function",
+        "entry": "balance",
+        "cases": [
+          {
+            "name": "Завдатку немає",
+            "expected": 120,
+            "args": [
+              120
+            ]
+          },
+          {
+            "name": "Часткова оплата",
+            "expected": 85,
+            "args": [
+              120,
+              35
+            ]
+          },
+          {
+            "name": "Повна оплата",
+            "expected": 0,
+            "args": [
+              99
+            ],
+            "kwargs": {
+              "deposit": 99
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Завдаток зменшує залишок.",
+        "Опис типового значення потрібен в заголовку.",
+        "Поверни price мінус deposit.",
+        "def balance(price, deposit=0):\n    return …"
+      ],
+      "feedback": {
+        "pass": "Той самий виклик працює для трьох способів оплати.",
+        "fail": "Якщо сплачено повну ціну, залишок дорівнює нулю."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L05-R01",
+      "format": "recall",
+      "title": "Іменована точність",
+      "prompt": "Маєш число `reading` і кількість знаків `places`. Запиши виклик наданої функції `rounded(value, digits=0)`, передавши digits на ім’я.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Точність один знак",
+            "expected": 3.1,
+            "setup": "reading = 3.14159\nplaces = 1\ndef rounded(value, digits=0):\n    return round(value, digits)"
+          },
+          {
+            "name": "Два знаки",
+            "expected": 0.06,
+            "setup": "reading = 0.057\nplaces = 2\ndef rounded(value, digits=0):\n    return round(value, digits)"
+          }
+        ],
+        "syntax": [
+          "Call",
+          "keyword"
+        ]
+      },
+      "hints": [
+        "Використай ім’я з визначення, а не назву змінної точності.",
+        "Два різні імена по обидва боки = мають різні ролі.",
+        "Ліворуч потрібно digits, праворуч — places.",
+        "rounded(reading, digits=…)"
+      ],
+      "feedback": {
+        "pass": "Точність передано явно без зміни типового значення функції.",
+        "fail": "Перевір, чи places використано як значення аргументу."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-keyword",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L05-R02",
+      "format": "code",
+      "title": "Дні оренди та базовий збір",
+      "prompt": "Створи `rental(days, daily_rate=12)`. Поверни оплату за дні з фіксованим збором 5, який діє навіть при нульовій кількості днів.",
+      "grade": {
+        "kind": "function",
+        "entry": "rental",
+        "cases": [
+          {
+            "name": "Типовий тариф",
+            "expected": 29,
+            "args": [
+              2
+            ]
+          },
+          {
+            "name": "Явний тариф",
+            "expected": 17,
+            "args": [
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Лише збір",
+            "expected": 5,
+            "args": [
+              0
+            ]
+          },
+          {
+            "name": "Пільговий нуль",
+            "expected": 5,
+            "args": [
+              4
+            ],
+            "kwargs": {
+              "daily_rate": 0
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Відділи плату за дні від збору.",
+        "Додай збір після множення, один раз.",
+        "Місце типового тарифу — заголовок функції.",
+        "def rental(days, daily_rate=12):\n    return … + 5"
+      ],
+      "feedback": {
+        "pass": "Фіксований збір додається незалежно від тривалості.",
+        "fail": "Перевір нуль днів і явний нульовий тариф."
+      },
+      "prerequisites": [
+        "L04"
+      ],
+      "skills": [
+        "L05-application"
+      ],
+      "family": "L05-default",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L05-E02",
+    "L05-E03",
+    "L05-E04",
+    "L05-E05",
+    "L05-E08"
+  ],
+  "summary": "Типові та іменовані аргументи керують викликом. Друк, значення None і корисний результат функції можна перевіряти окремо.",
+  "solutions": {
+    "L05-E01": {
+      "answer": "6|None",
+      "explanation": "Друк 6 не стає поверненим значенням."
+    },
+    "L05-E02": {
+      "answer": "fare(distance, rate=promo_rate)",
+      "explanation": "Іменований параметр однозначно вказує, яке типове значення замінено."
+    },
+    "L05-E03": {
+      "answer": 2,
+      "explanation": "Виклик має позиційний текст і один іменований префікс."
+    },
+    "L05-E04": {
+      "answer": "def discount(price, percent=10):\n    return price - price * percent / 100",
+      "explanation": "Типове значення працює, а явний нуль зберігається."
+    },
+    "L05-E05": {
+      "answer": "def receipt(item, count, ending='!'):\n    print(item, count, sep=' × ', end=ending)",
+      "explanation": "Функція друкує точний текст, після чого повертається None."
+    },
+    "L05-E06": {
+      "answer": "def with_fee(total, fee=5):\n    return total + fee",
+      "explanation": "Результат тепер можна використати поза функцією."
+    },
+    "L05-E07": {
+      "answer": "print(left, right, sep=':', end=';')",
+      "explanation": "Розділювач і завершення працюють незалежно."
+    },
+    "L05-E08": {
+      "answer": "def balance(price, deposit=0):\n    return price - deposit",
+      "explanation": "Той самий виклик працює для трьох способів оплати."
+    },
+    "L05-R01": {
+      "answer": "rounded(reading, digits=places)",
+      "explanation": "Точність передано явно без зміни типового значення функції."
+    },
+    "L05-R02": {
+      "answer": "def rental(days, daily_rate=12):\n    return days * daily_rate + 5",
+      "explanation": "Фіксований збір додається незалежно від тривалості."
+    }
+  }
+}

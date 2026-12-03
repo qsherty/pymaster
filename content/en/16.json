@@ -1,0 +1,317 @@
+{
+  "title": "The for loop",
+  "summary": "Before running, list the first two values of the loop variable and find the first line that executes only once after the loop. Then determine where the separators appear.",
+  "id": "L16",
+  "objectives": [
+    "Iterate through a list, tuple, or string and explain what the loop variable receives.",
+    "Write the body with correct indentation and choose the correct ending for the output.",
+    "Predict how many times the body will execute, especially for an empty sequence."
+  ],
+  "reviewed": [
+    "list, tuple, and string",
+    "indentation after the colon",
+    "the end parameter of the print() function",
+    "the in operator"
+  ],
+  "notes": [
+    "The loop variable takes the value of the current element.",
+    "The body does not execute for an empty sequence.",
+    "end sets the suffix for each print() call. The print after the loop has a header indentation."
+  ],
+  "skills": [
+    "Loop over elements and its variable",
+    "Ending during sequential printing"
+  ],
+  "mentor": {
+    "purpose": "Imagine a route with stops. For each stop, you need to print its name. If we wrote a separate print call for each, changing the route would require rewriting the program. A for loop describes one action for any number of stops.",
+    "syntax": "In the header «for stop in route:» after 'for' comes a new name for the current element, after 'in' — the sequence, followed by a colon. The body has the same four-space indentation. After the body, Python takes the next element. For a string, the element is a single-character string. For tuples and lists, the variable takes the value of the element, even if that element is also a collection. In a separate expression «stop in route», the same 'in' operator returns True or False.",
+    "choice": "Use a for loop to act on all elements. To check if an element exists, use 'in' without a loop. To get the first element, use index 0. To print all elements in one line, pass end to print(). For example, end=\"|\" adds a vertical bar after each printed element, including the last one, while end=\"\" adds nothing. For a line break when needed, call print() after the loop.",
+    "trace": "Let route = (\"Площа\", \"Міст\", \"Парк\"). During the first iteration, stop is assigned \"Площа\"; during the second, \"Міст\"; during the third, \"Парк\". If the body calls print with end=\"|\", a vertical bar appears after each name. A print() call at the same indentation as the loop header executes once after the three iterations. When route is empty, Python proceeds directly to that print() call.",
+    "repair": "If names contains text, then in `for name in names:` the expression names[name] tries to look up an item using a string as an index and raises TypeError. Print name itself. If print is needed on each iteration, place it inside the body. Without indentation after the header, Python reports IndentationError. It is easier to debug if you manually write the first two values of the loop variable before running the code."
+  },
+  "examples": [
+    {
+      "title": "Stop points in one line",
+      "trace": [
+        "In stop, the values «Площа», «Міст», and «Парк» appear sequentially.",
+        "Each print call adds a vertical bar instead of a newline.",
+        "The outer print() ends the line only once."
+      ]
+    },
+    {
+      "title": "A string and an empty sequence",
+      "trace": [
+        "A string produces two separate characters.",
+        "The second loop has zero iterations.",
+        "The message \"Готово\" is printed after both loops."
+      ]
+    },
+    {
+      "title": "Indentation error",
+      "trace": [
+        "After a colon, Python expects a block indented with whitespace.",
+        "Add four spaces before print(item) so the call repeats."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "The for loop",
+      "types": "Iterable sequence → zero or more executions of the body.",
+      "mutation": "The loop itself does not modify the sequence.",
+      "applies": "List, tuple, string, and other iterable objects.",
+      "nonexample": "In the loop, symbol is the item. Indexing is not applied to indices in such a loop.",
+      "keywords": [
+        "iterate",
+        "repeat",
+        "loop",
+        "iteration"
+      ]
+    },
+    {
+      "name": "in membership operator",
+      "types": "element and sequence → bool",
+      "mutation": "sequence values are preserved",
+      "applies": "checking membership in string, list, tuple",
+      "nonexample": "expression returns one boolean value. The 'for' header describes repetition",
+      "keywords": [
+        "is",
+        "contains",
+        "check membership"
+      ]
+    },
+    {
+      "name": "print with end",
+      "types": "value and string end → None, also text in console",
+      "mutation": "makes a record in console. arguments are not changed",
+      "applies": "any values that print can convert to text",
+      "nonexample": "sep stands between arguments of one call, end stands after them",
+      "keywords": [
+        "print",
+        "without new line",
+        "termination",
+        "separator"
+      ]
+    }
+  ],
+  "exercises": {
+    "L16-E01": {
+      "title": "three steps of route",
+      "prompt": "write three stop values in sequence, each on a separate line. Code: `for stop in (\"Дім\", \"Сад\", \"Міст\"):`; body with indentation — `print(stop)`",
+      "examples": [
+        "if one stop is in a tuple, only one line will be produced"
+      ],
+      "hints": [
+        "repeat the sequence of route traversal",
+        "Start from the left element of the tuple and move right.",
+        "The variable stop takes on the value of the element.",
+        "Дім\\n…"
+      ],
+      "feedback": {
+        "pass": "A tuple provides values in the order they are written. Each print statement is inside the loop and executes for each stop value.",
+        "fail": "Write the text of the elements without quotes. Normally, each print statement would print each element on a separate line."
+      },
+      "explanation": "A tuple provides values in the order they are written. Each print statement is inside the loop and executes for each stop value."
+    },
+    "L16-E02": {
+      "title": "Check or skip",
+      "prompt": "Which expression answers one question: is «чай» in the drinks list?",
+      "examples": [
+        "For [\"кава\", \"чай\"] the result is True."
+      ],
+      "hints": [
+        "One answer is needed: yes or no.",
+        "Choose an expression that does not print anything and does not repeat.",
+        "Find the membership operator.",
+        "\"чай\" … drinks"
+      ],
+      "feedback": {
+        "pass": "The 'in' operator returns a boolean value. The loop header requires a body, and the index retrieves a specific position.",
+        "fail": "The loop performs an action for each element. Here, you need to check membership immediately."
+      },
+      "explanation": "The 'in' operator returns a boolean value. The loop header requires a body, and the index retrieves a specific position.",
+      "options": [
+        "\"чай\" in drinks",
+        "for drink in drinks:",
+        "drinks[0]"
+      ]
+    },
+    "L16-E03": {
+      "title": "One character without a newline",
+      "prompt": "In the body of `for symbol in code:`, write one expression with a print call that prints the current symbol without adding a newline. The checks for `code` and `symbol` are already given.",
+      "examples": [
+        "For symbol = \"U\", the output contains only U."
+      ],
+      "hints": [
+        "With one print call, display the element that the loop has already assigned.",
+        "Pass symbol and the value of a named parameter to the end.",
+        "When the suffix end is missing, it equals an empty string.",
+        "print(…, end=…)"
+      ],
+      "feedback": {
+        "pass": "The print uses the current symbol. An empty string end leaves no additional characters after it.",
+        "fail": "Clarify whether one symbol is printed and verify that even for a space, nothing is added after it."
+      },
+      "explanation": "The print uses the current symbol. An empty string end leaves no additional characters after it.",
+      "caseNames": [
+        "First character",
+        "Space as a character"
+      ]
+    },
+    "L16-E04": {
+      "title": "Add indentation",
+      "prompt": "Fix indentation. For the given `places`, print each name on a separate line, then one line with `Маршрут завершено`. `places` is already provided.",
+      "examples": [
+        "For an empty list, only the final message should remain."
+      ],
+      "hints": [
+        "Separate the repeated action from the final message.",
+        "The first print is called for each name; the second — after the loop completes.",
+        "After the colon, a body indentation is required.",
+        "for place in places:\n    …\nprint(…)"
+      ],
+      "feedback": {
+        "pass": "The print of place should have body indentation. The message after the loop is at the same level as the header and executes once.",
+        "fail": "Indentation determines which print is repeated. Mentally consider the empty list case."
+      },
+      "explanation": "The print of place should have body indentation. The message after the loop is at the same level as the header and executes once.",
+      "caseNames": [
+        "Breakpoints",
+        "Empty route"
+      ]
+    },
+    "L16-E05": {
+      "title": "Move lines into the loop",
+      "prompt": "Arrange lines to print all tea names, and finally show `готово` once. The lines already have the required indentation.",
+      "examples": [
+        "Expected final line — ready."
+      ],
+      "hints": [
+        "Place the loop header and its body next to each other.",
+        "Create data before the loop; the final message stays after.",
+        "The line with four spaces goes immediately after the header.",
+        "teas = … → for …: → …"
+      ],
+      "feedback": {
+        "pass": "First, create the list. The for header opens the block for the first print call. The final print remains outside.",
+        "fail": "The order of selection depends on where variables come from and which actions are repeated."
+      },
+      "explanation": "First, create the list. The for header opens the block for the first print call. The final print remains outside."
+    },
+    "L16-E06": {
+      "title": "Letters for marking",
+      "prompt": "In an empty editor, write a loop that takes the given string `mark` and prints each of its characters on a separate line. Do not print anything for empty code.",
+      "examples": [
+        "For mark = \"A7\", you will receive two lines: A and 7."
+      ],
+      "hints": [
+        "Work with the string mark as a sequence.",
+        "Iterate through it and print what the loop places into the variable.",
+        "Use a for loop with a new name for the character.",
+        "for … in mark:\n    …"
+      ],
+      "feedback": {
+        "pass": "The string supports iteration without indices. On each step, the variable character contains one character.",
+        "fail": "Check that only the body element is printed, not all characters in one print(mark) call."
+      },
+      "explanation": "The string supports iteration without indices. On each step, the variable character contains one character.",
+      "caseNames": [
+        "Letters and digits",
+        "Empty marker",
+        "One character"
+      ]
+    },
+    "L16-E07": {
+      "title": "Keyboard layout strip",
+      "prompt": "There is a tuple `hours`. Use a for loop to print its values in one line. After each value, including the last, add `|`. After the loop, add one line break. For an empty tuple, the result should be exactly one empty line.",
+      "examples": [
+        "For hours = (9, 12), the first line should look like 9|12|."
+      ],
+      "hints": [
+        "Print one hour at a time and assign a suffix to each.",
+        "Two actions: repeat printing the hour with a pipe, then finish the line.",
+        "Replace the typical end in the first print.",
+        "for hour in hours:\n    print(…, end=…)\n…"
+      ],
+      "feedback": {
+        "pass": "Each loop call adds a pipe. A separate print() gives exactly one line break even with zero iterations.",
+        "fail": "Check whether a pipe appears after the last hour and whether one line break is printed for empty data."
+      },
+      "explanation": "Each loop call adds a pipe. A separate print() gives exactly one line break even with zero iterations.",
+      "caseNames": [
+        "Three hours",
+        "No hours",
+        "One hour"
+      ]
+    },
+    "L16-E08": {
+      "title": "Stamp without hidden line",
+      "prompt": "Given `labels` — a list of short strings. Loop through it, print each string followed by a period. Do not print a newline after the last period. Do not create any output for an empty list.",
+      "examples": [
+        "For labels = [\"А\", \"Б\"] the output should be A.B. without a new line."
+      ],
+      "hints": [
+        "All actions in this case are inside a repeated block.",
+        "Print the string together with the required suffix, without a final call.",
+        "The value of the parameter end determines what comes after the string.",
+        "for … in labels:\n    print(…, end=…)"
+      ],
+      "feedback": {
+        "pass": "print inside the loop adds the period each time. An extra print after the loop would change the formatting.",
+        "fail": "Extra newlines are also characters. Check the end of output and the empty list case."
+      },
+      "explanation": "print inside the loop adds the period each time. An extra print after the loop would change the formatting.",
+      "caseNames": [
+        "Two stamps",
+        "Empty list.",
+        "String with a space"
+      ]
+    },
+    "L16-R01": {
+      "title": "Tickets in order of issue",
+      "prompt": "Given a list `tickets`, where each element is a pair: (number, table). In the loop, print only the number of each ticket on a new line. Do not print anything for an empty list.",
+      "examples": [
+        "For [(8, \"А\"), (5, \"Б\")] the output should be lines with 8 and 5."
+      ],
+      "hints": [
+        "Iterate through the ticket numbers and extract the number directly in the loop body.",
+        "For each pair, read its first element.",
+        "The number 0 is an index inside ticket, not outside the list.",
+        "for ticket in tickets:\n    print(ticket[…])"
+      ],
+      "feedback": {
+        "pass": "The variable ticket contains a full tuple. Index 0 inside it retrieves only the number.",
+        "fail": "Do not skip duplicate numbers and do not print the table designation."
+      },
+      "explanation": "The variable ticket contains a full tuple. Index 0 inside it retrieves only the number.",
+      "caseNames": [
+        "First items",
+        "Empty queue",
+        "Repeat number"
+      ]
+    },
+    "L16-R02": {
+      "title": "Report with frame",
+      "prompt": "Given string `badge`. Print each character one by one using a for loop without separators or line breaks. On the same line, after all characters, print `]` with a normal line break. Before the first character, print `[`. For empty input, output should be `[]`.",
+      "examples": [
+        "For badge = \"A B\", expected output is [A B]."
+      ],
+      "hints": [
+        "The frame should be printed exactly once on each side.",
+        "Before the loop, print '[', in the loop body print the characters, after the loop print '].'",
+        "To keep the line continuous, pass an empty end parameter in the first print calls.",
+        "print(\"[\", end=…)\nfor … in badge:\n    …\nprint(\"]\")"
+      ],
+      "feedback": {
+        "pass": "Opening and closing brackets are printed outside. Inside print, use empty end, so original spaces are preserved.",
+        "fail": "Check the frame for an empty badge. The brackets remain, even if the body is never executed."
+      },
+      "explanation": "Opening and closing brackets are printed outside. Inside print, use empty end, so original spaces are preserved.",
+      "caseNames": [
+        "Two characters",
+        "Empty badge",
+        "With built-in space"
+      ]
+    }
+  }
+}

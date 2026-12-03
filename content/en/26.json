@@ -1,0 +1,343 @@
+{
+  "title": "User input and menus",
+  "summary": "You can read the command, validate the payload of the following lines, control loop transitions, and update the state only after valid input.",
+  "id": "L26",
+  "objectives": [
+    "Read a line using input() and convert it to the required type.",
+    "Handle ValueError that occurs during type conversion of data.",
+    "Write a while menu loop that skips invalid actions, continues running, and terminates correctly."
+  ],
+  "reviewed": [
+    "While loop, boolean conditions, and variable state.",
+    "Number conversions int/float from L03.",
+    "Normalize strings and separate state from output."
+  ],
+  "notes": [
+    "Check each input individually. For normal startup, provide all lines in advance, including exit.",
+    "Divergent names and numbers do not change the list or the sum.",
+    "A narrow try helps distinguish input errors from code errors."
+  ],
+  "skills": [
+    "Safe input and loop control in the menu"
+  ],
+  "mentor": {
+    "purpose": "Menu commands and numbers initially come as text. Even if a user enters 12, input() returns a string '12'. The interface receives a sequence of strings, and your code decides how to interpret each one. Validate the value before adding an entry to ensure invalid input leaves the previous state intact.",
+    "syntax": "input('Кількість: ') displays a prompt and reads a line without its trailing newline. int(raw) requires text that represents an integer. float(raw) also accepts fractional text with a decimal point. Put the conversion in the try block and the error explanation under except ValueError:. In a while True loop, the exit command uses break. continue skips the rest of the current iteration and starts the next one.",
+    "choice": "For menu commands, trim leading and trailing whitespace and unify case. For product name, preserving case might be important. Handle ValueError around specific conversions so other errors remain visible. In the course, pre-enter test strings in the input field. When they end, the next input() raises EOFError, and the program stops without waiting indefinitely.",
+    "trace": "For commands add, Tea, show, exit: the first input() gets 'add', the second reads 'Tea' for the name, and the list becomes ['Tea']. The next iteration reads 'show', displays the list, and leaves it unchanged. The final input reads 'exit' and exits the while loop. If the first command is unknown, show a message and continue with the initial list.",
+    "repair": "Check that break is specifically inside the exit branch and within a loop. If int('xyz') terminates the program, wrap int() in a try/except ValueError. After an error in the loop, use continue to avoid reaching variables with old or undefined values."
+  },
+  "examples": [
+    {
+      "title": "Each call takes exactly one line.",
+      "trace": [
+        "The queue contains line 03.",
+        "The first output shows the type str.",
+        "Numeric conversion yields 3, so addition results in 4."
+      ]
+    },
+    {
+      "title": "The erroneous text is converted into a local message.",
+      "trace": [
+        "input() reads 'Tea' as plain text.",
+        "int('Tea') raises ValueError.",
+        "The corresponding except block displays a message. In a try-except block, the else clause executes only after successful conversion."
+      ]
+    },
+    {
+      "title": "A menu loop with state.",
+      "trace": [
+        "An unrecognized command only prints a hint.",
+        "The first attempt at add contains only spaces, so continue skips the append.",
+        "The second attempt adds Tea. show sees one entry, and exit terminates the loop."
+      ]
+    },
+    {
+      "title": "When test lines are exhausted",
+      "trace": [
+        "The first line is available and is displayed.",
+        "For the second input(), the queue is already empty."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "input",
+      "types": "Optional prompt → the next line as str without termination.",
+      "mutation": "Consumes one line from the queue; may print a prompt.",
+      "applies": "Menu commands, names, and text before conversion.",
+      "nonexample": "input() keeps digits as text. Use int() to convert them to an integer.",
+      "keywords": [
+        "read",
+        "command",
+        "line",
+        "input"
+      ]
+    },
+    {
+      "name": "int / float",
+      "types": "A string of a number → int or float; non-numeric text causes a ValueError.",
+      "mutation": "Does not modify the string.",
+      "applies": "Validation of numeric fields. float accepts a decimal point.",
+      "nonexample": "int('2.5') raises ValueError.",
+      "keywords": [
+        "conversion",
+        "count",
+        "floating-point"
+      ]
+    },
+    {
+      "name": "try / except ValueError",
+      "types": "A branching structure executes differently based on error value.",
+      "mutation": "State changes can be avoided if the operation fails.",
+      "applies": "Refined error handling during type conversion.",
+      "keywords": [
+        "exception",
+        "non-numeric input"
+      ]
+    },
+    {
+      "name": "break / continue",
+      "types": "Control keywords affect the nearest loop.",
+      "mutation": "break exits the loop; continue skips the rest of the current iteration.",
+      "applies": "while and for loops; validation and menu termination.",
+      "keywords": [
+        "exit",
+        "skip",
+        "loop",
+        "command"
+      ]
+    }
+  ],
+  "exercises": {
+    "L26-E01": {
+      "title": "Text and number after input",
+      "prompt": "Anticipate two lines of output for a single input line '03':\ntext = input()\nprint(type(text))\nprint(int(text) + 2)",
+      "examples": [
+        "In the first line, record the exact type representation."
+      ],
+      "hints": [
+        "The first print shows the value before conversion.",
+        "In the second line, input '03' is treated as the integer 3.",
+        "type(text) returns str.",
+        "<class '…'>\n…"
+      ],
+      "feedback": {
+        "pass": "The input first gives a string, and the int from a decimal string gives 3, which can then be added to 2.",
+        "fail": "In the first line, there is still no int. In the second line, check the actual numeric addition."
+      },
+      "explanation": "The input first gives a string, and the int from a decimal string gives 3, which can then be added to 2."
+    },
+    "L26-E02": {
+      "title": "Restore reading a floating-point number",
+      "prompt": "Write one expression without variables. It should read the next line without prompting and immediately convert it to a float. For non-numeric text, leave ValueError.",
+      "examples": [
+        "The string '2.5' gives the number 2.5."
+      ],
+      "hints": [
+        "The calculation starts with reading a string.",
+        "Embed the reading inside the conversion process.",
+        "float takes a string from input.",
+        "float(…())"
+      ],
+      "feedback": {
+        "pass": "The inner call takes one string; the outer one converts it from text to a number.",
+        "fail": "If a string is received, conversion is missing. If an expression expects a name, check the nested input call."
+      },
+      "explanation": "The inner call takes one string; the outer one converts it from text to a number.",
+      "caseNames": [
+        "Floating-point number",
+        "Negative string",
+        "Invalid text"
+      ]
+    },
+    "L26-E03": {
+      "title": "Fix the termination",
+      "prompt": "Fix the program so that after exit, the loop ends. The show command prints «Працюю». Other commands do nothing and do not print anything.",
+      "examples": [
+        "show, exit → one line output: «Працюю»",
+        "exit → empty output"
+      ],
+      "hints": [
+        "Mark the moment when a new line is no longer needed.",
+        "The command should end the loop, not proceed to new input.",
+        "break exits the innermost loop.",
+        "if command == 'exit':\n    …"
+      ],
+      "feedback": {
+        "pass": "The exit branch terminates the while loop, so an empty queue after exit does not cause an error.",
+        "fail": "EOFError after exit means the code attempted to read the next line despite the exit command."
+      },
+      "explanation": "The exit branch terminates the while loop, so an empty queue after exit does not cause an error.",
+      "caseNames": [
+        "One action",
+        "Immediate exit",
+        "Unknown command and two actions"
+      ]
+    },
+    "L26-E04": {
+      "title": "One attempt to read temperature",
+      "prompt": "Write read_temperature() without arguments. It should read one line without prompting and return a float or None if the text cannot be converted. If no line is present, do not catch EOFError.",
+      "examples": [
+        "'4.5' → 4.5; 'холодно' → None."
+      ],
+      "hints": [
+        "There is a difference between the absence of a line and the presence of a non-numeric line.",
+        "Read the line, then make a narrow attempt to convert it.",
+        "Catch ValueError from float specifically.",
+        "raw = input()\ntry:\n    return …\nexcept ValueError:\n    return …"
+      ],
+      "feedback": {
+        "pass": "A separate try for float gives precise reaction to invalid text. Line absence errors are handled separately.",
+        "fail": "Do not print the result from the function. The conversion error branch returns None, and EOFError remains as an exception."
+      },
+      "explanation": "A separate try for float gives precise reaction to invalid text. Line absence errors are handled separately.",
+      "caseNames": [
+        "Fractional temperature",
+        "Temperature below zero",
+        "Text instead of a number",
+        "No line present"
+      ]
+    },
+    "L26-E05": {
+      "title": "A menu list with three commands",
+      "prompt": "Write a program. Start with an empty list. The add command reads the next line and adds the name if it is nonempty. The show command prints the list. The exit command ends the program. For an unknown command, print exactly «Невідома команда». Commands are lowercase. Print no input prompts.",
+      "examples": [
+        "Lines: add, Tea, show, exit → ['Tea']",
+        "show before adding prints []"
+      ],
+      "hints": [
+        "The list lives longer than one command.",
+        "Read one command per iteration; the 'add' command requires an additional line.",
+        "Create the initial list before the while loop, use append and break.",
+        "items = []\nwhile True:\n    command = input()\n    if command == …:\n        …"
+      ],
+      "feedback": {
+        "pass": "The loop reads commands one at a time, and data remains in one list until exit.",
+        "fail": "Check that an extra line is read only after 'add' and that the list is created only once."
+      },
+      "explanation": "The loop reads commands one at a time, and data remains in one list until exit.",
+      "caseNames": [
+        "Add and show",
+        "An unknown command does not modify the list",
+        "Multiple actions"
+      ]
+    },
+    "L26-E06": {
+      "title": "The number is added only after checking",
+      "prompt": "Write a menu. The 'add' command reads another line with an integer. Add it to the sum only if it is greater than zero. If the input is invalid or the number is ≤ 0, print «Некоректно» and move to the next command. 'show' displays the current sum; 'exit' terminates. There are no other commands or prompts in this exercise.",
+      "examples": [
+        "add, 4, add, hi, show, exit → «Некоректно», then 4."
+      ],
+      "hints": [
+        "The sum change must occur after two checks.",
+        "First handle conversion, then the numerical boundary.",
+        "continue skips the rest of the iteration before total += amount.",
+        "try:\n    amount = …\nexcept ValueError:\n    …\n    continue"
+      ],
+      "feedback": {
+        "pass": "Both rejection branches return to the start of the loop until the sum changes.",
+        "fail": "A numerical check is needed even after successful int conversion. After an error, do not use amount."
+      },
+      "explanation": "Both rejection branches return to the start of the loop until the sum changes.",
+      "caseNames": [
+        "Text after the accepted number",
+        "Zero and negative number",
+        "Previous sum is preserved"
+      ]
+    },
+    "L26-E07": {
+      "title": "Normalize the command on input",
+      "prompt": "Write a short greeting menu. Read and clean the command by removing leading and trailing whitespace, then convert it to lowercase. If the command is 'hello', print «Вітаю»; if it's 'exit', exit the program; for any other command, print «Невідомо». Do not print the prompt.",
+      "examples": [
+        "' HeLLo ' and ' EXIT' each produce one line of output: «Вітаю»."
+      ],
+      "hints": [
+        "All comparisons must use the command in the same normalized form.",
+        "Normalize the string immediately after input.",
+        "strip removes whitespace, lower converts to lowercase.",
+        "command = input().…().…()"
+      ],
+      "feedback": {
+        "pass": "One normalization step handles both 'hello' and 'exit' without duplicating conditions.",
+        "fail": "Check for leading/trailing spaces in 'exit' and mixed case in 'hello'."
+      },
+      "explanation": "One normalization step handles both 'hello' and 'exit' without duplicating conditions.",
+      "caseNames": [
+        "Mixed case",
+        "Empty command or unknown word",
+        "Multiple greetings"
+      ]
+    },
+    "L26-E08": {
+      "title": "What action does continue perform?",
+      "prompt": "The menu loop read an invalid command, and immediately below it is a list update. What must be done to proceed to reading the next command, skipping the update?",
+      "examples": [
+        "The program must remain in the menu."
+      ],
+      "hints": [
+        "An active loop must be maintained.",
+        "Perform a transition to the next iteration.",
+        "break exits the loop, continue goes to the next iteration.",
+        "Find the word that means 'continue'."
+      ],
+      "feedback": {
+        "pass": "continue starts the next iteration, so updates below are skipped.",
+        "fail": "break exits the menu; the task requires keeping the loop active."
+      },
+      "explanation": "continue starts the next iteration, so updates below are skipped.",
+      "options": [
+        "break",
+        "continue",
+        "return",
+        "append"
+      ]
+    },
+    "L26-R01": {
+      "title": "Removing from an empty basket",
+      "prompt": "Write a shopping cart menu. 'put' reads the next line as a name and adds it. 'take' removes the last name if the list is not empty; if empty, output «Порожньо». 'show' prints the entire list. 'exit' terminates the program. Only these commands are guaranteed.",
+      "examples": [
+        "take, put, A, take, show, exit → «Порожньо», then []."
+      ],
+      "hints": [
+        "For removal, check the state of the collection.",
+        "Check the list before accessing its last element.",
+        "pop() removes the last item when called without an argument.",
+        "elif command == 'take':\n    if items:\n        …"
+      ],
+      "feedback": {
+        "pass": "Checking before pop allows repeating 'take' on an empty list without IndexError.",
+        "fail": "Check the first removal from an empty list and behavior when there are two entries."
+      },
+      "explanation": "Checking before pop allows repeating 'take' on an empty list without IndexError.",
+      "caseNames": [
+        "Safe empty state",
+        "The last preserves the previous ones",
+        "Multiple failed removals"
+      ]
+    },
+    "L26-R02": {
+      "title": "A stream of numbers until the word 'stop'",
+      "prompt": "Write a program that reads lines until the exact word 'stop'. Each positive integer value adds to the sum. Zero, negative numbers, and invalid lines are skipped without output. After 'stop', print only the sum, starting at 0.",
+      "examples": [
+        "'5', 'no', '-2', '3', 'stop' → 8."
+      ],
+      "hints": [
+        "The exit command and number appear in the same line.",
+        "First check for 'stop', then try numeric conversion.",
+        "ValueError skips the line with continue.",
+        "raw = input()\nif raw == 'stop':\n    …"
+      ],
+      "feedback": {
+        "pass": "Each line is processed once. Output occurs outside the loop only after completion.",
+        "fail": "Lines after 'stop' do not need to be read. A sign or empty stream changes the expected result."
+      },
+      "explanation": "Each line is processed once. Output occurs outside the loop only after completion.",
+      "caseNames": [
+        "Damaged and negative lines",
+        "Zero and early termination",
+        "No entries"
+      ]
+    }
+  }
+}

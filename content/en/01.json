@@ -1,0 +1,347 @@
+{
+  "title": "Variables and Code Execution",
+  "summary": "You can follow changes to variables line by line, calculate and print a total, and check the type of a value.",
+  "objectives": [
+    "Track the value associated with a name after each line of a program.",
+    "Tell text, integers, and floating-point numbers apart.",
+    "Store a calculated value and print it with a label."
+  ],
+  "reviewed": [],
+  "notes": [
+    "Before using a name, check where it receives a value.",
+    "Read price = 12.5 from right to left: Python reads the value 12.5 and assigns it to price.",
+    "The same digits can represent different types. Use type(...) to check whether quotes or a decimal point change the type.",
+    "This lesson uses multiplication in one example. The next lesson explains the order of operations."
+  ],
+  "skills": [
+    "Assignment and sequential output",
+    "Identifying the type of a value"
+  ],
+  "mentor": {
+    "purpose": "Think about a ticket desk. The program needs to remember the price and quantity, calculate the cost, and show the result. A variable name lets you refer to a value again. Python runs a simple program from top to bottom. Each line sees the state left by the previous line.",
+    "syntax": "In price = 12.5, Python first reads 12.5 on the right and then binds it to price. In count = 3, the value has type int. In price = 12.5, it has type float. In label = \"Квиток\", it has type str. Quotes mark text, and a decimal point uses a dot. In print(label, count), the comma separates arguments, and Python prints a space between their values. type(price) returns the type, so print(type(price)) displays <class 'float'>. A line starting with # is a comment. Start top-level statements without indentation.",
+    "choice": "Assignment stores a value for later lines. print(...) shows a value in the console. Store a ticket number such as \"007\" as text when the leading zeros matter. Store the number of seats as an integer and the price 12.5 as a floating-point number so that price * count calculates the cost.",
+    "trace": "If visits = 2 is followed by visits = 5, visits first holds 2 and then 5. If you put earlier = visits between those assignments, earlier keeps 2. At the end, print(earlier, visits) displays 2 5. Change the last assignment and check which of the two printed values changes.",
+    "repair": "In print(tickets), tickets must already exist. If the previous line was ticket = 3, Python raises NameError. Use the same spelling in both places. Python also treats Tickets and tickets as different names. An accidental space at the start of a top-level line can raise IndentationError. A space between words inside quotes is part of the text."
+  },
+  "examples": [
+    {
+      "title": "Save the fare before changing it",
+      "trace": [
+        "old_rate receives the current value of rate.",
+        "The next assignment sets rate to 14.0.",
+        "The two print calls read two different names."
+      ]
+    },
+    {
+      "title": "What changes after reassignment?",
+      "trace": [
+        "The first call prints 2.",
+        "The next assignment binds seats to 5.",
+        "The third assignment changes the current value to 4."
+      ]
+    },
+    {
+      "title": "Quotes change the type",
+      "trace": [
+        "\"7\" has type str because the digit is inside quotes.",
+        "The literals 7 and 7.0 have types int and float, respectively."
+      ]
+    },
+    {
+      "title": "Find a misspelled name",
+      "trace": [
+        "The code defines ticket in the singular.",
+        "Python looks for tickets and stops with NameError."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Assignment",
+      "types": "The value on the right can have any type.",
+      "mutation": "Binds a name in the current scope.",
+      "applies": "Creating and reassigning variables",
+      "keywords": [
+        "store a value",
+        "save",
+        "reassign",
+        "assignment"
+      ],
+      "nonexample": "5 = seats"
+    },
+    {
+      "name": "print()",
+      "types": "Accepts arguments of any type and returns None.",
+      "mutation": "Writes to the console. The argument values stay the same.",
+      "applies": "Displaying numbers, text, and other objects",
+      "keywords": [
+        "print",
+        "console",
+        "show output",
+        "display a value"
+      ],
+      "nonexample": "print(Квитки, 3)"
+    },
+    {
+      "name": "type()",
+      "types": "Accepts a value of any type and returns its type.",
+      "mutation": "Leaves the value unchanged.",
+      "applies": "Checking the type of a value",
+      "keywords": [
+        "type",
+        "int",
+        "float",
+        "str",
+        "diagnose a type"
+      ],
+      "nonexample": "type(\"12.5\") returns str."
+    },
+    {
+      "name": "Literals",
+      "types": "These examples have types str, int, and float, respectively.",
+      "mutation": "Creates a value.",
+      "applies": "Writing data directly in a program",
+      "keywords": [
+        "quotes",
+        "string",
+        "integer",
+        "decimal point"
+      ],
+      "nonexample": "price = \"7.0\" stores text."
+    },
+    {
+      "name": "Comments and Indentation",
+      "types": "A comment is text following # outside a quoted string.",
+      "mutation": "Python ignores the comment.",
+      "applies": "Explaining code and recognizing where top-level lines start",
+      "keywords": [
+        "comment",
+        "space",
+        "indentation",
+        "explain code"
+      ],
+      "nonexample": "An accidental indent before the first statement."
+    }
+  ],
+  "id": "L01",
+  "exercises": {
+    "L01-E01": {
+      "title": "Three values of one variable",
+      "prompt": "Predict the three lines of output.\n\npoints = 6\nprint(points)\npoints = 10\nprint(points)\npoints = 1\nprint(points)",
+      "examples": [
+        "Enter one number on each line."
+      ],
+      "hints": [
+        "Start with the first assignment.",
+        "Record the value when Python reaches print.",
+        "Each assignment to points replaces the previous value of that name.",
+        "The first number is 6. Use the next two assignments to fill in the other lines."
+      ],
+      "feedback": {
+        "pass": "The output shows the value of points at three different moments.",
+        "fail": "Follow the assignments and print calls in order."
+      },
+      "explanation": "The three calls read the current values 6, 10, and 1, respectively."
+    },
+    "L01-E02": {
+      "title": "Keep the leading zeros",
+      "prompt": "Which option stores the code 007 as text and keeps both leading zeros?",
+      "examples": [
+        "All three characters must be visible in the output."
+      ],
+      "hints": [
+        "Think about what the display needs to preserve.",
+        "Count the characters in each option’s value.",
+        "Use quotes for text.",
+        "Look for a string of three characters that starts with two zeros."
+      ],
+      "feedback": {
+        "pass": "The quoted value keeps all three characters.",
+        "fail": "The numeric value 7 loses the leading zeros."
+      },
+      "explanation": "Only \"007\" has type str and preserves all three characters.",
+      "options": [
+        "code = \"007\"",
+        "code = 7",
+        "code = 7.0",
+        "code = \"7\""
+      ]
+    },
+    "L01-E03": {
+      "title": "One call, two values",
+      "prompt": "Write one Python call that prints the label Група and the current value of group, with one space between them.",
+      "examples": [
+        "When group = 12, the expected line is «Група 12»."
+      ],
+      "hints": [
+        "group already has a value.",
+        "Pass the label and group as two separate arguments.",
+        "Call print with a comma between the arguments.",
+        "print(\"Група\", ___)"
+      ],
+      "feedback": {
+        "pass": "The two arguments appear with a space between them.",
+        "fail": "Put the label in quotes and use group to read the provided value."
+      },
+      "explanation": "The comma separates arguments. print inserts a space between their displayed values.",
+      "caseNames": [
+        "Group 12",
+        "Group 3"
+      ]
+    },
+    "L01-E04": {
+      "title": "Fix the missing output",
+      "prompt": "A typo causes NameError. Fix it so the program prints Лишилося and the value of seats. The tests set the starting value of seats.",
+      "examples": [
+        "When seats = 4, expect «Лишилося 4»."
+      ],
+      "hints": [
+        "Read the name in the instructions and the name in the code.",
+        "Compare the final letter of each name.",
+        "seats already exists before the call.",
+        "print(\"Лишилося\", ___)"
+      ],
+      "feedback": {
+        "pass": "The call uses the provided variable seats.",
+        "fail": "Python matches names exactly, including the last letter."
+      },
+      "explanation": "Use seats, with the final s, to access the current number of seats.",
+      "caseNames": [
+        "Four seats",
+        "No seats"
+      ]
+    },
+    "L01-E05": {
+      "title": "Assign a variable before printing",
+      "prompt": "Put the lines in order so the program prints 3, then 9.",
+      "examples": [
+        "Print the two values on separate lines."
+      ],
+      "hints": [
+        "The first line needs to set a value.",
+        "Print 3 before replacing it.",
+        "After the first print call, reassign count.",
+        "Start with count = 3 and the first print call."
+      ],
+      "feedback": {
+        "pass": "Each call prints the value assigned just before it.",
+        "fail": "Find the assignment that must come before the first call."
+      },
+      "explanation": "Assign 3 to count and print it. Then assign 9 to the same name and print again."
+    },
+    "L01-E06": {
+      "title": "Calculate the ticket total",
+      "prompt": "The variables price and count are already available. Store their product in total. Print the label Разом and the value of total on one line.",
+      "examples": [
+        "12.5 and 3 produce «Разом 37.5».",
+        "4 and 0 produce «Разом 0»."
+      ],
+      "hints": [
+        "Break the task into storing and displaying the result.",
+        "Calculate total from the two provided values.",
+        "Use * to multiply, then call print with two arguments.",
+        "total = ___ * ___\nprint(\"Разом\", ___)"
+      ],
+      "feedback": {
+        "pass": "The checks confirm both the value stored in total and the printed line.",
+        "fail": "Check the name total and use both input variables in the multiplication."
+      },
+      "explanation": "The first statement stores the product. The second prints the result with its label.",
+      "caseNames": [
+        "Three tickets",
+        "Zero tickets",
+        "Two purchases"
+      ]
+    },
+    "L01-E07": {
+      "title": "Display three types",
+      "prompt": "In each run, the variables label, count, and price already have values. Print their types in that order, one type per line. Call type for each variable.",
+      "examples": [
+        "If label = \"A\", count = 3, and price = 2.5, expect str, int, and float in Python’s standard display format.",
+        "The actual types can appear in a different order on another run."
+      ],
+      "hints": [
+        "Look at the current value of each variable.",
+        "Print each type on its own line.",
+        "Pass the result of type(...) to print(...).",
+        "print(type(label))\nprint(type(___))\nprint(type(___))"
+      ],
+      "feedback": {
+        "pass": "The output reflects the actual types in both runs.",
+        "fail": "Call type on each variable, since its type can change between runs."
+      },
+      "explanation": "The same pair of nested calls works for each of the three variables.",
+      "caseNames": [
+        "Text, integer, float",
+        "Types in a different order"
+      ]
+    },
+    "L01-E08": {
+      "title": "Check the type of a serial number",
+      "prompt": "Write one expression that displays the type of the current value of serial in Python’s standard format.",
+      "examples": [
+        "When serial = \"007\", expect <class 'str'>."
+      ],
+      "hints": [
+        "serial is already defined.",
+        "Obtain the type and then display it.",
+        "Put the type call inside print.",
+        "print(type(___))"
+      ],
+      "feedback": {
+        "pass": "The output shows the type of the provided value.",
+        "fail": "Pass serial to type and pass its result to print."
+      },
+      "explanation": "The inner call obtains the type. The outer call displays it.",
+      "caseNames": [
+        "A quoted code",
+        "A numeric code"
+      ]
+    },
+    "L01-R01": {
+      "title": "Write a route display",
+      "prompt": "The variables route and destination are already set. Print Маршрут, route, and destination on one line with a single space between values. Print Готово on the second line.",
+      "examples": [
+        "When route = 7 and destination = \"Вокзал\", expect «Маршрут 7 Вокзал» followed by «Готово» on the next line."
+      ],
+      "hints": [
+        "Treat the two lines separately.",
+        "Pass the label and both variables to one call.",
+        "Commas between arguments give spaces in the output.",
+        "print(\"Маршрут\", ___, ___)\nprint(___)"
+      ],
+      "feedback": {
+        "pass": "The route information is displayed in the required order.",
+        "fail": "Check the number of lines and each argument’s position in the first print call."
+      },
+      "explanation": "The first call separates three values with spaces. The second starts a new line.",
+      "caseNames": [
+        "City route",
+        "Night route"
+      ]
+    },
+    "L01-R02": {
+      "title": "Check the type before and after a change",
+      "prompt": "The variable measure is already set. Print its type, reassign measure to the string \"немає даних\", then print its type again.",
+      "examples": [
+        "If measure = 0, expect the types int and str."
+      ],
+      "hints": [
+        "Print the type before the change and again after it.",
+        "Reassign measure between the two calls.",
+        "Put the new text in quotes.",
+        "print(type(measure))\nmeasure = ___\nprint(type(measure))"
+      ],
+      "feedback": {
+        "pass": "The printed types and the final value reflect the reassignment.",
+        "fail": "Check when each call runs and what measure contains at the end."
+      },
+      "explanation": "The second type call sees the new string value.",
+      "caseNames": [
+        "Fractional reading",
+        "Zero reading"
+      ]
+    }
+  }
+}

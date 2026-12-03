@@ -1,0 +1,308 @@
+{
+  "title": "Booleans and comparisons",
+  "summary": "Phrase a comparison as a question with a bool answer. Test both sides of a boundary and the value exactly on it.",
+  "id": "L07",
+  "objectives": [
+    "Predict True and False for comparisons",
+    "Distinguish assignment from an equality check",
+    "Write comparisons for thresholds, inequality, and parity"
+  ],
+  "reviewed": [
+    "The % operator",
+    "The int and str types",
+    "Returning a value"
+  ],
+  "notes": [
+    "“At least” includes the threshold. “More than” excludes it.",
+    "In a simple function, return the comparison expression directly.",
+    "Zero is divisible by 2 with no remainder."
+  ],
+  "skills": [
+    "Write comparisons that handle boundary values"
+  ],
+  "mentor": {
+    "purpose": "A program needs unambiguous answers about its data: has it reached the threshold, does the code match, is the count even? Each answer is a bool, either True or False. You can return it from a function and use it in a later decision.",
+    "syntax": "The general form is `left_value operator right_value`. `==` and `!=` test equality and inequality. `<` and `>` exclude equal values, while `<=` and `>=` include them. The literals `True` and `False` start with capital letters. A single `=` assigns a value to a name.",
+    "choice": "For pressure “at least 100,” use `pressure >= 100`. For “below 100,” use `pressure < 100`. Values that look alike can have different types: `18 == \"18\"` evaluates to False. An ordering comparison between a number and a string can raise TypeError.",
+    "trace": "With `count = 15`, first compute `count % 2`, which is 1. Then `1 == 0` evaluates to False. For zero, the remainder is zero and the comparison is True. To test the inclusive range 10–15, write `10 <= count <= 15`. Both inequalities must be true.",
+    "repair": "If your answer only fails near a boundary, test the value immediately below it, the exact boundary, and the value immediately above it. Return a bool such as True. A string such as \"True\" has a different type."
+  },
+  "examples": [
+    {
+      "title": "Pressure at the limit",
+      "trace": [
+        "100 is the highest allowed pressure, so the result for 100 is still True.",
+        "101 is above the limit."
+      ]
+    },
+    {
+      "title": "Number and text",
+      "trace": [
+        "Equality between the two values is False here.",
+        "Python cannot order an integer and a string in this comparison."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "==, !=",
+      "types": "Return bool.",
+      "mutation": "Leave the operands unchanged.",
+      "applies": "Test equality and inequality.",
+      "nonexample": "left = right assigns a value.",
+      "keywords": [
+        "match",
+        "difference",
+        "check equality"
+      ]
+    },
+    {
+      "name": "<, <=, >, >=",
+      "types": "Compatible ordered types → bool.",
+      "mutation": "Leave the operands unchanged.",
+      "applies": "Compare thresholds and order values.",
+      "nonexample": "`18 < '20'` raises TypeError.",
+      "keywords": [
+        "threshold",
+        "minimum",
+        "maximum",
+        "range"
+      ]
+    },
+    {
+      "name": "True, False",
+      "types": "Values of type bool.",
+      "mutation": "Immutable.",
+      "applies": "The two possible results of a Boolean condition.",
+      "nonexample": "`'False'` is a string.",
+      "keywords": [
+        "true",
+        "false",
+        "boolean"
+      ]
+    },
+    {
+      "name": "%",
+      "types": "Returns the numeric remainder. The divisor must be nonzero.",
+      "mutation": "Leaves the operands unchanged.",
+      "applies": "Find a remainder or check divisibility.",
+      "keywords": [
+        "parity",
+        "multiple",
+        "remainder"
+      ]
+    }
+  ],
+  "exercises": {
+    "L07-E01": {
+      "title": "Four answers",
+      "prompt": "Predict the output without running the code.\n\nprint(4 == 4.0, 4 == '4', 4 < 4, 4 <= 4)",
+      "examples": [],
+      "hints": [
+        "Evaluate each pair separately.",
+        "Separate numeric equality from comparison with a string.",
+        "The last two operators differ in whether they include equality.",
+        "Write four bool literals separated by spaces."
+      ],
+      "feedback": {
+        "pass": "Two numbers can compare equal even when their numeric types differ.",
+        "fail": "Recheck the comparison with a string and the final two comparisons of equal values."
+      },
+      "explanation": "Two numbers can compare equal even when their numeric types differ."
+    },
+    "L07-E02": {
+      "title": "Write a boundary comparison",
+      "prompt": "Write a single expression that checks whether `seats` is enough for `guests`. When the counts are equal, there are enough seats.",
+      "examples": [],
+      "hints": [
+        "Decide which quantity limits the other.",
+        "Check three cases: fewer, the same number, and more.",
+        "Choose an inequality that includes equality.",
+        "seats … guests"
+      ],
+      "feedback": {
+        "pass": "Equal counts mean there are enough seats.",
+        "fail": "The exact equality case should return True."
+      },
+      "explanation": "Equal counts mean there are enough seats.",
+      "caseNames": [
+        "Exactly enough",
+        "Not enough",
+        "Seats to spare"
+      ]
+    },
+    "L07-E03": {
+      "title": "Check two codes for a mismatch",
+      "prompt": "Which line checks whether `code` and `expected` have different values?",
+      "examples": [],
+      "hints": [
+        "You are checking for a difference without ordering the values.",
+        "Rule out plain assignment.",
+        "The operator combines an exclamation mark with an equals sign.",
+        "Choose the comparison that is true whenever the two values differ."
+      ],
+      "feedback": {
+        "pass": "The != operator checks whether the values differ.",
+        "fail": "A < comparison can be False even when the values differ."
+      },
+      "explanation": "The != operator checks whether the values differ.",
+      "options": [
+        "code = expected",
+        "code != expected",
+        "code == expected",
+        "code < expected"
+      ]
+    },
+    "L07-E04": {
+      "title": "Age threshold",
+      "prompt": "Define `is_eligible(age)`, which returns True for anyone aged 18 or older. Return a bool for every integer age.",
+      "examples": [],
+      "hints": [
+        "The rule starts at 18, inclusive.",
+        "Return the comparison directly.",
+        "Use an inequality that includes equality.",
+        "def is_eligible(age):\n    return age … 18"
+      ],
+      "feedback": {
+        "pass": "The threshold and all greater values are included.",
+        "fail": "Return bool literals, not the strings \"True\" and \"False\"."
+      },
+      "explanation": "The threshold and all greater values are included.",
+      "caseNames": [
+        "Below the threshold",
+        "At the threshold",
+        "Above the threshold"
+      ]
+    },
+    "L07-E05": {
+      "title": "Divisible by two",
+      "prompt": "Write `is_even(count)`, which returns True for even integers, including zero and negative numbers.",
+      "examples": [],
+      "hints": [
+        "Dividing an even number by two leaves no remainder.",
+        "First compute the remainder.",
+        "Compare the remainder with zero.",
+        "def is_even(count):\n    return count % … == …"
+      ],
+      "feedback": {
+        "pass": "The remainder is zero for every even integer.",
+        "fail": "The / operator computes the quotient. Use % for the remainder."
+      },
+      "explanation": "The remainder is zero for every even integer.",
+      "caseNames": [
+        "Zero",
+        "Positive odd integer",
+        "Negative even integer",
+        "Negative odd integer"
+      ]
+    },
+    "L07-E06": {
+      "title": "Warehouse shelf number",
+      "prompt": "Define `valid_shelf(shelf)`. Shelves numbered 1 through 12 are available. Return a bool for any integer shelf number.",
+      "examples": [],
+      "hints": [
+        "You need lower and upper bounds.",
+        "Place the shelf number between two inequalities.",
+        "Include both ends of the range.",
+        "def valid_shelf(shelf):\n    return 1 … shelf … 12"
+      ],
+      "feedback": {
+        "pass": "The chained comparison checks both ends of the range.",
+        "fail": "Checking only the upper bound would wrongly accept zero."
+      },
+      "explanation": "The chained comparison checks both ends of the range.",
+      "caseNames": [
+        "Lower bound",
+        "Upper bound",
+        "Below the range",
+        "Above the range",
+        "Inside the range"
+      ]
+    },
+    "L07-E07": {
+      "title": "Fix the type mismatch",
+      "prompt": "The function receives numeric `status`. The integer 200 indicates success. Fix the check that compares a number with a string.",
+      "examples": [],
+      "hints": [
+        "The values being compared have different types.",
+        "Identify the type of the argument.",
+        "Write the integer 200 without quotation marks.",
+        "def received(status):\n    return status == …"
+      ],
+      "feedback": {
+        "pass": "Using an integer on the right makes numeric equality work.",
+        "fail": "Quotation marks turn the value on the right into a string."
+      },
+      "explanation": "Using an integer on the right makes numeric equality work.",
+      "caseNames": [
+        "Success",
+        "Another status",
+        "Error"
+      ]
+    },
+    "L07-E08": {
+      "title": "Stay within the limit",
+      "prompt": "Define `fits(width, limit)`. It should return True when the width is below the given limit or equal to it. Return a bool for numeric widths.",
+      "examples": [],
+      "hints": [
+        "The limit is the greatest permitted width.",
+        "The width may equal the limit.",
+        "Use <= with limit on the right.",
+        "def fits(width, limit):\n    return width … limit"
+      ],
+      "feedback": {
+        "pass": "The function also works for fractional widths.",
+        "fail": "Equal width and limit must produce True."
+      },
+      "explanation": "The function also works for fractional widths.",
+      "caseNames": [
+        "Equal values",
+        "Too wide",
+        "Room to spare"
+      ]
+    },
+    "L07-R01": {
+      "title": "Queue capacity",
+      "prompt": "The variables `waiting` and `capacity` hold the number of people and the capacity. Write an expression that is True only when the number of people strictly exceeds capacity.",
+      "examples": [],
+      "hints": [
+        "A queue exactly at capacity has not overflowed.",
+        "Identify which quantity must be strictly greater.",
+        "Choose the operator without an equals sign.",
+        "waiting … capacity"
+      ],
+      "feedback": {
+        "pass": "Equality correctly produces False.",
+        "fail": "If you used >=, check the case at exact capacity again."
+      },
+      "explanation": "Equality correctly produces False.",
+      "caseNames": [
+        "At capacity",
+        "Over capacity",
+        "Capacity available"
+      ]
+    },
+    "L07-R02": {
+      "title": "Retry limit",
+      "prompt": "Define `can_retry(attempts, limit)`. A retry is available only when the number of attempts already made is strictly below the limit.",
+      "examples": [],
+      "hints": [
+        "At the limit, no extra attempt is allowed.",
+        "Compare the number of attempts already made with the supplied limit.",
+        "Use a strict comparison.",
+        "def can_retry(attempts, limit):\n    return attempts … limit"
+      ],
+      "feedback": {
+        "pass": "The limit comes from an argument. Equality does not permit another attempt.",
+        "fail": "Check the case where the limit is zero."
+      },
+      "explanation": "The limit comes from an argument. Equality does not permit another attempt.",
+      "caseNames": [
+        "Retries remaining",
+        "Limit reached",
+        "Zero limit",
+        "Changed limit"
+      ]
+    }
+  }
+}

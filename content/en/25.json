@@ -1,0 +1,333 @@
+{
+  "title": "Algorithm before code",
+  "summary": "A descriptive outline combines the condition and code. You can build the structure to achieve the desired result, define boundaries, and break different actions into compact functions.",
+  "id": "L25",
+  "objectives": [
+    "List the input format, expected output, and edge cases.",
+    "Describe 4–7 executable steps without referencing syntax.",
+    "Break down the computation and result presentation into separate solutions."
+  ],
+  "reviewed": [
+    "Accumulation in a loop, condition checks, and function usage.",
+    "Dictionary summaries, dict.get and a list of dictionaries from lines L21–L22."
+  ],
+  "notes": [
+    "The plan should name the initial state, change at each step, and the moment of return.",
+    "Write one example with repetition and one empty example before the code.",
+    "Count and return as data: the display may change separately."
+  ],
+  "skills": [
+    "Translate requirements into a sequence and functions"
+  ],
+  "mentor": {
+    "purpose": "Start with an example that can be checked with a pencil. Given a list of items with category and price, for each category the sum of prices is needed. For an empty list, return an empty dictionary. This contract shows what needs to be read, what to store, and when the task is complete.",
+    "syntax": "Pseudocode describes the actions performed. For grouping: 1) create empty sums; 2) take the next record; 3) read the category and price; 4) get the previous sum or zero; 5) store the previous sum plus the price; 6) after all records, return the sums. Then match these steps with dict, a for loop, get(..., 0), and return.",
+    "choice": "A list stores records and positions. A dictionary stores one sum per category key. If only one total number is needed, sum of a single sequence is sufficient. If there are two reasons to change the code—for example, rules for reading categories and the way of calculation—separate normalization of names into a small function.",
+    "trace": "For Tea / Drinks / 4, Rice / Food / 7, Juice / Drinks / 3, the state changes as: {} → {'Drinks': 4} → {'Drinks': 4, 'Food': 7} → {'Drinks': 7, 'Food': 7}. Each step changes one category. For an empty list, the loop executes no steps, and the result is the initial {}.",
+    "repair": "If the sum of the last item exceeds previous ones, check the right side of the assignment: totals[category] = price replaces the sum. Add the previous value. If the function stops after the first assignment, check the return indentation: the final report is formed after the loop."
+  },
+  "examples": [
+    {
+      "title": "Counting survey results",
+      "trace": [
+        "All votes contribute equally with value 1.",
+        "The first vote creates a key. A repeated vote updates the previous value.",
+        "An empty list leaves the initial dictionary unchanged."
+      ]
+    },
+    {
+      "title": "Two separate reasons for code changes",
+      "trace": [
+        "city_key creates the same key for different spellings.",
+        "count_visits is responsible for the counting.",
+        "After the third assignment, the 'lions' counter equals 2."
+      ]
+    },
+    {
+      "title": "Return inside the loop",
+      "trace": [
+        "Return inside the loop stops iteration after the 4th item.",
+        "For an empty input, the assignment to result occurred, but return execution did not reach.",
+        "The return indentation determines whether the summary is formed after the entire loop completes."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Function contract",
+      "types": "Description of arguments, return value, and valid input conditions.",
+      "mutation": "Specifies possible input changes in words before implementation.",
+      "applies": "Function design and testing.",
+      "keywords": [
+        "input",
+        "output",
+        "constraints",
+        "decomposition"
+      ],
+      "exampleText": "Input: list of dictionaries. Result: dictionary mapping strings to numbers. An empty input [] returns {}."
+    },
+    {
+      "name": "dict.get",
+      "types": "Key and default value → dictionary value or default.",
+      "mutation": "Reads, without creating an entry.",
+      "applies": "Dictionaries with optional keys.",
+      "nonexample": "totals[category] will raise a KeyError if the category is not yet present.",
+      "keywords": [
+        "previous sum",
+        "default value",
+        "first entry"
+      ]
+    },
+    {
+      "name": "sum",
+      "types": "Iterated numbers → their sum; empty sequence → 0.",
+      "mutation": "Reads a sequence.",
+      "applies": "Overall total that doesn't require separate groups.",
+      "keywords": [
+        "total sum",
+        "standard function"
+      ]
+    },
+    {
+      "name": "str.strip / str.lower",
+      "types": "String → text without leading and trailing whitespace in lowercase.",
+      "mutation": "Returns a new string.",
+      "applies": "Same keys for entered names.",
+      "keywords": [
+        "clear",
+        "normalize",
+        "case"
+      ]
+    }
+  ],
+  "exercises": {
+    "L25-E01": {
+      "title": "Count changes by one key at a time",
+      "prompt": "Expected printed dictionary:\ncounts = {}\nfor name in ['чай', 'кава', 'чай']:\n    counts[name] = counts.get(name, 0) + 1\nprint(counts)",
+      "examples": [
+        "Write a dictionary preserving the order of first key appearance."
+      ],
+      "hints": [
+        "The category “чай” occurs twice.",
+        "Mark a separate counter for each name.",
+        "get returns zero on the first appearance of a name.",
+        "{'чай': …, 'кава': …}"
+      ],
+      "feedback": {
+        "pass": "The repeated “чай” updates the first key. “кава” stays the second key and has one record.",
+        "fail": "Track one entry for the first occurrence and another for a repeat. On repeat, increment the existing value."
+      },
+      "explanation": "The repeated “чай” updates the first key. “кава” stays the second key and has one record."
+    },
+    "L25-E02": {
+      "title": "Resume the accumulation step",
+      "prompt": "There is a dictionary totals, key category and numeric price. Write only the right-hand side of the assignment that adds price to the previous sum of the category. For a new key, start from zero.",
+      "examples": [
+        "totals={'Овочі': 4}, category='Овочі', price=6 → 10."
+      ],
+      "hints": [
+        "The sum depends on the existing value and the new contribution.",
+        "Define a number that can be taken even when the key is absent.",
+        "get takes a default value as its second argument.",
+        "totals.get(…, …) + …"
+      ],
+      "feedback": {
+        "pass": "The previous sum from get is needed in both branches: when the key already exists and when it does not.",
+        "fail": "Check the case when category is missing, and the case with previously accumulated sum."
+      },
+      "explanation": "The previous sum from get is needed in both branches: when the key already exists and when it does not.",
+      "caseNames": [
+        "Update the group",
+        "The key does not yet exist",
+        "Negative offset"
+      ]
+    },
+    "L25-E03": {
+      "title": "A sequence of independent steps",
+      "prompt": "Organize universal actions for grouping all records. The step with 'for each' is executed for each row, and the return happens once after the iteration.",
+      "examples": [
+        "Initial test [], expected result {}"
+      ],
+      "hints": [
+        "Only existing storage can be updated.",
+        "Go through all records until return.",
+        "The first action creates the state, the second modifies it.",
+        "Create → … → return."
+      ],
+      "feedback": {
+        "pass": "Steps define the lifecycle of the result: create state, repeated change, and return.",
+        "fail": "Imagine an empty input: even then, you must create and return a dictionary."
+      },
+      "explanation": "Steps define the lifecycle of the result: create state, repeated change, and return.",
+      "options": [
+        "Return the completed dictionary",
+        "For each record, read its category and price and update the total for that key",
+        "Create an empty dictionary of totals"
+      ]
+    },
+    "L25-E04": {
+      "title": "Determine which records are accepted",
+      "prompt": "Implement valid_rows(rows). Return a new list of initial records with price > 0, in original order. The input list and its dictionaries must remain unchanged. Each record has a numeric price.",
+      "examples": [
+        "For [{'price': 0}, {'price': 8, 'item': 'Tea'}] return only the second dictionary."
+      ],
+      "hints": [
+        "The validity rule applies to the price of each record.",
+        "Go through all rows and collect matching ones into a new container.",
+        "A list comprehension with if preserves the original input order.",
+        "[row for row in rows if …]"
+      ],
+      "feedback": {
+        "pass": "A separate filter involves checking the price; the records themselves remain unchanged.",
+        "fail": "Only positive prices (strictly greater than zero) are valid. Return the rows completely."
+      },
+      "explanation": "A separate filter involves checking the price; the records themselves remain unchanged.",
+      "caseNames": [
+        "Zero alongside a contribution",
+        "New result from empty",
+        "Two valid entries in source order"
+      ]
+    },
+    "L25-E05": {
+      "title": "Grouping items by category and summing",
+      "prompt": "Implement totals_by_category(rows). For a list of dictionaries with category (text) and price (number), return a dictionary of totals by category. Do not modify the input. For an empty list, return {}.",
+      "examples": [
+        "Drinks 4, food 7, drinks 3 gives {'Напої': 7, 'Їжа': 7}."
+      ],
+      "hints": [
+        "Think about what must be preserved for repeated categories.",
+        "An empty dictionary gradually receives one update per record.",
+        "Read the sum via get with a default of zero.",
+        "totals = {}\nfor row in rows:\n    …\nreturn totals"
+      ],
+      "feedback": {
+        "pass": "Each entry updates its group. A separate structure allows keeping the input data as it was originally provided.",
+        "fail": "Check for group repetition and the placement of return. An empty sequence should return an empty dictionary."
+      },
+      "explanation": "Each entry updates its group. A separate structure allows keeping the input data as it was originally provided.",
+      "caseNames": [
+        "Category repeated",
+        "No entries",
+        "Zero and decimals are allowed"
+      ]
+    },
+    "L25-E06": {
+      "title": "Budget summary with two indicators",
+      "prompt": "Write budget_status(amounts, budget). Return a dictionary with keys 'total' (sum of all numbers) and 'remaining' (budget minus sum). Negative remainder is allowed: this indicates overspending. For an empty amounts list, the sum is 0.",
+      "examples": [
+        "[8, 4] and budget 10 yield {'total': 12, 'remaining': -2}."
+      ],
+      "hints": [
+        "One of the two indicators is calculated from the other.",
+        "Find the total sum, then compute the remainder.",
+        "sum returns 0 for an empty list.",
+        "total = …\nreturn {'total': total, 'remaining': …}"
+      ],
+      "feedback": {
+        "pass": "The total sum is computed once and becomes part of both fields in the report.",
+        "fail": "Negative remainder must be returned as a signed number. Check the exact key names."
+      },
+      "explanation": "The total sum is computed once and becomes part of both fields in the report.",
+      "caseNames": [
+        "Overspending",
+        "Empty history",
+        "Exact budget"
+      ]
+    },
+    "L25-E07": {
+      "title": "Normalization before calculation",
+      "prompt": "Implement station_key(label) to trim whitespace from both ends and convert to lowercase. Implement visits_by_station(labels) that uses this step and returns the count of visits for each normalized station. Skip labels that become empty after cleaning.",
+      "examples": [
+        "[' Міст ', 'парК', 'міст', ' '] → {'міст': 2, 'парк': 1}."
+      ],
+      "hints": [
+        "Formulate a separate rule for writing the name.",
+        "First clean the text, then check if a name remains, and update the counter.",
+        "strip and lower return new strings. An empty string has a false truth value.",
+        "def station_key(label):\n    return label.…\n# Apply station_key to each label."
+      ],
+      "feedback": {
+        "pass": "The key function defines what counts as the same station. The count function works with pre-defined keys.",
+        "fail": "First clean, then check for emptiness. Internal spaces should remain."
+      },
+      "explanation": "The key function defines what counts as the same station. The count function works with pre-defined keys.",
+      "caseNames": [
+        "Skip empty station names",
+        "Station does not exist yet",
+        "Internal space is retained",
+        "Normalization component",
+        "Component that cleans an empty string"
+      ]
+    },
+    "L25-E08": {
+      "title": "Average is calculated only over valid data",
+      "prompt": "Implement average_valid(measurements). Negative measurements are considered invalid. Compute the average only over valid values, including zeros. Return None if no valid values exist.",
+      "examples": [
+        "[-8, 0, 6] → 3.0; [-8] → None."
+      ],
+      "hints": [
+        "Determine which data goes into the denominator.",
+        "Filter, check for emptiness, compute the average.",
+        "For the list of valid values, sum and len can be used directly.",
+        "valid = [… for … if …]\nif not valid:\n    return …"
+      ],
+      "feedback": {
+        "pass": "During calculation, only valid values remain, so both sum and denominator come from the same list.",
+        "fail": "Do not divide by the original list length. Include zero and check for emptiness after filtering."
+      },
+      "explanation": "During calculation, only valid values remain, so both sum and denominator come from the same list.",
+      "caseNames": [
+        "Honest zero",
+        "No measurements were taken",
+        "Only outliers are present",
+        "One valid value is included"
+      ]
+    },
+    "L25-R01": {
+      "title": "Kilograms per pickup point",
+      "prompt": "Write recycling_totals(entries). Each dictionary has 'site' and a numeric 'kg'. Ignore entries where kg < 0. For accepted entries, sum the kg by category, including categories with zero kg. Return a regular dictionary.",
+      "examples": [
+        "A: 3, B: -5, A: 2, C: 0 yields {'A': 5, 'C': 0}."
+      ],
+      "hints": [
+        "Check weight validity before creating a key.",
+        "Update the dictionary only within the accepted entry branch.",
+        "The >= comparison accepts zero; get handles the first entry.",
+        "if entry['kg'] … 0:\n    totals[site] = …"
+      ],
+      "feedback": {
+        "pass": "A zero entry creates a group, while a negative entry does not create or modify any group.",
+        "fail": "Rejected entries should not reset the previous sum or create a new key."
+      },
+      "explanation": "A zero entry creates a group, while a negative entry does not create or modify any group.",
+      "caseNames": [
+        "Separate rejection rule",
+        "All entries rejected",
+        "Rejected row does not reset the group"
+      ]
+    },
+    "L25-R02": {
+      "title": "First select the genre, then find the maximum",
+      "prompt": "Implement longest_title(tracks, genre). Each entry has 'title', 'genre', and positive 'seconds'. Return the title of the longest track in this genre; in case of ties, return the first one in input order. If no matches, return None.",
+      "examples": [
+        "If the longest track overall belongs to a different genre, ignore it."
+      ],
+      "hints": [
+        "Determine separately the membership condition and the method to select the maximum.",
+        "Update the leader only when a longer track of the required genre is found.",
+        "Compare seconds strictly with > to preserve the first entry in case of ties.",
+        "selected = None\nlongest = 0\nfor track in tracks:\n    if … and …:\n        …"
+      ],
+      "feedback": {
+        "pass": "For each valid entry, update the current maximum. Starting with None preserves the result when no matches exist.",
+        "fail": "Check two cases: a longer track from another genre and equal tracks of the required genre."
+      },
+      "explanation": "For each valid entry, update the current maximum. Starting with None preserves the result when no matches exist.",
+      "caseNames": [
+        "Long track from a different genre",
+        "No tracks of the required genre",
+        "First in equality"
+      ]
+    }
+  }
+}

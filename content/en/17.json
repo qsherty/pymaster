@@ -1,0 +1,325 @@
+{
+  "title": "range and accumulation",
+  "summary": "First, determine which elements to process and where to store the result. Manually verify the empty, boundary, and regular cases.",
+  "id": "L17",
+  "objectives": [
+    "Create a range with the required start, stop, and step values.",
+    "Distinguish the counter and the accumulator.",
+    "Choose an initial value for the sum or product and check for empty data."
+  ],
+  "reviewed": [
+    "for loop",
+    "comparison with zero",
+    "if condition",
+    "return from a function"
+  ],
+  "notes": [
+    "In range, the boundary after the last number is required.",
+    "Start sum and count at 0, start product at 1.",
+    "Place the filter inside the for loop. Initialization happens before the for loop."
+  ],
+  "skills": [
+    "Integer sequence from range",
+    "Counter, sum, and product inside the loop"
+  ],
+  "mentor": {
+    "purpose": "When processing a sequence, it's often necessary to keep a running result: how many items passed the check or what their sum is. A single variable that persists through iterations is sufficient. If no data exists, range provides a loop over indices, for example, sections from first to fifth.",
+    "syntax": "`range(stop)` starts at zero. `range(start, stop)` starts at start, and `range(start, stop, step)` changes the number by step. The stop boundary is never included; step can be negative but must not be zero. Range is a sequence that can be iterated over or converted to a list via `list(range(...))`. For an integer variable `total += movement` means 'add movement and store the result in total'. Similarly, `product *= factor` multiplies and stores the result.",
+    "choice": "The counter increases by one for each accepted element. The sum accumulator adds the element's value. Start sum and counter at 0, and product at 1 so the first multiplier is preserved. If only positive values are needed, place updates inside `if value > 0:`. For a simple sum, you can use sum after declaring it in the appropriate task; an explicit loop is useful when filters and other accumulations are needed simultaneously.",
+    "trace": "Let changes = [12, -5, 8, 0]. Initially total = 0 and positives = 0. After 12: total = 12, positives = 1; after -5: total = 7, positives = 1; after 8: total = 15, positives = 2; after 0: total = 15, positives = 2. If tracking negative values, check them through `value < 0`. Zero does not belong to either of these two groups.",
+    "repair": "If you reset counter = 0 inside the loop body, the accumulated result is lost on each iteration. Initialize it before the loop header. For `range(1, 6)`, the last number is 5. If the range needs to be traversed in reverse order, the step must be negative. For a product, starting from zero will zero out every non-empty result."
+  },
+  "examples": [
+    {
+      "title": "Counting arrivals and returns",
+      "trace": [
+        "The sum takes every change, including zero.",
+        "Positive and negative changes update different counters.",
+        "After seven steps, the sums become 40, 4, and 2."
+      ]
+    },
+    {
+      "title": "Boundary and direction",
+      "trace": [
+        "During growth, stop = 6 is already beyond the boundary.",
+        "A step of −2 gives 6, 4, and 2.",
+        "Equal start and stop yields an empty sequence."
+      ]
+    },
+    {
+      "title": "Invalid step",
+      "trace": [
+        "A zero step cannot progress to the boundary.",
+        "The print statement is not executed until after the call."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "range()",
+      "types": "Integer start, stop, and non-zero step → range.",
+      "mutation": "Creates a new object; arguments are preserved.",
+      "applies": "For numbering, sequences of integers, and counting down.",
+      "nonexample": "range(3) produces 0, 1, and 2. The stop value 3 is excluded.",
+      "keywords": [
+        "range",
+        "exclusive boundary",
+        "reverse iteration",
+        "step"
+      ]
+    },
+    {
+      "name": "accumulative assignments",
+      "types": "For integers, the operation is assignment of a new value.",
+      "mutation": "The name now refers to the new result.",
+      "applies": "In a loop for sum, counter, or product.",
+      "nonexample": "The counter adds 1. The sum adds the current value.",
+      "keywords": [
+        "accumulate",
+        "sum",
+        "count",
+        "multiply"
+      ]
+    },
+    {
+      "name": "Filter in the loop body",
+      "types": "The condition determines whether to execute the block for the current element.",
+      "mutation": "Depends on the condition body.",
+      "applies": "Combine with for to perform selective accumulation.",
+      "nonexample": "if check > 0 prints only values greater than zero.",
+      "keywords": [
+        "positive",
+        "negative",
+        "select",
+        "count"
+      ]
+    }
+  ],
+  "exercises": {
+    "L17-E01": {
+      "title": "Steps backward",
+      "prompt": "Predict output `print(list(range(8, 1, -3)))`. Write the list in one line.",
+      "examples": [
+        "The first value is 8."
+      ],
+      "hints": [
+        "Subtract the step number from the previous marker.",
+        "Only record values greater than 1.",
+        "For a negative step, the boundary is checked from below.",
+        "[8, …]"
+      ],
+      "feedback": {
+        "pass": "Two subtractions give 5 and 2. The next step gives −1, so the sequence stops.",
+        "fail": "The first argument enters if there is space for the first step. The boundary 1 is exclusive."
+      },
+      "explanation": "Two subtractions give 5 and 2. The next step gives −1, so the sequence stops."
+    },
+    "L17-E02": {
+      "title": "Exact upper boundary",
+      "prompt": "Write an expression using range that returns a list of integers from 1 to the given `last` inclusive. Last must be a non-negative integer.",
+      "examples": [
+        "If last = 5, the result contains five numbers."
+      ],
+      "hints": [
+        "A list of all positive numbers below the boundary is needed.",
+        "First, set the start, then imagine the first excluded number.",
+        "The second argument of range is not included.",
+        "list(range(1, …))"
+      ],
+      "feedback": {
+        "pass": "The second number sets the first boundary outside the range, so range covers 1–5.",
+        "fail": "The end of range must be set one step further in the direction of the step."
+      },
+      "explanation": "The second number sets the first boundary outside the range, so range covers 1–5.",
+      "caseNames": [
+        "Numbers from 1 to 5",
+        "Zero end"
+      ]
+    },
+    "L17-E03": {
+      "title": "Next sum value",
+      "prompt": "Variables `total` and `amount` are already given. Write an expression to the right of `total =` that returns a new sum after adding the current change.",
+      "examples": [
+        "If total = 6 and amount = −9, return −3."
+      ],
+      "hints": [
+        "Return the future value of total.",
+        "Combine the current total with the next change.",
+        "For a sum, a binary addition operation is needed.",
+        "total … amount"
+      ],
+      "feedback": {
+        "pass": "The old total and amount are used in a single addition. The full expression can be shortened as total += amount.",
+        "fail": "Ignoring the old total erases the accumulated value."
+      },
+      "explanation": "The old total and amount are used in a single addition. The full expression can be shortened as total += amount.",
+      "caseNames": [
+        "New arrival",
+        "Return",
+        "No change"
+      ]
+    },
+    "L17-E04": {
+      "title": "Even positions on the balcony",
+      "prompt": "Given an integer `limit` from 0. Use a range loop to print positive even numbers from 2 to limit inclusive, each on a new line.",
+      "examples": [
+        "For input 5, you need 2 and 4 lines."
+      ],
+      "hints": [
+        "Generate only even numbers.",
+        "Start with the first positive even number and increment by two.",
+        "The stop parameter must come after the valid boundary.",
+        "for place in range(2, …, 2):\n    …"
+      ],
+      "feedback": {
+        "pass": "Starting at 2 with a step of 2 creates even numbers. Setting stop to limit + 1 allows printing the even boundary value.",
+        "fail": "Check that the even boundary is included and zero is skipped."
+      },
+      "explanation": "Starting at 2 with a step of 2 creates even numbers. Setting stop to limit + 1 allows printing the even boundary value.",
+      "caseNames": [
+        "Even boundary",
+        "Odd boundary",
+        "Below 2"
+      ]
+    },
+    "L17-E05": {
+      "title": "Reset the queue counter",
+      "prompt": "Fix the function `count_ready(statuses)`. Return the count of statuses with value `\"готово\"`. An empty list returns 0.",
+      "examples": [
+        "Two statuses «готово» should return 2."
+      ],
+      "hints": [
+        "Keep the counter between iterations.",
+        "Initialize before the loop, update only when the required status is met.",
+        "The value is added via += only inside an if statement.",
+        "def count_ready(statuses):\n    ready = …\n    for status in statuses:\n        if …:\n            …"
+      ],
+      "feedback": {
+        "pass": "The counter is created once before the loop. The condition protects the update from external status changes.",
+        "fail": "If ready is reset inside the for loop, it will lose previous accumulations or remain undefined for an empty list."
+      },
+      "explanation": "The counter is created once before the loop. The condition protects the update from external status changes.",
+      "caseNames": [
+        "The important one is not the last one",
+        "All are waiting",
+        "Empty input"
+      ]
+    },
+    "L17-E06": {
+      "title": "Daily balance",
+      "prompt": "Write `daily_delta(changes)` that returns the sum of changes relative to zero. Use a for loop and a accumulator via `+=`. The list contains integers with both positive and negative signs.",
+      "examples": [
+        "For −5, 0, and −8, the answer is −13."
+      ],
+      "hints": [
+        "The sum of all changes is needed, including negative ones.",
+        "Create a summary before the loop and update for each element.",
+        "Initialize the variable to zero and use +=.",
+        "def daily_delta(changes):\n    delta = …\n    for …:\n        delta += …"
+      ],
+      "feedback": {
+        "pass": "The summary is kept in delta throughout the loop. For an empty list, it remains 0.",
+        "fail": "Do not return a value from inside the loop, otherwise the second change will not be added."
+      },
+      "explanation": "The summary is kept in delta throughout the loop. For an empty list, it remains 0.",
+      "caseNames": [
+        "Week example",
+        "Empty input",
+        "Disposal"
+      ]
+    },
+    "L17-E07": {
+      "title": "Set volumes",
+      "prompt": "Write `pack_size(sides)`. Return the product of all integer factors in the list. Iterate through them using a for loop, and return 1 for an empty list.",
+      "examples": [
+        "For 2, 3, 4, the expected result is 24."
+      ],
+      "hints": [
+        "Find the number that does not affect the multiplication result.",
+        "Start with the initial value and multiply it by each side.",
+        "Use multiplication or *= to accumulate the product.",
+        "def pack_size(sides):\n    product = …\n    for …:\n        product *= …"
+      ],
+      "feedback": {
+        "pass": "The unit preserves the first multiplier unchanged, while an empty list leaves the initial value intact.",
+        "fail": "Sum and product require different starting values. A zero input will zero out the result."
+      },
+      "explanation": "The unit preserves the first multiplier unchanged, while an empty list leaves the initial value intact.",
+      "caseNames": [
+        "Triple product",
+        "Empty set",
+        "Zero side",
+        "One multiplier"
+      ]
+    },
+    "L17-E08": {
+      "title": "Reserved shelf numbers",
+      "prompt": "Write `shelf_number_total(last)`: sum the positive odd shelf numbers from 1 to last inclusive. Use a for loop with range, step 2, and an accumulator. Last is a non-negative integer.",
+      "examples": [
+        "For last = 7, expect 16."
+      ],
+      "hints": [
+        "Remove the need for a separate parity check.",
+        "Create an odd range and accumulate the sum in a loop.",
+        "Start at 1, set stop after last, and use step 2.",
+        "for shelf in range(1, …, 2):\n    total …"
+      ],
+      "feedback": {
+        "pass": "Range generates only odd shelves. Add each shelf number to the sum each time.",
+        "fail": "Check that for last = 4 you add 1 and 3, and that an empty range gives 0."
+      },
+      "explanation": "Range generates only odd shelves. Add each shelf number to the sum each time.",
+      "caseNames": [
+        "Odd end",
+        "Even end",
+        "Zero shelves"
+      ]
+    },
+    "L17-R01": {
+      "title": "Reverse inventory counting",
+      "prompt": "Given an integer `first` from 0. Use a loop with range to print first and all numbers obtained by decreasing by 2 down to zero inclusive. If you get −1, stop before it.",
+      "examples": [
+        "For first = 4, the last line is 0."
+      ],
+      "hints": [
+        "Print the first number, then decrease it.",
+        "The allowed final marker is zero.",
+        "Choose a negative step and set stop one unit below zero.",
+        "range(first, …, -2)"
+      ],
+      "feedback": {
+        "pass": "A step of −2 moves downward. Stop = −1 allows zero but excludes the boundary itself.",
+        "fail": "During downward movement, the exclusive lower bound must allow zero."
+      },
+      "explanation": "A step of −2 moves downward. Stop = −1 allows zero but excludes the boundary itself.",
+      "caseNames": [
+        "Odd start",
+        "Even start",
+        "Only zero"
+      ]
+    },
+    "L17-R02": {
+      "title": "How many temperatures exceeded the limit?",
+      "prompt": "Write `hot_readings(temperatures, limit)`. Using a loop, count readings strictly greater than limit. Duplicate values are counted separately; values equal to the limit are skipped.",
+      "examples": [
+        "For temperatures 21, 25, 25, 20 and a limit of 21, the result is 2."
+      ],
+      "hints": [
+        "Count elements that exceed the threshold.",
+        "First check the reading, then update the counter if needed.",
+        "For a strict inequality, use >.",
+        "if temperature … limit:\n    count += …"
+      ],
+      "feedback": {
+        "pass": "The counter increases by one for each accepted measurement. Checking above the limit skips equal values.",
+        "fail": "Compare the case when the reading is exactly equal to limit. It should not increase the count."
+      },
+      "explanation": "The counter increases by one for each accepted measurement. Checking above the limit skips equal values.",
+      "caseNames": [
+        "Repeat and boundary",
+        "Negative threshold",
+        "No evidence"
+      ]
+    }
+  }
+}

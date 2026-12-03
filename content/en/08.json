@@ -1,0 +1,296 @@
+{
+  "title": "Compound conditions",
+  "summary": "Use parentheses to group alternatives. Evaluation order determines both the result and whether Python evaluates the right operand at all.",
+  "id": "L08",
+  "objectives": [
+    "Turn a requirement with “and,” “or,” and “not” into one expression",
+    "Explain short-circuit evaluation and how operators return operands",
+    "Write a condition with a deliberate evaluation order"
+  ],
+  "reviewed": [
+    "Comparisons and bool",
+    "Operator precedence and parentheses"
+  ],
+  "notes": [
+    "`not (A and B)` is true when at least one condition is false. `not A and B` requires B to be true as well.",
+    "A fallback with or applies to every falsy left operand, including zero.",
+    "Parentheses show the reader which alternatives belong together."
+  ],
+  "skills": [
+    "Combine conditions with the right truth values and evaluation order"
+  ],
+  "mentor": {
+    "purpose": "One decision can depend on several conditions. A card or a code can grant access to a room, but repairs disable both methods. State the rules in ordinary language before writing the expression.",
+    "syntax": "For Boolean operands, `A and B` is true only if both are true. `A or B` is true if at least one is true, including when both are true. `not A` returns the opposite Boolean value. Comparisons bind before `not`, then come `and` and `or`, in that order. Parentheses can change the grouping.",
+    "choice": "Use bool or a comparison when you need a Boolean result. `and` returns the first falsy operand or the last operand. `or` returns the first truthy operand or the last one. For example, `name or \"Гість\"` returns a string, whereas `bool(name)` returns a bool. An empty string and numeric zero are falsy. Empty collections, covered later, are also falsy.",
+    "trace": "With `not closed and (card or code)` and closed=True, Python skips the right side. With closed=False, card=False, and code=True, the condition in parentheses is true, so access is allowed. Short-circuit evaluation also guards `size != 0 and total / size >= 2` against division by zero.",
+    "repair": "The string \"False\" is nonempty, so `bool(\"False\")` evaluates to True. Compare the text explicitly if its contents matter. If `not closed and card or code` grants access during repairs, group the two access methods in parentheses."
+  },
+  "examples": [
+    {
+      "title": "Room access",
+      "trace": [
+        "During repairs, neither method grants access.",
+        "When there are no repairs, a code alone is enough."
+      ]
+    },
+    {
+      "title": "A string condition and a short-circuit guard",
+      "trace": [
+        "A nonempty string is truthy regardless of what the text means.",
+        "The left operand prevents evaluation of the right operand."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "and",
+      "types": "Returns one of its operands.",
+      "mutation": "Skips B when A is falsy.",
+      "applies": "Combine requirements or guard an operation. ",
+      "keywords": [
+        "both",
+        "together",
+        "short-circuit"
+      ]
+    },
+    {
+      "name": "or",
+      "types": "Returns one of its operands.",
+      "mutation": "Skips B when A is truthy.",
+      "applies": "Express alternatives or pick a fallback value.",
+      "keywords": [
+        "at least one",
+        "alternative",
+        "fallback"
+      ]
+    },
+    {
+      "name": "not / bool",
+      "types": "Accept a value and return bool.",
+      "mutation": "Leave the argument unchanged.",
+      "applies": "Test truthiness or negate it.",
+      "nonexample": "`bool('False')` is also True.",
+      "keywords": [
+        "empty",
+        "negation",
+        "truthiness"
+      ]
+    }
+  ],
+  "exercises": {
+    "L08-E01": {
+      "title": "Parentheses and negation",
+      "prompt": "Predict the single output line, separating values with spaces. Leave the final field empty if it is an empty string.\n\nprint(not (True and False), not True and False, 0 or 5, '' and 5)",
+      "examples": [],
+      "hints": [
+        "The last value can be an empty string.",
+        "Determine the grouping of the first two expressions.",
+        "and and or can return their operands.",
+        "The fourth field is empty after the third value. The checker ignores the final space in the answer."
+      ],
+      "feedback": {
+        "pass": "The parenthesized negation applies to the result of and. The last and returns an empty string.",
+        "fail": "Keep 5 as a number and account for the fourth field."
+      },
+      "explanation": "The parenthesized negation applies to the result of and. The last and returns an empty string."
+    },
+    "L08-E02": {
+      "title": "Two alternative permissions",
+      "prompt": "Write one expression that returns True when `pass_ok` or `staff_ok` is True. If both are True, access is also allowed.",
+      "examples": [],
+      "hints": [
+        "At least one permission must be present.",
+        "Write the two Boolean names with a logical operator between them.",
+        "Recall the inclusive “or” operator.",
+        "pass_ok … staff_ok"
+      ],
+      "feedback": {
+        "pass": "Access is granted with one permission or with both.",
+        "fail": "Using and would reject the case with just one permission."
+      },
+      "explanation": "Access is granted with one permission or with both.",
+      "caseNames": [
+        "Both permissions",
+        "Staff permission only",
+        "No permission"
+      ]
+    },
+    "L08-E03": {
+      "title": "Truth value of text",
+      "prompt": "Which result is correct for `bool('False')`?",
+      "examples": [],
+      "hints": [
+        "The string type and the contents of a string play different roles.",
+        "Check whether the string is empty.",
+        "bool returns a Boolean value.",
+        "Choose the answer that explains the result in terms of the string’s length."
+      ],
+      "feedback": {
+        "pass": "The name inside the quotation marks does not turn the string into a Boolean.",
+        "fail": "Compare False without quotation marks with the string \"False\"."
+      },
+      "explanation": "The name inside the quotation marks does not turn the string into a Boolean.",
+      "options": [
+        "True, because the string is nonempty",
+        "False, because the text literally says False",
+        "TypeError, because you cannot test a string",
+        "The string 'False', because bool preserves the type"
+      ]
+    },
+    "L08-E04": {
+      "title": "Delivery or pickup",
+      "prompt": "Define `deliver(stock, courier, pickup)` for three bool values. The order can be fulfilled only when the item is in stock and at least one of the two fulfillment methods is available.",
+      "examples": [],
+      "hints": [
+        "The item must be in stock regardless of the fulfillment method.",
+        "Group the alternatives together.",
+        "Parentheses group courier or pickup.",
+        "def deliver(stock, courier, pickup):\n    return stock and (…)"
+      ],
+      "feedback": {
+        "pass": "The stock requirement applies to both fulfillment methods.",
+        "fail": "The case with no stock and pickup available exposes incorrect grouping."
+      },
+      "explanation": "The stock requirement applies to both fulfillment methods.",
+      "caseNames": [
+        "Pickup available",
+        "Out of stock",
+        "No fulfillment method",
+        "Courier only",
+        "No stock and no courier"
+      ]
+    },
+    "L08-E05": {
+      "title": "Average with a short-circuit guard",
+      "prompt": "Write `worthwhile(total, size)`. Return True only when size is positive and the average total / size is at least 2. Use one expression and avoid dividing when size is 0.",
+      "examples": [],
+      "hints": [
+        "First check whether division is allowed.",
+        "Put the guard to the left of and.",
+        "The right operand contains division and >=.",
+        "def worthwhile(total, size):\n    return size > 0 and …"
+      ],
+      "feedback": {
+        "pass": "When size is zero, Python skips the division.",
+        "fail": "If you still see ZeroDivisionError, check the order of the conditions."
+      },
+      "explanation": "When size is zero, Python skips the division.",
+      "caseNames": [
+        "Empty input",
+        "At the threshold",
+        "Too small",
+        "Invalid size"
+      ]
+    },
+    "L08-E06": {
+      "title": "Default name",
+      "prompt": "Write `display_name(name)`. Return a nonempty name as given and return `'Гість'` when the input is `''`. Use the fact that or can return an operand.",
+      "examples": [],
+      "hints": [
+        "An empty string is falsy.",
+        "Put name first.",
+        "Use the fallback string as the second operand.",
+        "def display_name(name):\n    return … or 'Гість'"
+      ],
+      "feedback": {
+        "pass": "Both paths return a str.",
+        "fail": "bool(name) only tests truthiness. The function needs to return a string."
+      },
+      "explanation": "Both paths return a str.",
+      "caseNames": [
+        "Name supplied",
+        "Empty string",
+        "String containing a space"
+      ]
+    },
+    "L08-E07": {
+      "title": "Cancelled reservation",
+      "prompt": "Fix `confirmed(paid, cancelled)`. Confirm the reservation only when it is paid and has not been cancelled.",
+      "examples": [],
+      "hints": [
+        "You need payment and no cancellation.",
+        "Negate only cancelled.",
+        "Require both conditions at once.",
+        "return paid … not cancelled"
+      ],
+      "feedback": {
+        "pass": "Both required conditions are checked.",
+        "fail": "With or, one condition alone could confirm the reservation."
+      },
+      "explanation": "Both required conditions are checked.",
+      "caseNames": [
+        "Paid and active",
+        "Cancelled",
+        "Not paid",
+        "Neither requirement met"
+      ]
+    },
+    "L08-E08": {
+      "title": "Room access during maintenance",
+      "prompt": "Define `open_room(booked, public, maintenance)`. Allow entry when the room is public or booked, except during maintenance. All inputs are bool.",
+      "examples": [],
+      "hints": [
+        "Maintenance blocks both ways of getting in.",
+        "State the alternatives first, then the exception that applies to both.",
+        "Use or in parentheses and not for maintenance.",
+        "return (… or …) and not …"
+      ],
+      "feedback": {
+        "pass": "Maintenance blocks both a booking and public access.",
+        "fail": "Test the case where the room is booked and under maintenance."
+      },
+      "explanation": "Maintenance blocks both a booking and public access.",
+      "caseNames": [
+        "Public access",
+        "Booking",
+        "Maintenance",
+        "No access"
+      ]
+    },
+    "L08-R01": {
+      "title": "Negate a combined requirement",
+      "prompt": "Write one expression that gives True if the `ticket` and `id_card` documents have not both been collected. Both variables are bool. Negate a grouped condition.",
+      "examples": [],
+      "hints": [
+        "Negate the complete readiness condition.",
+        "Write “both are present,” then negate it.",
+        "Parentheses define what not applies to.",
+        "not (…)"
+      ],
+      "feedback": {
+        "pass": "The expression returns True even when neither document is present.",
+        "fail": "not ticket and id_card misses the case where both documents are absent."
+      },
+      "explanation": "The expression returns True even when neither document is present.",
+      "caseNames": [
+        "Both documents collected",
+        "Ticket missing",
+        "Both documents missing"
+      ]
+    },
+    "L08-R02": {
+      "title": "Alarm at the security station",
+      "prompt": "Define `alarm(armed, motion, door, muted)`. Return True when the system is armed, there is motion or an open door, and it is not muted. All parameters are bool.",
+      "examples": [],
+      "hints": [
+        "Identify the three parts of a single requirement.",
+        "Group the triggering events, then add the two restrictions.",
+        "Use or for motion or an open door and not for muted.",
+        "return armed and (…) and not muted"
+      ],
+      "feedback": {
+        "pass": "Either event triggers the alarm only when both shared requirements are met.",
+        "fail": "If an open door bypasses armed, check the parentheses."
+      },
+      "explanation": "Either event triggers the alarm only when both shared requirements are met.",
+      "caseNames": [
+        "Motion",
+        "Open door",
+        "Muted",
+        "Disarmed",
+        "No event"
+      ]
+    }
+  }
+}

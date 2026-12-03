@@ -1,0 +1,36 @@
+{
+  "name": "pymaster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:offline": "node scripts/prepare-runtime.mjs",
+    "dev": "vite --host 127.0.0.1 --port 4175 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs src/runtime/executor.test.mjs",
+    "validate:course": "node scripts/validate-course.mjs",
+    "validate:localization": "node scripts/validate-localization.mjs",
+    "test:browser": "node scripts/browser-qa.mjs",
+    "test:localization": "node scripts/localization-browser-qa.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.8.1",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.11.3",
+    "@codemirror/state": "6.5.2",
+    "@codemirror/view": "6.38.1",
+    "@lezer/highlight": "1.2.5",
+    "pyodide": "0.29.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "id": "L30",
+  "level": 11,
+  "title": "Фінальний самостійний проєкт",
+  "prerequisites": [
+    "L29"
+  ],
+  "introduced": [
+    "independent capstone",
+    "testing",
+    "explanation",
+    "transfer"
+  ],
+  "reviewed": [
+    "Функції, списки й словники",
+    "Введення та валідація",
+    "Межові тести"
+  ],
+  "skills": [
+    {
+      "id": "L30-transfer",
+      "label": "Перевіряти поведінку та переносити правила на нову вимогу"
+    }
+  ],
+  "duration": 90,
+  "extension": true,
+  "objectives": [
+    "Пройти змішаний контроль і вибрати тему проєкту",
+    "Перевірити звичайний, порожній і хибний сценарії",
+    "Пояснити зв’язок між моделлю даних і новою вимогою"
+  ],
+  "mentor": {
+    "purpose": "Обери одну специфікацію. Запиши, які дії користувач може виконувати, які дані мають залишатися між діями і що має статися після помилки. Склади власний порядок реалізації.",
+    "syntax": "Для окремого правила підходить `assert actual == expected`. Для програми з меню запиши вхідні рядки в порядку input(), включно з командою виходу. Вбудований довідник доступний і позначає звернення по опору.",
+    "choice": "Вибір даних залежить від операцій. Подумай, чи важливий порядок та чи можуть дані повторитися. Тест цілої команди перевіряє взаємодію, тест окремої функції — конкретне правило.",
+    "trace": "Для короткого правила про очікування 9 проходить, а 10 — ні, якщо ліміт 10 і правило строго менше. Коли межа стає включною, зміни очікування на 10 і збережи тест для 9.",
+    "repair": "Поясни одну помилку через вхід, очікування, фактичний результат і виправлення. Після базових сценаріїв відкрий нову умову у фінальному проєкті й повтори ті самі перевірки."
+  },
+  "examples": [
+    {
+      "title": "Тест на межі перед зміною вимоги",
+      "code": "def allowed(wait, limit):\n    return wait < limit\n\nassert allowed(9, 10)\nassert not allowed(10, 10)\nprint('Межу перевірено')",
+      "expect": {
+        "stdout": "Межу перевірено\n"
+      },
+      "trace": [
+        "Два тести перевіряють значення перед межею й на самій межі.",
+        "Якщо замінити < на <=, другий assert зупинить виконання."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Поведінковий сценарій",
+      "signature": "початковий стан → вхід → очікуваний результат",
+      "types": "Стан, вхідні дані, спостережуваний результат",
+      "mutation": "Хибний вхід має залишити дані цілими за контрактом",
+      "applies": "Перевірки послідовностей команд",
+      "keywords": [
+        "підсумок",
+        "проєкт",
+        "перевірка"
+      ],
+      "example": "Після хибної команди виведи дані та порівняй їх із попереднім станом."
+    }
+  ],
+  "notes": [
+    "Критерії стосуються поведінки і пояснень. Кількість рядків є орієнтиром.",
+    "Перевір вихід, порожні дані, повтори та неправильний ввід окремими сценаріями.",
+    "Збережи власний код у .py та повтори старі тести після додавання нової вимоги."
+  ],
+  "tasks": [
+    {
+      "id": "L30-E01",
+      "format": "prediction",
+      "title": "Сума та кількість у тесті",
+      "prompt": "Передбач один рядок виводу.\n\nminutes = [2, 2, 5]\nprint(len(minutes[:2]), sum(minutes[:2]), minutes[-1])",
+      "grade": {
+        "kind": "trace",
+        "answer": "2 4 5"
+      },
+      "hints": [
+        "Відділи зріз від останнього елемента.",
+        "Запиши значення зрізу перед обчисленням.",
+        "len рахує елементи, sum складає значення.",
+        "Зріз має дві двійки; індекс -1 читає останній елемент."
+      ],
+      "starter": "",
+      "family": "E01",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Зріз зберігає обидва однакові елементи.",
+        "fail": "Звір різницю між кількістю та сумою."
+      }
+    },
+    {
+      "id": "L30-E02",
+      "format": "recall",
+      "title": "Безпечна перевірка останнього значення",
+      "prompt": "Запиши один вираз, що дає True, якщо `visits` непорожній і останнє значення строго більше `limit`. Результат має бути bool.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Порожньо",
+            "setup": "visits = []\nlimit = 2",
+            "expected": false
+          },
+          {
+            "name": "Межа",
+            "setup": "visits = [7, 2]\nlimit = 2",
+            "expected": false
+          },
+          {
+            "name": "Більше",
+            "setup": "visits = [0, 5]\nlimit = 2",
+            "expected": true
+          }
+        ]
+      },
+      "hints": [
+        "Перевір, чи взагалі є останній елемент.",
+        "Ліва частина має дати False для порожнього списку.",
+        "bool задає тип, and пропускає небезпечне звернення.",
+        "bool(…) and …[-1] > …"
+      ],
+      "starter": "",
+      "family": "guard",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Коротке замикання захищає індексацію.",
+        "fail": "Порожній список має давати саме False."
+      }
+    },
+    {
+      "id": "L30-E03",
+      "format": "code",
+      "title": "Унікальні відкриті дні",
+      "prompt": "Напиши `open_days(rows)`. Записи мають `day` і булеве `open`. Поверни дні у порядку першої відкритої появи, без повторів.",
+      "grade": {
+        "kind": "function",
+        "entry": "open_days",
+        "cases": [
+          {
+            "name": "Порядок",
+            "args": [
+              [
+                {
+                  "day": "Tue",
+                  "open": true
+                },
+                {
+                  "day": "Mon",
+                  "open": false
+                },
+                {
+                  "day": "Tue",
+                  "open": true
+                },
+                {
+                  "day": "Mon",
+                  "open": true
+                }
+              ]
+            ],
+            "expected": [
+              "Tue",
+              "Mon"
+            ]
+          },
+          {
+            "name": "Порожньо",
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "name": "Лише закриті",
+            "args": [
+              [
+                {
+                  "day": "Mon",
+                  "open": false
+                }
+              ]
+            ],
+            "expected": []
+          }
+        ]
+      },
+      "hints": [
+        "Зважай на першу відкриту появу.",
+        "Додавай день, лише якщо він відкритий і ще не записаний.",
+        "in перевіряє повтор, append зберігає порядок.",
+        "if row['open'] and day not in days:\n    …"
+      ],
+      "starter": "",
+      "family": "select",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Закриті записи не блокують пізнішу відкриту появу.",
+        "fail": "Якщо понеділок зник, перевір, коли додаєш день."
+      }
+    },
+    {
+      "id": "L30-E04",
+      "format": "code",
+      "title": "Виправ підсумок годин",
+      "prompt": "Виправ `hours_by_room(rows)`. Записи мають `room` і числове `hours`. Рахуй суму годин для кожної кімнати, зберігай нульові суми.",
+      "grade": {
+        "kind": "function",
+        "entry": "hours_by_room",
+        "cases": [
+          {
+            "name": "Повтор",
+            "args": [
+              [
+                {
+                  "room": "A",
+                  "hours": 3
+                },
+                {
+                  "room": "B",
+                  "hours": 0
+                },
+                {
+                  "room": "A",
+                  "hours": 5
+                }
+              ]
+            ],
+            "expected": {
+              "A": 8,
+              "B": 0
+            }
+          },
+          {
+            "name": "Порожньо",
+            "args": [
+              []
+            ],
+            "expected": {}
+          },
+          {
+            "name": "Корекція",
+            "args": [
+              [
+                {
+                  "room": "A",
+                  "hours": 2
+                },
+                {
+                  "room": "A",
+                  "hours": -2
+                }
+              ]
+            ],
+            "expected": {
+              "A": 0
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Знайди присвоєння, яке стирає старі години.",
+        "Потрібен початковий нуль лише при першій появі кімнати.",
+        "in перевіряє ключ, += додає поточні години.",
+        "if room not in totals:\n    totals[room] = …\ntotals[room] += …"
+      ],
+      "starter": "def hours_by_room(rows):\n    totals = {}\n    for row in rows:\n        totals[row['room']] = row['hours']\n    return totals",
+      "family": "E04",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Тепер повтори додаються, а нульові ключі залишаються.",
+        "fail": "Нове присвоєння під час кожного оберту перезаписує суму."
+      }
+    },
+    {
+      "id": "L30-E05",
+      "format": "code",
+      "title": "Напиши тести проти регресій",
+      "prompt": "Є `ready(count, minimum)`, що має повертати True від minimum включно. Напиши assert для (2, 3), (3, 3) і (1, 1). Перевірка підміняє готову функцію, щоб твої тести знайшли помилки.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Коректна",
+            "setup": "def ready(count, minimum):\n    return count >= minimum",
+            "stdout": ""
+          },
+          {
+            "name": "Пропущено межу",
+            "setup": "def ready(count, minimum):\n    return count > minimum",
+            "error": "AssertionError"
+          },
+          {
+            "name": "Зайве значення",
+            "setup": "def ready(count, minimum):\n    return count >= minimum - 1",
+            "error": "AssertionError"
+          },
+          {
+            "name": "Стала межа",
+            "setup": "def ready(count, minimum):\n    return count >= 3",
+            "error": "AssertionError"
+          }
+        ]
+      },
+      "hints": [
+        "Напиши перевірки, які можуть упіймати хибну функцію.",
+        "Визнач очікування для кожної пари перед запуском.",
+        "assert викликає AssertionError на хибній умові.",
+        "assert ready(…, …) == …"
+      ],
+      "starter": "",
+      "family": "E05",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Різні межі перевірили, чи параметр справді враховано.",
+        "fail": "Тест на (3, 3) потрібен окремо від (2, 3)."
+      }
+    },
+    {
+      "id": "L30-E06",
+      "format": "code",
+      "title": "Голосування за книги",
+      "prompt": "Напиши консольну програму. `vote` читає назву і додає голос, для порожньої назви друкує `порожньо`. `count` читає назву і друкує її кількість голосів (для невідомої назви 0). `exit` завершує; інша команда друкує `невідомо`. Використовуй input() без підказки.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Порожній стан",
+            "stdin": [
+              "count",
+              "X",
+              "exit"
+            ],
+            "stdout": "0\n"
+          },
+          {
+            "name": "Повтори",
+            "stdin": [
+              "vote",
+              "A",
+              "vote",
+              "",
+              "vote",
+              "A",
+              "vote",
+              "B",
+              "x",
+              "count",
+              "A",
+              "count",
+              "B",
+              "exit"
+            ],
+            "stdout": "порожньо\nневідомо\n2\n1\n"
+          },
+          {
+            "name": "Ранній вихід",
+            "stdin": [
+              "exit",
+              "count",
+              "X"
+            ],
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Визнач, що має пережити одну команду.",
+        "Зістав команду з дією і моментом додаткового читання.",
+        "Для нової назви ініціалізуй лічильник, тоді додай голос.",
+        "votes = {}\nwhile True:\n    command = input()\n    if command == …:\n        break\n    …"
+      ],
+      "starter": "",
+      "family": "E06",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Перевірено кілька послідовних команд в одному стані.",
+        "fail": "vote і count читають по одному додатковому рядку; exit не читає його."
+      }
+    },
+    {
+      "id": "L30-E07",
+      "format": "code",
+      "title": "Перенеси правило на виняток",
+      "prompt": "Напиши `notice(count, minimum, urgent)`. Для urgent=True поверни `терміново`. Інакше поверни `готово`, якщо count сягає minimum, або `чекаємо`.",
+      "grade": {
+        "kind": "function",
+        "entry": "notice",
+        "cases": [
+          {
+            "name": "Терміново до межі",
+            "args": [
+              0,
+              5,
+              true
+            ],
+            "expected": "терміново"
+          },
+          {
+            "name": "Терміново на межі",
+            "args": [
+              5,
+              5,
+              true
+            ],
+            "expected": "терміново"
+          },
+          {
+            "name": "Готово",
+            "args": [
+              5,
+              5,
+              false
+            ],
+            "expected": "готово"
+          },
+          {
+            "name": "Не готово",
+            "args": [
+              4,
+              5,
+              false
+            ],
+            "expected": "чекаємо"
+          }
+        ]
+      },
+      "hints": [
+        "Сформулюй пріоритет нового винятку.",
+        "Перевір, що терміновість працює з різними числами.",
+        "Ранній return відділяє пріоритетну відповідь.",
+        "if urgent:\n    return …\nif count >= minimum:\n    return …"
+      ],
+      "starter": "",
+      "family": "E07",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Новий виняток залишив старі результати для звичайних випадків.",
+        "fail": "Перевір випадок, коли терміновість і готовність істинні разом."
+      }
+    },
+    {
+      "id": "L30-E08",
+      "format": "code",
+      "title": "Відділи обчислення від виводу",
+      "prompt": "Створи `average(values)`: поверни середнє чисел або None для порожнього списку. Для наданого `values` виклич функцію. Надрукуй `немає` при None, інакше число з одним десятковим знаком. Нуль може бути середнім.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Дробове",
+            "setup": "values = [2, 3]",
+            "stdout": "2.5\n"
+          },
+          {
+            "name": "Порожньо",
+            "setup": "values = []",
+            "stdout": "немає\n"
+          },
+          {
+            "name": "Нуль",
+            "setup": "values = [-5, 5]",
+            "stdout": "0.0\n"
+          }
+        ]
+      },
+      "hints": [
+        "Відсутнє середнє і середнє нуль різні.",
+        "Поверни число або None, потім обери текст.",
+        "Умова is None перевіряє саме None.",
+        "result = average(values)\nif result is None:\n    …\nelse:\n    …"
+      ],
+      "starter": "",
+      "family": "E08",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Нуль і порожній вхід показані по-різному.",
+        "fail": "Якщо 0.0 замінюється повідомленням, перевір умову виводу."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "L30-R01",
+      "format": "recall",
+      "title": "Захист від невідомого ключа",
+      "prompt": "Дано `stock`, назву `name` і число `needed`. Запиши булевий вираз, що перевіряє, чи є ключ і чи кількість за ним не менша за needed.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Невідомий",
+            "setup": "stock = {'tea': 4}\nname = 'coffee'\nneeded = 1",
+            "expected": false
+          },
+          {
+            "name": "Рівно",
+            "setup": "stock = {'tea': 3}\nname = 'tea'\nneeded = 3",
+            "expected": true
+          },
+          {
+            "name": "Мало",
+            "setup": "stock = {'tea': 1}\nname = 'tea'\nneeded = 2",
+            "expected": false
+          }
+        ]
+      },
+      "hints": [
+        "Перевір доступність ключа перед зверненням.",
+        "Правий операнд має сенс лише після успішного лівого.",
+        "in у словнику шукає ключі.",
+        "… in stock and stock[…] >= …"
+      ],
+      "starter": "",
+      "family": "guard",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Відсутній ключ не призводить до KeyError.",
+        "fail": "Перевір порядок операндів і включність межі."
+      }
+    },
+    {
+      "id": "L30-R02",
+      "format": "code",
+      "title": "Вибери бейджі для події",
+      "prompt": "Напиши `choose_badges(entries)` для записів з `badge` і `approved` (bool). Поверни дозволені бейджі довші за один символ. Збережи порядок і дублікати.",
+      "grade": {
+        "kind": "function",
+        "entry": "choose_badges",
+        "cases": [
+          {
+            "name": "Два збіги",
+            "args": [
+              [
+                {
+                  "badge": "A",
+                  "approved": true
+                },
+                {
+                  "badge": "AB",
+                  "approved": true
+                },
+                {
+                  "badge": "AB",
+                  "approved": true
+                },
+                {
+                  "badge": "XX",
+                  "approved": false
+                }
+              ]
+            ],
+            "expected": [
+              "AB",
+              "AB"
+            ]
+          },
+          {
+            "name": "Немає записів",
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "name": "Порожня назва",
+            "args": [
+              [
+                {
+                  "badge": "",
+                  "approved": true
+                },
+                {
+                  "badge": "YZ",
+                  "approved": true
+                }
+              ]
+            ],
+            "expected": [
+              "YZ"
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Для відбору потрібні дві умови.",
+        "Збери новий список у порядку перегляду.",
+        "len застосовуй до badge, а не до запису.",
+        "[row['badge'] for row in entries if … and …]"
+      ],
+      "starter": "",
+      "family": "select",
+      "skills": [
+        "L30-transfer"
+      ],
+      "prerequisites": [
+        "L29"
+      ],
+      "examples": [],
+      "feedback": {
+        "pass": "Дублікати залишені за контрактом.",
+        "fail": "Один символ не проходить, навіть якщо approved істинне."
+      }
+    }
+  ],
+  "checkpoint": [
+    "L30-E02",
+    "L30-E03",
+    "L30-E05",
+    "L30-E06",
+    "L30-E08"
+  ],
+  "summary": "Пройди контроль, обери специфікацію і побудуй власне рішення. Після базових сценаріїв поясни рішення й перевір зміну вимоги.",
+  "solutions": {
+    "L30-E01": {
+      "answer": "2 4 5",
+      "explanation": "Зріз зберігає обидва однакові елементи."
+    },
+    "L30-E02": {
+      "answer": "bool(visits) and visits[-1] > limit",
+      "explanation": "Коротке замикання захищає індексацію."
+    },
+    "L30-E03": {
+      "answer": "def open_days(rows):\n    days = []\n    for row in rows:\n        day = row['day']\n        if row['open'] and day not in days:\n            days.append(day)\n    return days",
+      "explanation": "Закриті записи не блокують пізнішу відкриту появу."
+    },
+    "L30-E04": {
+      "answer": "def hours_by_room(rows):\n    totals = {}\n    for row in rows:\n        room = row['room']\n        if room not in totals:\n            totals[room] = 0\n        totals[room] += row['hours']\n    return totals",
+      "explanation": "Тепер повтори додаються, а нульові ключі залишаються."
+    },
+    "L30-E05": {
+      "answer": "assert not ready(2, 3)\nassert ready(3, 3)\nassert ready(1, 1)",
+      "explanation": "Різні межі перевірили, чи параметр справді враховано."
+    },
+    "L30-E06": {
+      "answer": "votes = {}\nwhile True:\n    command = input()\n    if command == 'exit':\n        break\n    elif command == 'vote':\n        title = input()\n        if not title:\n            print('порожньо')\n            continue\n        if title not in votes:\n            votes[title] = 0\n        votes[title] += 1\n    elif command == 'count':\n        title = input()\n        if title in votes:\n            print(votes[title])\n        else:\n            print(0)\n    else:\n        print('невідомо')",
+      "explanation": "Перевірено кілька послідовних команд в одному стані."
+    },
+    "L30-E07": {
+      "answer": "def notice(count, minimum, urgent):\n    if urgent:\n        return 'терміново'\n    if count >= minimum:\n        return 'готово'\n    return 'чекаємо'",
+      "explanation": "Новий виняток залишив старі результати для звичайних випадків."
+    },
+    "L30-E08": {
+      "answer": "def average(values):\n    if not values:\n        return None\n    return sum(values) / len(values)\n\nresult = average(values)\nif result is None:\n    print('немає')\nelse:\n    print('{:.1f}'.format(result))",
+      "explanation": "Нуль і порожній вхід показані по-різному."
+    },
+    "L30-R01": {
+      "answer": "name in stock and stock[name] >= needed",
+      "explanation": "Відсутній ключ не призводить до KeyError."
+    },
+    "L30-R02": {
+      "answer": "def choose_badges(entries):\n    return [row['badge'] for row in entries if row['approved'] and len(row['badge']) > 1]",
+      "explanation": "Дублікати залишені за контрактом."
+    }
+  }
+}

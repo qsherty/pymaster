@@ -1,0 +1,410 @@
+{
+  "title": "Built-in Functions and Type Conversions",
+  "summary": "You can convert input to the right type, use a call’s result in another calculation, and predict how Python selects extremes, takes absolute values, and rounds.",
+  "objectives": [
+    "Identify the function, its arguments, and its result in a call.",
+    "Convert text to numbers for calculations and numbers to strings for labels.",
+    "Select extremes, take absolute values, and round with a clear understanding of boundary cases."
+  ],
+  "reviewed": [
+    "Value types and print from L01.",
+    "Parentheses, numeric operations, and joining strings with + from L02."
+  ],
+  "skills": [
+    "Choosing and converting data types",
+    "Using built-in numeric functions"
+  ],
+  "notes": [
+    "A call produces a result. To use it again, assign it to a name or place the call directly in another expression.",
+    "abs gives the size of a difference. min(a, b) and max(a, b) give the lower and upper values.",
+    "Check whether incoming data is in quotes. If the text has a decimal point, use float to read it as a number.",
+    "Rounding changes a numeric value. Later lessons cover formatting it to display exactly two digits after the decimal point."
+  ],
+  "mentor": {
+    "purpose": "A report can use the same amount in several forms. A value such as \"12.5\" might arrive as text. Calculating with it requires a number, and building a label may require a string. A built-in function performs a standard operation. You can store what it returns, use it in a larger expression, or print it.",
+    "syntax": "In smallest = min(first, second), min is the function, first and second are the arguments, and smallest receives the return value. type returns the type of an existing value. Calls such as int(raw), float(raw), and str(total) create values of those types. abs(delta) measures the distance from zero. round(value, digits) returns a number rounded to the specified precision. These calls leave the original values available.",
+    "choice": "Use min(a, b, c) or max(a, b, c) when you need one of several comparable numbers. Use abs to measure the size of a signed difference. Use float for decimal text such as \"12.5\" and int for integer text such as \"12\". Call str(total) before combining a number and a label with +. To print a label and number separated by a space, you can use print(\"Сума\", total).",
+    "trace": "For raw_price = \"12.5\" and count = 3, float(raw_price) returns 12.5, multiplication produces 37.5, and round(37.5, 2) returns the number 37.5. To join that number to a label, str(37.5) produces \"37.5\". int(-2.9) gives -2 because it truncates toward zero. At an exact halfway point, round chooses the even neighbor: round(2.5) gives 2 and round(3.5) gives 4. A float can be an approximation, which is why round(2.675, 2) gives 2.67.",
+    "repair": "The expression \"Сума: \" + 37.5 raises TypeError because string concatenation requires two strings. Use \"Сума: \" + str(37.5). int(\"12.5\") raises ValueError because that text is not an integer literal. Convert with float first, then use int if you intend to drop the fractional part. round(x, 2) returns a number, so printing it can display 37.5 without a trailing zero."
+  },
+  "examples": [
+    {
+      "title": "Convert a Price Before Calculating",
+      "trace": [
+        "raw_price contains a string.",
+        "float(raw_price) gives the number 12.5, which can be multiplied by 3.",
+        "str(subtotal) produces text for the combined label."
+      ]
+    },
+    {
+      "title": "Find the Extremes and Size of a Difference",
+      "trace": [
+        "min selects the smallest argument, -4.",
+        "max selects the largest argument, 7.",
+        "abs(-4) gives a distance of 4 from zero."
+      ]
+    },
+    {
+      "title": "Truncation and Rounding",
+      "trace": [
+        "int keeps the integer part by truncating toward zero.",
+        "At the exact half values 2.5 and 3.5, round chooses the even neighbors 2 and 4.",
+        "The 2.675 example shows how an approximate float can affect rounding."
+      ]
+    },
+    {
+      "title": "Passing Decimal Text to int",
+      "trace": [
+        "The outer print waits for the result of the inner call.",
+        "int rejects the string containing a decimal point and raises ValueError."
+      ]
+    },
+    {
+      "title": "Adding a Number to a Text Label",
+      "trace": [
+        "The + operands have different types.",
+        "Convert the number with str to join the two strings."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "min()",
+      "types": "Accepts comparable values and returns the smallest argument.",
+      "mutation": "Leaves the arguments unchanged.",
+      "applies": "This lesson uses int and float.",
+      "keywords": [
+        "minimum",
+        "lowest price",
+        "lower bound"
+      ],
+      "nonexample": "min(7, \"2\") raises TypeError."
+    },
+    {
+      "name": "max()",
+      "types": "Accepts comparable values and returns the largest argument.",
+      "mutation": "Leaves the arguments unchanged.",
+      "applies": "This lesson uses int and float.",
+      "keywords": [
+        "maximum",
+        "highest value",
+        "upper bound"
+      ],
+      "nonexample": "max(7, \"2\") raises TypeError."
+    },
+    {
+      "name": "abs()",
+      "types": "Accepts int or float and returns a nonnegative absolute value.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "Measuring the size of a numerical difference.",
+      "keywords": [
+        "absolute value",
+        "distance from zero",
+        "magnitude"
+      ],
+      "nonexample": "abs(\"-3\") raises TypeError."
+    },
+    {
+      "name": "round()",
+      "types": "Accepts a number and an optional integer precision, ndigits. With ordinary int or float inputs, omitting ndigits returns an int. Passing ndigits with a float returns a float.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "This lesson uses int and float.",
+      "keywords": [
+        "round",
+        "precision",
+        "ties to even",
+        "decimal places"
+      ],
+      "nonexample": "round(2.5) gives 2."
+    },
+    {
+      "name": "int()",
+      "types": "Accepts a number or integer text and returns an int.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "Reading whole numbers and truncating toward zero.",
+      "keywords": [
+        "integer",
+        "convert",
+        "truncate",
+        "text to number"
+      ],
+      "nonexample": "int(\"8.9\") raises ValueError."
+    },
+    {
+      "name": "float()",
+      "types": "Accepts a number or numeric string and returns a float.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "Reading decimal numbers and converting numeric text.",
+      "keywords": [
+        "fractional",
+        "convert",
+        "decimal point"
+      ],
+      "nonexample": "float(\"12,5\") raises ValueError."
+    },
+    {
+      "name": "str()",
+      "types": "Accepts any type used in this lesson and returns a str.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "Creating a textual representation of a value.",
+      "keywords": [
+        "text",
+        "label",
+        "string",
+        "convert to text"
+      ],
+      "nonexample": "\"Код: \" + 120 raises TypeError."
+    },
+    {
+      "name": "type()",
+      "types": "Accepts any value and returns its type.",
+      "mutation": "Leaves the original value unchanged.",
+      "applies": "Checking a type before or after conversion.",
+      "keywords": [
+        "type",
+        "inspect",
+        "debug a type"
+      ],
+      "nonexample": "type(\"12.5\") returns str."
+    }
+  ],
+  "project": {
+    "title": "Purchase Calculator",
+    "length": "5–10 lines",
+    "prompt": "Write a short program with three prices stored in separate variables. Calculate the subtotal and the final total after a 15% discount. Round the result to two decimal places and print two labeled lines. Then try printing the highest price of a single item on another line.",
+    "checks": [
+      "Prices 12.5, 7.5, and 20 give a subtotal of 40.0 and a final total of 34.0.",
+      "When all three prices are 0, both totals are 0.",
+      "Prices 1.25, 2.5, and 6.25 give a subtotal of 10.0 and a final total of 8.5.",
+      "The highest price in the first example is 20."
+    ]
+  },
+  "id": "L03",
+  "exercises": {
+    "L03-E01": {
+      "title": "Predict rounding results",
+      "prompt": "Write the three lines of output.\n\nprint(round(2.5))\nprint(round(3.5))\nprint(int(-2.9))",
+      "examples": [
+        "Enter one integer per line."
+      ],
+      "hints": [
+        "For the first two lines, check which adjacent integers are equally far away.",
+        "Choose the even neighbor at the halfway point.",
+        "int moves toward zero on the third line.",
+        "The first line is 2. The second is the even neighbor of 3.5, and the third discards the .9."
+      ],
+      "feedback": {
+        "pass": "The answer distinguishes rounding ties from truncation.",
+        "fail": "Check what int does to a negative number and how round chooses an even neighbor."
+      },
+      "explanation": "The even neighbors of 2.5 and 3.5 are 2 and 4. int(-2.9) truncates to -2."
+    },
+    "L03-E02": {
+      "title": "Measure the size of a difference",
+      "prompt": "The value delta can be negative or positive. Which expression gives its distance from zero without changing the units?",
+      "examples": [
+        "When delta = -2.8, expect 2.8."
+      ],
+      "hints": [
+        "The size should have no sign.",
+        "Try -2.8 and 2.8.",
+        "Look for the absolute-value function.",
+        "The function has three letters and starts with a."
+      ],
+      "feedback": {
+        "pass": "Absolute value gives the nonnegative size of the difference.",
+        "fail": "Try -2.8. Rounding or dropping the negative part loses information."
+      },
+      "explanation": "abs returns the distance from zero. The other options change the precision or replace all negative values with zero.",
+      "options": [
+        "max(0, delta)",
+        "round(delta)",
+        "abs(delta)",
+        "int(delta)"
+      ]
+    },
+    "L03-E03": {
+      "title": "Read an integer quantity",
+      "prompt": "The variable raw_count holds the text of an integer. Write one expression that converts the text to int and prints the result.",
+      "examples": [
+        "\"12\" should print as 12, and \"-4\" as -4."
+      ],
+      "hints": [
+        "The string is already in raw_count.",
+        "Convert it to the required type.",
+        "The conversion function has the same name as the type.",
+        "print(___(raw_count))"
+      ],
+      "feedback": {
+        "pass": "The expression converted the text to an integer.",
+        "fail": "Check that the output is a whole number without a decimal point."
+      },
+      "explanation": "int accepts integer text and returns an integer. print displays the return value.",
+      "caseNames": [
+        "Ordinary quantity",
+        "Negative integer text",
+        "Zero"
+      ]
+    },
+    "L03-E04": {
+      "title": "Fix the price label",
+      "prompt": "The variable price contains a number. Fix the code so label holds one string containing \"Ціна: \" followed by the current price. Print label.",
+      "examples": [
+        "When price = 12.5, expect «Ціна: 12.5»."
+      ],
+      "hints": [
+        "Look at the two operands of +.",
+        "Convert the number to text before building the combined string.",
+        "Use str on the current price.",
+        "label = \"Ціна: \" + ___(price)\nprint(label)"
+      ],
+      "feedback": {
+        "pass": "The label is stored as one string and can be reused.",
+        "fail": "If the console output is right, check that label also holds the expected string."
+      },
+      "explanation": "str(price) gives the textual form of the price. + forms one string before it goes to print.",
+      "caseNames": [
+        "Fractional price",
+        "Whole-number price"
+      ]
+    },
+    "L03-E05": {
+      "title": "Find the cheapest offer",
+      "prompt": "The numbers morning, afternoon, and evening are given. Write one expression that returns the smallest of the three.",
+      "examples": [
+        "For 18, 7.5, and 9, expect 7.5."
+      ],
+      "hints": [
+        "The answer is one of the existing values.",
+        "Pass all three to the function.",
+        "Use min for the smallest value.",
+        "___(morning, afternoon, evening)"
+      ],
+      "feedback": {
+        "pass": "The expression selects the cheapest of all three offers.",
+        "fail": "Include all three arguments and look for the lower bound."
+      },
+      "explanation": "min returns the smallest argument, including when the minimum occurs more than once.",
+      "caseNames": [
+        "Afternoon is cheapest",
+        "The minimum is tied",
+        "Evening is cheapest"
+      ]
+    },
+    "L03-E06": {
+      "title": "Apply an order discount",
+      "prompt": "The variable raw_price contains numeric text, count is an integer, and discount_pct is an integer from 0 to 100. Calculate the original cost from the numeric unit price and quantity. Apply the percentage discount to the entire order. Round the final cost to two decimal places, store it in total, and print the value without a label.",
+      "examples": [
+        "For \"12.5\", 3, and 10, expect 33.75."
+      ],
+      "hints": [
+        "The cost depends on both the unit price and the quantity.",
+        "Convert the text, multiply, apply the discount, and round.",
+        "Use 1 - discount_pct / 100 for the fraction left after the discount.",
+        "subtotal = float(raw_price) * ___\ntotal = round(subtotal * (1 - discount_pct / 100), ___)\nprint(total)"
+      ],
+      "feedback": {
+        "pass": "The numeric total reflects the discount and rounds at the end.",
+        "fail": "Check that the remaining fraction applies to the whole order and that round receives two decimal places."
+      },
+      "explanation": "Read the unit price as a number, multiply by the quantity, reduce the result by the discount, then round.",
+      "caseNames": [
+        "Standard discount",
+        "Full discount",
+        "Rounds down"
+      ]
+    },
+    "L03-E07": {
+      "title": "Summarize three readings",
+      "prompt": "The variables morning, afternoon, and evening hold actual readings. Store the smallest in lowest, the largest in highest, and the absolute difference between the morning and evening readings in outer_change. Print lowest, highest, and outer_change on one line with single spaces.",
+      "examples": [
+        "For morning = 4, afternoon = -2, and evening = 7, expect «-2 7 3»."
+      ],
+      "hints": [
+        "Use all three readings to find the extremes.",
+        "For the difference, compare only morning and evening.",
+        "Call min, max, and abs.",
+        "lowest = min(morning, afternoon, evening)\nhighest = ___\nouter_change = abs(___ - ___)\nprint(lowest, highest, outer_change)"
+      ],
+      "feedback": {
+        "pass": "The extremes use all readings, and the size of the change is independent of direction.",
+        "fail": "Check that outer_change excludes afternoon and cannot be negative."
+      },
+      "explanation": "min and max consider all three readings. abs applies only to the difference between the first and last.",
+      "caseNames": [
+        "Morning reading is lower",
+        "Morning reading is higher",
+        "All readings are equal"
+      ]
+    },
+    "L03-E08": {
+      "title": "Report a set of prices",
+      "prompt": "Three prices are provided as strings in price_a, price_b, and price_c. Convert each to float. Store the largest as highest and the sum of all three as subtotal. Print «Найвища» with the largest price and «Сума» with the subtotal, one per line and with one space after each label.",
+      "examples": [
+        "For \"3\", \"12.5\", and \"7.5\", expect «Найвища 12.5» followed by «Сума 23.0»."
+      ],
+      "hints": [
+        "The prices start as text.",
+        "Prepare three numbers before performing the calculations.",
+        "Use float to convert the prices and max to find the highest price.",
+        "a = float(price_a)\nb = ___\nc = ___\nhighest = max(a, b, c)\nsubtotal = ___"
+      ],
+      "feedback": {
+        "pass": "Both calculations use all three numeric prices.",
+        "fail": "Check each conversion. Comparing the strings \"3\" and \"12.5\" would give a different order."
+      },
+      "explanation": "Convert the three prices once, then reuse the numbers for the maximum and subtotal.",
+      "caseNames": [
+        "Middle item is the most expensive",
+        "Equal prices",
+        "Small prices and zero"
+      ]
+    },
+    "L03-R01": {
+      "title": "Extract the integer part of a sensor reading",
+      "prompt": "The variable raw_measure contains numeric text that can include a decimal point or minus sign. Truncate the reading toward zero and store the integer in units. Build a string in label from «Одиниці: » and the value of units, then print it.",
+      "examples": [
+        "When raw_measure = \"-3.9\", expect «Одиниці: -3»."
+      ],
+      "hints": [
+        "First turn text containing a decimal point into a number.",
+        "Once you have a float, discard the fractional part.",
+        "Use float, int, and str for their separate jobs.",
+        "units = int(float(___))\nlabel = \"Одиниці: \" + str(___)\nprint(label)"
+      ],
+      "feedback": {
+        "pass": "The code reads numeric text and follows int’s truncation rule.",
+        "fail": "If you get ValueError, check that float runs before int."
+      },
+      "explanation": "float reads either form of numeric text. int truncates toward zero, and str prepares that integer for the label.",
+      "caseNames": [
+        "Negative decimal text",
+        "A decimal close to zero",
+        "Integer text"
+      ]
+    },
+    "L03-R02": {
+      "title": "Measure a numeric range",
+      "prompt": "The numbers start and end are given in either order. Store the lower bound in bottom, the upper bound in top, and their difference rounded to one decimal place in span. Print all three on one line with spaces between them.",
+      "examples": [
+        "When start = 7.4 and end = 2.2, expect «2.2 7.4 5.2»."
+      ],
+      "hints": [
+        "The input numbers can be in either order.",
+        "Find the lower and upper bounds separately.",
+        "Subtract bottom from top and round the result to one decimal place.",
+        "bottom = min(___, ___)\ntop = max(___, ___)\nspan = round(top - bottom, ___)"
+      ],
+      "feedback": {
+        "pass": "The code finds the bounds in either order and rounds the span.",
+        "fail": "If the span is negative, check the subtraction. If the precision is wrong, check the second argument to round."
+      },
+      "explanation": "min and max give the bounds in order. Subtracting gives the width. Round that difference last.",
+      "caseNames": [
+        "Bounds in descending order",
+        "Negative bounds",
+        "A single point"
+      ]
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "title": "Slices and modifying elements",
+  "summary": "You can read slices without changing the data, modify a single position, or even replace unequal-length parts of one list with another.",
+  "id": "L11",
+  "objectives": [
+    "Define slice boundaries with the stop index excluded.",
+    "Get a new outer sequence and anticipate behavior when the list is short.",
+    "Change one element or a whole segment of an existing list."
+  ],
+  "reviewed": [
+    "Positive and negative indices, len, and IndexError."
+  ],
+  "notes": [
+    "The stop value corresponds to the first element that remains to the right of the slice boundary.",
+    "An overly short sequence results in a shorter or empty slice.",
+    "Index assignment changes one element. Slice assignment can change the list's length."
+  ],
+  "skills": [
+    "Selecting segments and modifying a list"
+  ],
+  "mentor": {
+    "purpose": "A single position gives a single element, but sometimes a whole segment is needed. Slices allow you to take the first or last elements in one expression. Index or slice assignment modifies the list, which may be referenced by multiple names.",
+    "syntax": "In data[start:stop], start is included and stop is excluded. In data[:3], the start is omitted, so reading begins at 0. In data[-3:], the last three elements are taken to the end. In data[1:-1], the first and last elements are excluded. data[pos] = value replaces one element. data[start:stop] = values replaces a segment with elements from the right list.",
+    "choice": "Use an index when you need one element, and a slice when you need a section of a list. Reading a slice of a list creates a new outer list. Nested objects inside remain shared. To modify the original list, put the indexed or sliced target on the left of the = sign.",
+    "trace": "In data = [10, 20, 30, 40], the slice data[1:3] captures 20 and 30. If you write data[1:3] = [99], Python removes these two elements and places 99 in their place. After this, data becomes [10, 99, 40].",
+    "repair": "When the last needed element has index 3, the slice requires stop value 4. A very large stop value simply limits the slice length to the list's size, while such an index would raise an IndexError. To replace one element with a scalar value, use data[1] = 99. To replace a slice, write data[1:2] = [99]."
+  },
+  "examples": [
+    {
+      "title": "Start, end, and middle",
+      "trace": [
+        "Python starts from zero without a start.",
+        "Negative start is calculated from the end.",
+        "Stop -1 leaves the last position outside the bounds."
+      ]
+    },
+    {
+      "title": "Replacing a slice with a different length",
+      "trace": [
+        "fragment received a separate external list [20, 30].",
+        "To the left of =, the boundaries describe the place of deletion and insertion.",
+        "The original list lost one element, while fragment remained unchanged."
+      ]
+    },
+    {
+      "title": "Fast check of a shared inner list",
+      "trace": [
+        "The slice copied external positions.",
+        "The first position in both lists still contains the same inner list.",
+        "Changing an inner element is visible through both names."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Reading a slice",
+      "types": "list and integers or missing bounds; returns a list.",
+      "mutation": "Creates a new external list.",
+      "applies": "Splitting, prefix, suffix, copy of the external list",
+      "nonexample": "[10, 20][0:20] returns only the two existing elements.",
+      "keywords": [
+        "slice",
+        "middle",
+        "end",
+        "slice"
+      ]
+    },
+    {
+      "name": "Replace by index",
+      "types": "list, current int and any value",
+      "mutation": "Changes one element in place, without returning a value",
+      "applies": "Replace a specific position",
+      "nonexample": "In data = [10, 20], assigning data[2] = 8 causes an IndexError",
+      "keywords": [
+        "rewrite",
+        "change",
+        "index"
+      ]
+    },
+    {
+      "name": "Replace a slice",
+      "types": "list, bounds, and a sequence of new elements",
+      "mutation": "Modifies the original list, sometimes changing its length",
+      "applies": "Insert, remove, or replace a section",
+      "nonexample": "Assigning 50 to data[1:2] raises TypeError. Use [50] to replace the slice with one element.",
+      "keywords": [
+        "mutation",
+        "replace a block",
+        "insert",
+        "clear"
+      ]
+    }
+  ],
+  "exercises": {
+    "L11-E01": {
+      "title": "Visible edge",
+      "prompt": "Predict the output string\n\nchapters = [10, 20, 30, 40]\nprint(chapters[1:8])",
+      "examples": [
+        "Preserve standard brackets and commas in list output"
+      ],
+      "hints": [
+        "Index 1 reads 20",
+        "stop 8 too large for this list.",
+        "A slice takes only existing positions.",
+        "Output starts with [20, ...]."
+      ],
+      "feedback": {
+        "pass": "The large upper bound is limited by the list length.",
+        "fail": "Remember different rules for a single index and a slice."
+      },
+      "explanation": "Accessing [8] would be an error, but slice [1:8] takes all existing elements from position 1."
+    },
+    "L11-E02": {
+      "title": "Update of one element",
+      "prompt": "Given data = [25, 30, 35]. Which line changes the existing list to [25, 32, 35]?",
+      "examples": [
+        "The same length is preserved and the outer list remains unchanged."
+      ],
+      "hints": [
+        "The second element needs to be changed.",
+        "Position search starts from zero.",
+        "Assigning the variable name creates a new reference, while square brackets modify the list.",
+        "For one position, data[___] = 32 is needed."
+      ],
+      "feedback": {
+        "pass": "Position 1 in the existing list has been changed.",
+        "fail": "Check the difference between assigning a name and assigning an element."
+      },
+      "explanation": "Index 1 is in the second position. For a slice assignment on the right, a sequence is required.",
+      "options": [
+        "data[2] = 32",
+        "data = [25, 32, 35]",
+        "data[1] = 32",
+        "data[1:2] = 32"
+      ]
+    },
+    "L11-E03": {
+      "title": "All entries between the bounds",
+      "prompt": "Given days. Write one expression that returns a list without the first and last entries.",
+      "examples": [
+        "[1, 2, 3, 4, 5] → [2, 3, 4]."
+      ],
+      "hints": [
+        "The first accessible index is 0.",
+        "Start from the position after it.",
+        "Complete before the last index.",
+        "days[___:___]"
+      ],
+      "feedback": {
+        "pass": "Slicing skips both ends and returns [] for short inputs.",
+        "fail": "Set stop at the position of the last record, since stop is exclusive."
+      },
+      "explanation": "[1:-1] starts at the second item and stops before the last.",
+      "caseNames": [
+        "There is a middle element.",
+        "Short list.",
+        "Empty list."
+      ]
+    },
+    "L11-E04": {
+      "title": "Fix the archive boundary.",
+      "prompt": "The copy should contain the first three records of the list; in a short list, it should contain all existing records. Fix the fragment and save the copy in preview.",
+      "examples": [
+        "[10, 20, 30, 40] → [10, 20, 30]."
+      ],
+      "hints": [
+        "It's about three positions from the start.",
+        "They have indices 0, 1, 2.",
+        "The stop boundary is not included in the result.",
+        "preview = records[:___]"
+      ],
+      "feedback": {
+        "pass": "The slice takes up to three existing records.",
+        "fail": "The start has already been skipped. Fix only the excluded boundary."
+      },
+      "explanation": "The boundary 3 leaves positions 0, 1, and 2 in the slice.",
+      "caseNames": [
+        "More than three elements.",
+        "Only one element.",
+        "Empty archive."
+      ]
+    },
+    "L11-E05": {
+      "title": "Delay the copy until after fixing.",
+      "prompt": "Given non-empty routes and revised. Save a separate external list with all current routes in backup. Then replace the last element of routes with the value of revised.",
+      "examples": [
+        "For routes = [2, 4], revised = 8, we expect backup = [2, 4] and routes = [2, 8]."
+      ],
+      "hints": [
+        "First, fix the current order.",
+        "Copy all positions using slicing.",
+        "Use a negative index to the left of =.",
+        "backup = routes[___]\nroutes[___] = revised"
+      ],
+      "feedback": {
+        "pass": "The backup retains the original elements, while routes is modified.",
+        "fail": "Assigning backup = routes links two names to the same list."
+      },
+      "explanation": "Slicing [:] creates a copy of the outer list before index replacement changes the original.",
+      "caseNames": [
+        "Replace the end",
+        "Single route"
+      ]
+    },
+    "L11-E06": {
+      "title": "Window before the end",
+      "prompt": "Write a function window(data, amount). Return the last 'amount' elements as a new list. If amount is 0, return []. If amount exceeds the length, return all available elements. For amount, a non-negative integer is guaranteed.",
+      "examples": [
+        "window([1, 2, 3], 2) → [2, 3]."
+      ],
+      "hints": [
+        "Reference point — the right end.",
+        "Consider zero before computing a negative index.",
+        "After checking, take a slice from -amount to the end.",
+        "if amount == 0:\n    return []\nreturn data[-___:]"
+      ],
+      "feedback": {
+        "pass": "The code separates zero from the behavior of a normal negative slice.",
+        "fail": "The value -0 equals 0, so data[-0:] covers the entire list."
+      },
+      "explanation": "For a positive amount, a negative start is counted from the end. A separate branch ensures an empty result for zero.",
+      "caseNames": [
+        "Normal suffix",
+        "Zero elements",
+        "Insufficient data",
+        "Empty input"
+      ]
+    },
+    "L11-E07": {
+      "title": "Replace two entries in a plan",
+      "prompt": "Write replace_middle(data, replacements). In the list data there are at least three entries. Replace the second and third elements with all elements from replacements in the same list. Return None.",
+      "examples": [
+        "replace_middle([1, 2, 3, 4], [8]) changes the list to [1, 8, 4]."
+      ],
+      "hints": [
+        "The values needed are the starting and ending positions.",
+        "The second and third elements have indices 1 and 2.",
+        "Assigning a slice replaces a section with all the new elements.",
+        "def replace_middle(data, replacements):\n    data[___:___] = replacements"
+      ],
+      "feedback": {
+        "pass": "The section is modified in the original list, especially when its length changes.",
+        "fail": "Check if stop points to the position after the third element and whether data is being modified."
+      },
+      "explanation": "Assigning [1:3] works with two initial positions and all new elements. After that, the function returns None.",
+      "caseNames": [
+        "The block is shorter",
+        "The block is longer",
+        "Removing a section"
+      ]
+    },
+    "L11-E08": {
+      "title": "Session boundaries",
+      "prompt": "Given frames and first, last. The positions first and last are valid non-negative indices, first does not exceed last. Save the selected frames from first to last inclusive in clip.",
+      "examples": [
+        "For frames = [8, 9, 10, 11], first = 1, last = 2 we get [9, 10]."
+      ],
+      "hints": [
+        "Last must be included.",
+        "The stop boundary is the first excluded position.",
+        "Add one to last.",
+        "clip = frames[first:___]"
+      ],
+      "feedback": {
+        "pass": "The slice includes both specified positions.",
+        "fail": "When first and last are equal, the result should contain one frame."
+      },
+      "explanation": "The start is included, and stop is shifted one position past last.",
+      "caseNames": [
+        "Two frames",
+        "One frame",
+        "Full session"
+      ]
+    },
+    "L11-R01": {
+      "title": "Refresh inputs",
+      "prompt": "Write update_tail(agenda, replacement). Replace all elements in the last two positions of agenda with all elements from replacement. An empty initial list can also be updated. The function should return the length of the updated list.",
+      "examples": [
+        "update_tail([1, 2, 3, 4], [9]) returns 3 and changes agenda to [1, 2, 9]."
+      ],
+      "hints": [
+        "The boundary is counted from the right end.",
+        "A short list will have fewer positions to replace.",
+        "Assigning a slice modifies the list; the length must be calculated after the replacement.",
+        "agenda[-___:] = replacement\nreturn len(agenda)"
+      ],
+      "feedback": {
+        "pass": "The list is modified even for empty or short initial data.",
+        "fail": "Check that the length is calculated after the change."
+      },
+      "explanation": "The slice [-2:] holds up to two positions and may be empty. After assignment, we take the new length.",
+      "caseNames": [
+        "Multiple events",
+        "Appending to empty",
+        "Removing one"
+      ]
+    },
+    "L11-R02": {
+      "title": "Remove the last marker",
+      "prompt": "Write a function without_footer(entries) that returns a new list of all elements except the last one. An empty list should return []. The original data should remain unchanged.",
+      "examples": [
+        "without_footer([\"1\", \"2\", \"підсумок\"]) → [\"1\", \"2\"]."
+      ],
+      "hints": [
+        "Keep the start of the list unchanged.",
+        "Stop before the last element.",
+        "The start can be skipped.",
+        "return entries[:___]"
+      ],
+      "feedback": {
+        "pass": "The copy skips only the last position and safely works with [].",
+        "fail": "Replacing a slice would modify the original. Here, reading the slice is required."
+      },
+      "explanation": "Omitted start begins at zero, and -1 as stop excludes the last element.",
+      "caseNames": [
+        "Two lines before the summary",
+        "Only the summary",
+        "No lines"
+      ]
+    }
+  }
+}

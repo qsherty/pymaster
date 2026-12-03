@@ -1,0 +1,358 @@
+{
+  "title": "Iterate through a dictionary and count frequencies",
+  "summary": "Before iteration, determine what you need on each step. For frequency counting, maintain one counter per unique key; for simple transformation of pairs, create a new dictionary.",
+  "id": "L22",
+  "objectives": [
+    "Choose keys, values, or pairs to iterate over the dictionary.",
+    "Build a frequency dictionary by checking the key and updating its count.",
+    "Convert records into dictionary comprehensions and work with lists of dictionaries."
+  ],
+  "reviewed": [
+    "for loop and unpacking pairs",
+    "search for a key using 'in'",
+    "split and lower",
+    "max with key"
+  ],
+  "notes": [
+    "keys — names, values — quantities, items — pairs",
+    "The frequency increases by one for each occurrence, even if the word is already a key",
+    "Dictionary comprehension creates a new dictionary and does not accumulate duplicate keys"
+  ],
+  "skills": [
+    "Iterate through a dictionary and unpack pairs",
+    "Count frequency by key",
+    "Build a dictionary using comprehension"
+  ],
+  "mentor": {
+    "purpose": "A dictionary with stock gives more than just fast lookup of a single item. You can go through all pairs for reporting, extract only values for summing, or create a new dictionary with recalculated values. New keys are convenient to add when building frequencies from initial text.",
+    "syntax": "`for key in stock:` iterates over keys. `stock.keys()` returns a dynamic view of the keys, `stock.values()` a dynamic view of the values, and `stock.items()` a dynamic view of key-value pairs. In `for name, quantity in stock.items():`, Python unpacks each pair into two names. `{name: quantity * 2 for name, quantity in stock.items()}` creates a new dictionary. `counts[label] = counts.get(label, 0) + 1` increments the count, using 0 when the key is missing.",
+    "choice": "For summing only values, iterate through values. For a formatted report, use items. To count frequencies, start with an empty dictionary: if the word already exists, increment its counter; otherwise, create it with value 1. You can also read the previous counter via `counts.get(word, 0)`, when zero is the typical default value. For simple creation of a new dictionary from pre-defined pairs, use dictionary comprehension.",
+    "trace": "The string \"Tea tea rain\" after lower and split gives [\"tea\", \"tea\", \"rain\"]. The first tea creates {\"tea\": 1}, the second updates tea to 2, rain adds a new key and gets 1. Iterate over the list of dictionaries using `for item in orders:`; item will be one dictionary, and `item[\"price\"]` will give the number from that entry. For the final sum, this number is added to the accumulator.",
+    "repair": "Without items in `for key, value in stock:`, Python tries to unpack just the key. A two-character string might accidentally match in length, but the value will be the second character of the key. For a list of pairs, use `stock.items()`. To change the set of keys during iteration, create a new dictionary. If two identical keys appear in a dictionary, the last value overwrites the previous one: for frequency counting, an explicit count is required."
+  },
+  "examples": [
+    {
+      "title": "The same supplies: keys, values, and pairs",
+      "trace": [
+        "Keys and values are available separately in the order of key addition.",
+        "Pairs provide each variable with exactly its own part.",
+        "In the output, the name appears next to its own count."
+      ]
+    },
+    {
+      "title": "Selection of non-zero supply",
+      "trace": [
+        "We discard the zero position before multiplication.",
+        "The keys Tea and Cocoa keep their names, while the values are doubled.",
+        "The initial dictionary remains unchanged."
+      ]
+    },
+    {
+      "title": "How frequency increases",
+      "trace": [
+        "All words are converted to lowercase before splitting.",
+        "The second tea increases the existing frequency by 1.",
+        "A new rain creates a separate counter."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "dict.keys()",
+      "types": "Dictionary → dict_keys view of its keys.",
+      "mutation": "Does not modify the dictionary. The representation shows current keys.",
+      "applies": "Explicit iteration or a list to extract keys.",
+      "nonexample": "mapping.keys() returns a view of the keys. It yields neither key-value pairs nor a list.",
+      "keywords": [
+        "keys",
+        "all names",
+        "field names"
+      ]
+    },
+    {
+      "name": "dict.values()",
+      "types": "Dictionary → dict_values view of its values.",
+      "mutation": "Does not modify the dictionary.",
+      "applies": "When keys are not needed, for example for summing.",
+      "nonexample": "Values from different keys are returned separately.",
+      "keywords": [
+        "values",
+        "all prices",
+        "sum"
+      ]
+    },
+    {
+      "name": "dict.items()",
+      "types": "Dictionary → dict_items view of its key-value pairs.",
+      "mutation": "Does not modify the dictionary.",
+      "applies": "To get both parts of a pair in one step.",
+      "nonexample": "Iterating over the mapping gives only the key.",
+      "keywords": [
+        "pairs",
+        "unpack",
+        "report"
+      ]
+    },
+    {
+      "name": "Dictionary comprehension",
+      "types": "Iterable object and expressions for key and value → dict. The condition is optional.",
+      "mutation": "Creates a new dictionary; the original source is not modified.",
+      "applies": "For simple transformation of fields or pairs from a source.",
+      "nonexample": "For a repeated key, keeps only the last value; frequency itself is not accumulated.",
+      "keywords": [
+        "transform",
+        "selection",
+        "new dictionary"
+      ]
+    },
+    {
+      "name": "frequency accumulation",
+      "types": "Dictionary counter and key → new integer value of the counter.",
+      "mutation": "Modifies counts by adding or updating the key.",
+      "applies": "For each element that needs to be counted.",
+      "nonexample": "Assigning counts[key] = 1 each time resets the previous frequency.",
+      "keywords": [
+        "frequencies",
+        "repeats",
+        "number of occurrences"
+      ]
+    }
+  ],
+  "exercises": {
+    "L22-E01": {
+      "title": "Keys and values in separate lists",
+      "prompt": "There is `marks = {\"UA\": 2, \"PL\": 2}`. Write two output lines after `print(list(marks.keys()))` and `print(list(marks.values()))`.",
+      "examples": [
+        "The first key will be UA."
+      ],
+      "hints": [
+        "The first line should contain names.",
+        "Move keys and values into two separate lists.",
+        "The number of values is determined by the number of pairs.",
+        "['UA', …]\\n[2, …]"
+      ],
+      "feedback": {
+        "pass": "The first call produces two different keys. The second prints both values, even if they are equal.",
+        "fail": "Make sure the second list contains two values of 2."
+      },
+      "explanation": "The first call produces two different keys. The second prints both values, even if they are equal."
+    },
+    "L22-E02": {
+      "title": "Pairs for the next loop",
+      "prompt": "Given dictionary `stock`. Write one expression that returns a list of its key-value pairs (each pair as a two-element tuple), in the order of key insertion.",
+      "examples": [
+        "For {\"Tea\": 2} we expect [(\"Tea\", 2)]."
+      ],
+      "hints": [
+        "You need both parts of each pair.",
+        "Take the representation of pairs and convert it into a list.",
+        "A dictionary pair forms a tuple.",
+        "list(stock.…())"
+      ],
+      "feedback": {
+        "pass": "items provides exactly the pairs, and list materializes them into an external list.",
+        "fail": "keys does not contain numbers, values do not contain names."
+      },
+      "explanation": "items provides exactly the pairs, and list materializes them into an external list.",
+      "caseNames": [
+        "Different names",
+        "No pairs"
+      ]
+    },
+    "L22-E03": {
+      "title": "Next word frequency",
+      "prompt": "There is `counts` with old frequencies and current `word`. Write an expression for the new value of counts[word], without actually assigning it. For a missing word, the new frequency is 1.",
+      "examples": [
+        "Frequency 4 becomes 5."
+      ],
+      "hints": [
+        "Restore the previous value or the initial zero.",
+        "Read the frequency correctly for a new word and add one.",
+        "The get method accepts a value for the case when the key is missing.",
+        "counts.get(word, …) + …"
+      ],
+      "feedback": {
+        "pass": "A typical 0 is needed when a word is encountered for the first time. Adding one occurs in two cases.",
+        "fail": "The result must depend on the previous frequency when the key is already present."
+      },
+      "explanation": "A typical 0 is needed when a word is encountered for the first time. Adding one occurs in two cases.",
+      "caseNames": [
+        "Review",
+        "New word",
+        "Start"
+      ]
+    },
+    "L22-E04": {
+      "title": "Create a new dictionary marking",
+      "prompt": "Given `stock` with integer values. Write one expression with dictionary comprehension that keeps the keys and increases each value by 1.",
+      "examples": [
+        "For {\"Tea\": 2} you need {\"Tea\": 3}."
+      ],
+      "hints": [
+        "Keep the name, change only the value.",
+        "Go through pairs, compute the result for each.",
+        "Dictionary comprehension uses a colon between key and value.",
+        "{name: … for name, quantity in stock.items()}"
+      ],
+      "feedback": {
+        "pass": "An input dictionary pair provides a key and the original count. The result keeps that key and the new count.",
+        "fail": "Check that keys are not duplicated and that every original value is used."
+      },
+      "explanation": "An input dictionary pair provides a key and the original count. The result keeps that key and the new count.",
+      "caseNames": [
+        "Add one unit",
+        "No keys",
+        "Negative recount"
+      ]
+    },
+    "L22-E05": {
+      "title": "Return names with sufficient reserve",
+      "prompt": "Fix `available(stock, minimum)`: return a list of keys whose count is not less than minimum, in insertion order. Use an explicit loop with unpacking of pairs from items().",
+      "examples": [
+        "For Tea 1, Coffee 3, Cocoa 2 with threshold 2 → Coffee, Cocoa."
+      ],
+      "hints": [
+        "Check that exactly what comes after 'in' is correct.",
+        "Pairwise take the name and count, add names of accepted positions.",
+        "For a pair, the items() method is needed.",
+        "for name, quantity in stock.…():\n    if …:\n        names.append(name)"
+      ],
+      "feedback": {
+        "pass": "Items returns two-element tuples. The condition takes a number equal to minimum.",
+        "fail": "Direct dictionary iteration gives only the key. It cannot be used as a name-count pair."
+      },
+      "explanation": "Items returns two-element tuples. The condition takes a number equal to minimum.",
+      "caseNames": [
+        "There is a limit",
+        "Keys with two characters",
+        "Empty input"
+      ]
+    },
+    "L22-E06": {
+      "title": "Add values without keys",
+      "prompt": "Write `units_total(stock)`: return the sum of all integer quantities. Iterate `stock.values()` explicitly with a loop and a accumulator. For an empty dictionary — 0.",
+      "examples": [
+        "Stocks of 2 and 2 give a sum of 4."
+      ],
+      "hints": [
+        "Collect only numeric data.",
+        "Before the loop, create a zero accumulator.",
+        "The values() method removes the need to read keys or key-value pairs.",
+        "for quantity in stock.…():\n    total += …"
+      ],
+      "feedback": {
+        "pass": "Keys in this task are unnecessary. Values give the count for each key, so equal numbers are added once.",
+        "fail": "Quantities with the same values still belong to different keys. Do not remove duplicates."
+      },
+      "explanation": "Keys in this task are unnecessary. Values give the count for each key, so equal numbers are added once.",
+      "caseNames": [
+        "Simple accumulation",
+        "Two equal quantities",
+        "Empty input"
+      ]
+    },
+    "L22-E07": {
+      "title": "Normalize and count words",
+      "prompt": "Write `word_counts(text)`: convert text to lowercase, split by whitespace using split(), and return a frequency dictionary. Punctuation is included in words. Empty text returns {}.",
+      "examples": [
+        "\"Tea tea Rain\" returns {\"tea\": 2, \"rain\": 1}."
+      ],
+      "hints": [
+        "Convert words to lowercase before processing.",
+        "Create a dictionary, for each word either create it or increment its frequency.",
+        "lower and split generate a list of words; in checks for key existence.",
+        "for word in text.lower().split():\n    if word … counts:\n        …\n    else:\n        …"
+      ],
+      "feedback": {
+        "pass": "Normalization happens before counting. The conditional block distinguishes first occurrence from subsequent ones.",
+        "fail": "On repeated appearance, increment the already stored frequency. Do not remove punctuation, as it is part of the word in this version."
+      },
+      "explanation": "Normalization happens before counting. The conditional block distinguishes first occurrence from subsequent ones.",
+      "caseNames": [
+        "Mixed case",
+        "Only spaces",
+        "Punctuation belongs to the word",
+        "Multiple types of spaces"
+      ]
+    },
+    "L22-E08": {
+      "title": "Distribute additional character sets",
+      "prompt": "Write `double_stock(stock)`: use dictionary comprehension to return a new dictionary where every positive count is doubled. Omit zero and negative numbers. The original dictionary must remain unchanged.",
+      "examples": [
+        "{\"Tea\": 2, \"Coffee\": 0} gives {\"Tea\": 4}."
+      ],
+      "hints": [
+        "The comprehension must include both a filter and a transformation.",
+        "Take pairs, discard non-positive values, double the rest.",
+        "The condition is placed on the right side of the comprehension.",
+        "return {name: … for name, quantity in stock.items() if …}"
+      ],
+      "feedback": {
+        "pass": "The comprehension checks each original count. For accepted pairs, it assigns a new value using the same key.",
+        "fail": "Zero must be excluded. The original dictionary must not contain new numbers after the call."
+      },
+      "explanation": "The comprehension checks each original count. For accepted pairs, it assigns a new value using the same key.",
+      "caseNames": [
+        "Sign filtering",
+        "Multiple positions",
+        "No items"
+      ]
+    },
+    "L22-R01": {
+      "title": "Sector frequencies by records",
+      "prompt": "Write `zone_counts(visits)`. Each list element is a dictionary with a required field \"zone\" and optional other fields. Return a dictionary of appearance counts for each zone. Zone names are case-sensitive.",
+      "examples": [
+        "Three records with zones A, B, A give {\"A\": 2, \"B\": 1}."
+      ],
+      "hints": [
+        "Zones are being counted, so each record must be first parsed.",
+        "Iterate through visits, extract zone, and update the corresponding frequency.",
+        "The string value of the field is the key of the new dictionary.",
+        "zone = visit[…]\ncounts[zone] = …"
+      ],
+      "feedback": {
+        "pass": "This time, the frequency key is inside the record. Retrieve the field, then increment its counter.",
+        "fail": "Do not include adjacent fields in the key, and do not change the field name case."
+      },
+      "explanation": "This time, the frequency key is inside the record. Retrieve the field, then increment its counter.",
+      "caseNames": [
+        "Data in dictionaries",
+        "No visits",
+        "Different cases"
+      ]
+    },
+    "L22-R02": {
+      "title": "Cost by identifier check",
+      "prompt": "Write `receipt_costs(receipts)`: dictionary comprehension from a list of records creates a dictionary 'value of field id → product of price and units'. In each record, all three fields are given. If an id repeats, keep the cost from the last record.",
+      "examples": [
+        "Card x with price 5 and units 2 gives {\"x\": 10}."
+      ],
+      "hints": [
+        "Each source element is already a complete card.",
+        "Convert each record into a pair of id and cost.",
+        "In the dictionary comprehension, expressions for key and value can be taken through field access.",
+        "return {entry[\"id\"]: … for entry in receipts}"
+      ],
+      "feedback": {
+        "pass": "The key and both multipliers are retrieved from one card. A dictionary entry with a repeated key keeps the latest result.",
+        "fail": "Do not add costs for repeated ids: the last record replaces the previous one, even if the new cost is 0."
+      },
+      "explanation": "The key and both multipliers are retrieved from one card. A dictionary entry with a repeated key keeps the latest result.",
+      "caseNames": [
+        "Two purchases",
+        "Repeated check replaced",
+        "No records"
+      ]
+    }
+  },
+  "project": {
+    "title": "Word frequency analyzer",
+    "length": "25–40 lines",
+    "prompt": "Write a program that takes a string and normalizes case using lower(). Split by spaces using split() and explicitly define punctuation rules: for this version, punctuation marks belong to the word. Count frequencies, print each word and its count, then output the most frequent word. In case of a tie, choose the one that appears first in the normalized text. Handle empty text. For maximum efficiency, pass counts.get as the key function to max after verifying that at least one word exists.",
+    "checks": [
+      "For \"Tea rain tea\" frequencies: tea 2 and rain 1. Most frequent — tea.",
+      "For \"Tea tea,\", different keys will be tea and tea,. In case of a tie, most frequent is tea.",
+      "For empty string or only whitespace, the program displays a message without calling max."
+    ]
+  }
+}

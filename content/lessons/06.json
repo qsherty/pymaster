@@ -1,0 +1,593 @@
+{
+  "id": "L06",
+  "level": 2,
+  "title": "Документація та функції як аргументи",
+  "prerequisites": [
+    "L05"
+  ],
+  "introduced": [
+    "help()",
+    "docstrings",
+    "reference vs call",
+    "higher-order functions",
+    "max(key=...)"
+  ],
+  "reviewed": [
+    "Іменовані аргументи",
+    "Функції і локальні параметри",
+    "Остача від ділення"
+  ],
+  "objectives": [
+    "Розібрати сигнатуру та документаційний рядок",
+    "Розрізнити посилання на функцію й результат виклику",
+    "Застосувати max з іменованим key та власним правилом"
+  ],
+  "skills": [
+    {
+      "id": "L06-application",
+      "label": "Знаходити сигнатуру й передавати функцію як аргумент"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Коли пам’ятаєш, чого хочеш від інструмента, але забув параметри, відкрий довідку. Коли критерій вибору змінюється, передай його як функцію. Так пошук максимуму можна залишити бібліотечному інструменту і самому описати лише спосіб порівняння.",
+    "syntax": "`help(round)` показує документацію функції. `help(round(2.4))` спершу обчислює число 2, а потім показує відомості про int. Перший рядковий літерал тіла власної функції є документаційним рядком (docstring). Короткий запис `\"\"\"Повертає довжину назви.\"\"\"` уже достатній для довідки. Вбудована функція len для рядка повертає кількість символів; до інших її застосувань повернемося в L10.",
+    "choice": "Передай `len` без дужок у `max(\"Дуб\", \"Калина\", \"Ясен\", key=len)`, щоб max викликав її для кожного кандидата. Виклик len для одного слова одразу поверне його довжину. Посилання на функцію дає змогу застосувати правило до різних аргументів.",
+    "trace": "Довжини слів «Дуб», «Калина» та «Ясен» дорівнюють 3, 6 і 4. Найбільший ключ — 6, а max повертає слово «Калина». За рівних найбільших ключів повертається перший кандидат.",
+    "repair": "Передавання `key=abs(-4)` дає число замість функції. Потрібно `key=abs`. Якщо передаєш довідці `help()` без аргументу, у звичайному Python відкриється інтерактивний режим; у PyMaster використовуй help з аргументом."
+  },
+  "examples": [
+    {
+      "title": "Найдовша назва",
+      "code": "def word_size(label):\n    \"\"\"Повертає довжину назви.\"\"\"\n    return len(label)\n\nprint(max('Дуб', 'Калина', 'Ясен', key=word_size))\nprint(max(-9, 4, 3, key=abs))",
+      "expect": {
+        "stdout": "Калина\n-9\n"
+      },
+      "trace": [
+        "Раніше ми працювали з типом str. Функція len для рядка повертає кількість його символів.",
+        "Ключ abs(-9) дорівнює 9, а повертається сам елемент -9."
+      ]
+    },
+    {
+      "title": "Передай інструмент",
+      "code": "def with_fee(value):\n    return value + 5\n\ndef apply(rule, value):\n    return rule(value)\n\nprint(apply(with_fee, 20))",
+      "expect": {
+        "stdout": "25\n"
+      },
+      "trace": [
+        "Локальний параметр rule посилається на with_fee.",
+        "Виклик rule(20) запускає with_fee з аргументом 20."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "help",
+      "signature": "help(object)",
+      "types": "Приймає об’єкт; повертає None",
+      "mutation": "Друкує документацію",
+      "applies": "Функція, тип, модуль або об’єкт",
+      "keywords": [
+        "довідка",
+        "параметри",
+        "сигнатура"
+      ],
+      "example": "help(round)",
+      "nonexample": "help(round(2.4)) показує довідку для int"
+    },
+    {
+      "name": "Docstring",
+      "signature": "def name():\\n    \"\"\"Опис.\"\"\"",
+      "types": "Рядковий літерал стає документацією",
+      "mutation": "Документація належить визначеній функції",
+      "applies": "Перший вираз тіла",
+      "keywords": [
+        "опис",
+        "help",
+        "пояснення"
+      ],
+      "example": "def price():\n    \"\"\"Повертає фіксовану ціну.\"\"\"\n    return 12"
+    },
+    {
+      "name": "max",
+      "signature": "max(a, b, ..., key=rule)",
+      "types": "rule приймає кандидата й повертає порівнюваний ключ; max повертає кандидата",
+      "mutation": "Не змінює передані значення",
+      "applies": "Порівняння кількох кандидатів",
+      "keywords": [
+        "найбільший",
+        "критерій",
+        "ключ"
+      ],
+      "example": "max(-9, 4, key=abs)  # -9",
+      "nonexample": "max(-9, 4, key=abs(-9))"
+    }
+  ],
+  "notes": [
+    "Сигнатура `round(number, ndigits=None)` у довідці показує, що другий аргумент можна пропустити.",
+    "Порівнювати за abs і повертати abs — дві різні задачі.",
+    "Використовуй іменовану функцію як правило. Анонімна функція для цього уроку не потрібна."
+  ],
+  "tasks": [
+    {
+      "id": "L06-E01",
+      "format": "prediction",
+      "title": "Кого поверне max",
+      "prompt": "Який елемент надрукує код?\n\nprint(max(3, -11, 7, key=abs))",
+      "grade": {
+        "kind": "trace",
+        "answer": "-11"
+      },
+      "hints": [
+        "Відшукай найбільшу відстань від нуля.",
+        "Порівняй модулі трьох значень.",
+        "Повернеться кандидат до застосування abs.",
+        "Модулі: 3, 11, 7. Знайди початкове число."
+      ],
+      "feedback": {
+        "pass": "Найбільший модуль належить -11.",
+        "fail": "Не записуй 11, якщо його не було серед кандидатів."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-E02",
+      "format": "recall",
+      "title": "Довідка про функцію",
+      "prompt": "Запиши один вираз, який показує довідку саме про надану функцію `stamp`, чий опис має рядок `Повертає код квитка.`. За виводом перевіряється, що ти передав саму функцію.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Довідка про stamp",
+            "setup": "def stamp(value):\n    \"\"\"Повертає код квитка.\"\"\"\n    return value + 100",
+            "expected": null,
+            "stdout": "Python Library Documentation: function stamp in module __main__\n\nstamp(value)\n    Повертає код квитка.\n\n"
+          }
+        ],
+        "syntax": [
+          "Call"
+        ]
+      },
+      "hints": [
+        "Потрібна довідка про інструмент.",
+        "У довідку передай посилання на функцію stamp.",
+        "Ім’я stamp усередині дужок help пишеться без виклику.",
+        "help(…)"
+      ],
+      "feedback": {
+        "pass": "Довідка показує функцію, її параметр та авторський опис.",
+        "fail": "Якщо передаси результат виклику, довідка опише тип цього результату."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-doc",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-E03",
+      "format": "choice",
+      "title": "Прочитай сигнатуру",
+      "prompt": "Довідка показує `round(number, ndigits=None)`. Що випливає з цього запису?",
+      "grade": {
+        "kind": "choice",
+        "answer": 3,
+        "options": [
+          "Перший аргумент треба пропустити.",
+          "Потрібно завжди передати рівно два аргументи.",
+          "Передавання ndigits викликає помилку.",
+          "Другий аргумент можна пропустити."
+        ]
+      },
+      "hints": [
+        "Знайди параметр з типовим значенням.",
+        "Порівняй number і ndigits=None.",
+        "Рівність у сигнатурі задає типове значення.",
+        "Вибери висновок про те, що можна не писати у виклику."
+      ],
+      "feedback": {
+        "pass": "Відсутній ndigits отримує типове значення.",
+        "fail": "Сигнатура описує форму виклику, а не вимагає обидва значення."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-E04",
+      "format": "code",
+      "title": "Найбільша остача",
+      "prompt": "Реалізуй `largest_tail(a, b, c)`. Поверни число з найбільшою остачею від ділення на 5. За нічиєї поверни перше. Створи іменоване правило, передай його в max без дужок.",
+      "grade": {
+        "kind": "function",
+        "entry": "largest_tail",
+        "cases": [
+          {
+            "name": "Різні остачі",
+            "expected": 8,
+            "args": [
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "name": "Нічия",
+            "expected": 5,
+            "args": [
+              5,
+              10,
+              15
+            ]
+          },
+          {
+            "name": "Від’ємний кандидат",
+            "expected": -1,
+            "args": [
+              -1,
+              7,
+              13
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Вибір порівнюється за остачею, але відповідь — число.",
+        "Створи функцію для одного кандидата.",
+        "Передай її ім’я в параметр key.",
+        "def largest_tail(a, b, c):\n    return max(a, b, c, key=…)"
+      ],
+      "feedback": {
+        "pass": "max повертає вихідне число і зберігає порядок за нічиєї.",
+        "fail": "Не повертай саму остачу. Для −1 остача за модулем 5 дорівнює 4."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-rule",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-E05",
+      "format": "code",
+      "title": "Застосуй правило й додай збір",
+      "prompt": "Створи `prepare(rule, amount)`. Застосуй надану функцію rule до amount, потім додай 3 до її результату і поверни суму. Після визначення надрукуй `prepare(double, 5)`. Перевірка змінює правило, доступне під іменем double.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Подвоїти",
+            "setup": "def double(amount):\n    return amount * 2",
+            "stdout": "13\n"
+          },
+          {
+            "name": "Зробити додатним",
+            "setup": "def double(amount):\n    return abs(-amount - 2)",
+            "stdout": "10\n"
+          }
+        ]
+      },
+      "hints": [
+        "У тестовому оточенні ім’я double щоразу посилається на інше правило.",
+        "Після визначення надрукуй результат виклику prepare(double, 5).",
+        "Усередині виконуй параметр rule з amount.",
+        "def prepare(rule, amount):\n    return rule(…) + …\n\nprint(prepare(double, 5))"
+      ],
+      "feedback": {
+        "pass": "Другий результат змінився, бо prepare викликає надане правило.",
+        "fail": "Не вбудовуй формулу подвоєння в prepare."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e5",
+      "starter": "# У середовищі визначена функція double; напиши prepare і надрукуй prepare(double, 5).",
+      "examples": []
+    },
+    {
+      "id": "L06-E06",
+      "format": "code",
+      "title": "Документація для вантажу",
+      "prompt": "Визнач `cargo(weight)` з docstring `Повертає вагу з упаковкою.`. Функція повертає weight + 2. Надрукуй результат для 5, потім виклич help саме для функції.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Значення та опис",
+            "setup": "",
+            "stdout": "7\nPython Library Documentation: function cargo in module __main__\n\ncargo(weight)\n    Повертає вагу з упаковкою.\n\n"
+          }
+        ]
+      },
+      "hints": [
+        "Потрібні робоча формула і коротка документація.",
+        "Запиши рядковий літерал першим у тілі.",
+        "Виведи виклик cargo(5), потім передай cargo в help.",
+        "def cargo(weight):\n    \"\"\"…\"\"\"\n    return …\n\nprint(…)\nhelp(…)"
+      ],
+      "feedback": {
+        "pass": "Довідка знаходить перший рядковий літерал тіла.",
+        "fail": "Коментар із # не стає документацією функції."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e6",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-E07",
+      "format": "code",
+      "title": "Полагодь критерій відбору",
+      "prompt": "Виправ `farthest(a, b)`, яка повертає значення, найдальше від нуля. За нічиєї залишає перший аргумент.",
+      "grade": {
+        "kind": "function",
+        "entry": "farthest",
+        "cases": [
+          {
+            "name": "Від’ємний найдальший",
+            "expected": -10,
+            "args": [
+              -10,
+              3
+            ]
+          },
+          {
+            "name": "Нічия",
+            "expected": 4,
+            "args": [
+              4,
+              -4
+            ]
+          },
+          {
+            "name": "Другий найдальший",
+            "expected": 9,
+            "args": [
+              1,
+              9
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Поглянь, що передається в key.",
+        "Обчислення `abs(a)` уже стало числом.",
+        "Передай саму abs.",
+        "return max(a, b, key=…)"
+      ],
+      "feedback": {
+        "pass": "Роль abs — порівняти кожне число під час виклику max.",
+        "fail": "key очікує те, що можна викликати."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e7",
+      "starter": "def farthest(a, b):\n    return max(a, b, key=abs(a))",
+      "examples": []
+    },
+    {
+      "id": "L06-E08",
+      "format": "code",
+      "title": "Калькулятор з двома політиками",
+      "prompt": "Створи `apply_policy(price, policy)`, яка повертає результат довільної policy. Напиши `loyal(price)` зі знижкою 15% (через ділення `/`) і `with_packaging(price)`, що додає 8. Надрукуй результати застосування обох правил для наданої цілої `price`, по одному в рядку. Наприклад, для 100 — `85.0` і `108`.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Звичайна ціна",
+            "setup": "price = 100",
+            "stdout": "85.0\n108\n"
+          },
+          {
+            "name": "Нульова ціна",
+            "setup": "price = 0",
+            "stdout": "0.0\n8\n"
+          }
+        ]
+      },
+      "hints": [
+        "Кожна політика має одну незалежну формулу.",
+        "Спочатку підготуй дві функції, потім застосуй їх через спільний виклик.",
+        "Передай loyal та with_packaging без дужок.",
+        "def apply_policy(price, policy):\n    return …\n\nprint(apply_policy(price, …))"
+      ],
+      "feedback": {
+        "pass": "Під час кожного виклику обирається потрібна політика.",
+        "fail": "Не підміняй політику вже обчисленою ціною."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-e8",
+      "starter": "# Змінна price надається під час виконання.",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L06-R01",
+      "format": "recall",
+      "title": "Перевір документацію для інструмента",
+      "prompt": "Маєш функцію `convert` з описом `Перераховує години в хвилини.`. Запиши вираз, який виведе її документацію.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Довідка про convert",
+            "setup": "def convert(hours):\n    \"\"\"Перераховує години в хвилини.\"\"\"\n    return hours * 60",
+            "expected": null,
+            "stdout": "Python Library Documentation: function convert in module __main__\n\nconvert(hours)\n    Перераховує години в хвилини.\n\n"
+          }
+        ],
+        "syntax": [
+          "Call"
+        ]
+      },
+      "hints": [
+        "Цікавить інструмент цілком.",
+        "Передай функцію довідці до її виклику.",
+        "Дужки потрібні help, але не convert.",
+        "help(…)"
+      ],
+      "feedback": {
+        "pass": "Перший рядок тіла функції з’явився в документації.",
+        "fail": "Уникай довідки про окреме число — результат convert."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-doc",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L06-R02",
+      "format": "code",
+      "title": "Вибір найближчої до цілі дати",
+      "prompt": "Напиши `closest(a, b, target)`, що повертає ближче до target з двох чисел, а в нічию — перше. Підказка до способу: `min` так само приймає `key`; функцію-правило можна визначити всередині closest, де вона бачить target.",
+      "grade": {
+        "kind": "function",
+        "entry": "closest",
+        "cases": [
+          {
+            "name": "Ближче друге",
+            "expected": 19,
+            "args": [
+              5,
+              19,
+              15
+            ]
+          },
+          {
+            "name": "Рівна відстань",
+            "expected": 8,
+            "args": [
+              8,
+              12,
+              10
+            ]
+          },
+          {
+            "name": "Точний збіг",
+            "expected": -4,
+            "args": [
+              -3,
+              -4,
+              -4
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Відстань до цілі вимірюй без знака.",
+        "Правило обчислює відстань одного кандидата.",
+        "abs потрібна в правилі, а min — для вибору кандидата.",
+        "def closest(a, b, target):\n    def distance(value):\n        return …\n    return min(a, b, key=…)"
+      ],
+      "feedback": {
+        "pass": "Критерій повертає відстань, а зовнішня функція — саме число.",
+        "fail": "Перевір випадок, де подане першим число більше й відстані рівні."
+      },
+      "prerequisites": [
+        "L05"
+      ],
+      "skills": [
+        "L06-application"
+      ],
+      "family": "L06-rule",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L06-E02",
+    "L06-E03",
+    "L06-E04",
+    "L06-E07",
+    "L06-E08"
+  ],
+  "summary": "Запитуй help про функцію, а не випадковий її результат. Передавай функцію в key, щоб відокремити критерій від вихідного значення.",
+  "solutions": {
+    "L06-E01": {
+      "answer": "-11",
+      "explanation": "Найбільший модуль належить -11."
+    },
+    "L06-E02": {
+      "answer": "help(stamp)",
+      "explanation": "Довідка показує функцію, її параметр та авторський опис."
+    },
+    "L06-E03": {
+      "answer": 3,
+      "explanation": "Відсутній ndigits отримує типове значення."
+    },
+    "L06-E04": {
+      "answer": "def remainder(number):\n    return number % 5\n\ndef largest_tail(a, b, c):\n    return max(a, b, c, key=remainder)",
+      "explanation": "max повертає вихідне число і зберігає порядок за нічиєї."
+    },
+    "L06-E05": {
+      "answer": "def prepare(rule, amount):\n    return rule(amount) + 3\n\nprint(prepare(double, 5))",
+      "explanation": "Другий результат змінився, бо prepare викликає надане правило."
+    },
+    "L06-E06": {
+      "answer": "def cargo(weight):\n    \"\"\"Повертає вагу з упаковкою.\"\"\"\n    return weight + 2\n\nprint(cargo(5))\nhelp(cargo)",
+      "explanation": "Довідка знаходить перший рядковий літерал тіла."
+    },
+    "L06-E07": {
+      "answer": "def farthest(a, b):\n    return max(a, b, key=abs)",
+      "explanation": "Роль abs — порівняти кожне число під час виклику max."
+    },
+    "L06-E08": {
+      "answer": "def apply_policy(price, policy):\n    return policy(price)\n\ndef loyal(price):\n    return price - price * 15 / 100\n\ndef with_packaging(price):\n    return price + 8\n\nprint(apply_policy(price, loyal))\nprint(apply_policy(price, with_packaging))",
+      "explanation": "Під час кожного виклику обирається потрібна політика."
+    },
+    "L06-R01": {
+      "answer": "help(convert)",
+      "explanation": "Перший рядок тіла функції з’явився в документації."
+    },
+    "L06-R02": {
+      "answer": "def closest(a, b, target):\n    def distance(value):\n        return abs(value - target)\n    return min(a, b, key=distance)",
+      "explanation": "Критерій повертає відстань, а зовнішня функція — саме число."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Dependencies, build and reproducible browser runtime
+node_modules/
+.npm-cache/
+.vite/
+dist/
+public/python/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+
+# Test output, browser profiles and progress exports
+chrome-profile-*/
+profile-*/
+test-results/
+playwright-report/
+pymaster-progress*.json
+pymaster-workspace*.json
+*progress-backup*.json
+*.zip
+*.tar
+*.tgz
+*.7z
+*.log
+
+# Credentials and local machine/editor files
+.env
+.env.*
+!.env.example
+.npmrc
+.idea/
+.vscode/
+*.local.*
+*.pem
+*.key
+*.pfx
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db

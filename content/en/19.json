@@ -1,0 +1,355 @@
+{
+  "title": "Strings as sequences",
+  "summary": "You choose a string literal, extract substrings, and build new strings using slices or a character-by-character loop.",
+  "id": "L19",
+  "objectives": [
+    "Write an apostrophe, a line break, and a literal backslash.",
+    "Read individual characters and substrings.",
+    "Iterate through characters and count uppercase letters."
+  ],
+  "reviewed": [
+    "List indices and slices.",
+    "For loop, if condition, counter.",
+    "The end parameter in print."
+  ],
+  "notes": [
+    "A string slice also has type str, even if the result is empty.",
+    "To modify a part of a string, create a new value using slices or individual characters.",
+    "The uppercase letter counter starts at zero and processes empty input without a separate condition."
+  ],
+  "skills": [
+    "Reading and building text sequences"
+  ],
+  "mentor": {
+    "purpose": "Names and messages can be treated as ordered sequences. One position gives a character, and a range of positions gives a substring. If you need a property of the entire text, iterate through it from the first to the last character.",
+    "syntax": "Single and double quotes are equivalent. Double quotes in \"п'ять\" leave apostrophes intact inside. In a single-quoted literal, an ASCII apostrophe can be written as \\'. The sequence \\n means one line break, and \\\\ means one backslash. Triple quotes allow actual line breaks to be included in the literal. text[0] reads the first position, text[1:4] returns the fragment with indices 1, 2, 3.",
+    "choice": "An index applies to a single character. A slice text[:1] gives the first character or an empty string if nothing is read. To process all characters, use for char in text. The method char.isupper() returns True for a single uppercase letter. Digits, spaces, and punctuation return False.",
+    "trace": "In \"aBcD\", the loop sees \"a\", \"B\", \"c\", \"D\" in turn. Start with count = 0. Add one for B and D, then you get 2. For \"\", the loop body is skipped, so the result is zero.",
+    "repair": "The string str is immutable. Assigning word[0] = \"К\" gives a TypeError. Create a new string, for example \"К\" + word[1:]. A print call usually adds a newline at the end. end=\"\" removes this newline, while line breaks inside the value are preserved."
+  },
+  "examples": [
+    {
+      "title": "Parentheses, line breaks, and backslashes",
+      "trace": [
+        "Two literals store the same text.",
+        "An internal line break moves 'right' to the next line.",
+        "end=\"!\" sets the line ending, and the double backslash in the source produces one backslash in the output."
+      ]
+    },
+    {
+      "title": "A multi-line literal and a slice",
+      "trace": [
+        "The line break is preserved within the value.",
+        "The last five positions form 'Evening'."
+      ]
+    },
+    {
+      "title": "Counter for uppercase letters",
+      "trace": [
+        "The checks pass for B and D.",
+        "The exclamation mark does not affect the counter."
+      ]
+    },
+    {
+      "title": "An immutable position",
+      "trace": [
+        "Index 0 exists.",
+        "A string does not allow assignment to a position."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Parentheses and escape",
+      "types": "The literal creates a str.",
+      "mutation": "Creates a string value.",
+      "applies": "Single quote, double quotes, multiple lines, or backslashes",
+      "nonexample": "The literal 'п'ять' ends at the apostrophe in the middle of the word. Use double quotation marks or escape the apostrophe.",
+      "keywords": [
+        "Parentheses",
+        "escape",
+        "Line break",
+        "Apostrophe"
+      ]
+    },
+    {
+      "name": "Index and slice",
+      "types": "str and integer positions; returns a str.",
+      "mutation": "The original object is preserved.",
+      "applies": "Reading a character or substring",
+      "nonexample": "\"\"[0] causes IndexError, while \"\"[:1] returns \"\".",
+      "keywords": [
+        "index",
+        "slice",
+        "character",
+        "slice"
+      ]
+    },
+    {
+      "name": "str.isupper()",
+      "types": "str; returns a bool.",
+      "mutation": "The original string is preserved.",
+      "applies": "Checking a single character",
+      "nonexample": "Punctuation and digits are not considered uppercase letters.",
+      "keywords": [
+        "uppercase letter",
+        "case",
+        "isupper"
+      ]
+    },
+    {
+      "name": "Loop over characters",
+      "types": "str; on each iteration, char is a str of length 1.",
+      "mutation": "Iteration reads characters.",
+      "applies": "Counter or building a new string",
+      "nonexample": "An empty string has no iterations.",
+      "keywords": [
+        "loop",
+        "character",
+        "counter"
+      ]
+    },
+    {
+      "name": "print(..., end=...)",
+      "types": "Any value and text end; returns None",
+      "mutation": "Print to the console.",
+      "applies": "Control the end of output",
+      "nonexample": "end=\"\" removes the newline added by print, but keeps any newline in the value itself.",
+      "keywords": [
+        "print",
+        "end",
+        "New line"
+      ]
+    }
+  ],
+  "exercises": {
+    "L19-E01": {
+      "title": "What will be moved",
+      "prompt": "Expect output.\n\nprint(\"ранок\\nдень\", end=\"/\")\nprint(\"вечір\")",
+      "examples": [
+        "Preserve line breaks between words."
+      ],
+      "hints": [
+        "Read the first argument.",
+        "The sequence \\n means a line break.",
+        "The end parameter defines the end of output after 'day'.",
+        "The first line is 'morning'."
+      ],
+      "feedback": {
+        "pass": "Line break and termination are accounted for.",
+        "fail": "Separate line breaks within the argument from the end parameter."
+      },
+      "explanation": "The termination \"/\" carries over without an added line break to the next print."
+    },
+    "L19-E02": {
+      "title": "Empty text",
+      "prompt": "Which expression returns the first character of word or \"\" for an empty word?",
+      "examples": [
+        "Check the options for \"дерево\" and \"\"."
+      ],
+      "hints": [
+        "The index may go out of bounds.",
+        "Slicing is safe for an empty string.",
+        "Stop before position 1.",
+        "Choose a slice from the start to position 1."
+      ],
+      "feedback": {
+        "pass": "Received up to one initial character.",
+        "fail": "Check both non-empty and empty text."
+      },
+      "explanation": "Missing start means 0, stop 1 excluded.",
+      "options": [
+        "word[0]",
+        "word[-1:]",
+        "word[:1]",
+        "word[1:]"
+      ]
+    },
+    "L19-E03": {
+      "title": "Code inside the frame",
+      "prompt": "Given signed_text. Write an expression for the substring between the first and last character. For a string of length less than two, return an empty string.",
+      "examples": [
+        "\"[Код]\" → \"Код\"."
+      ],
+      "hints": [
+        "Start after the first character.",
+        "End before the last one.",
+        "Last index is -1.",
+        "signed_text[___:___]"
+      ],
+      "feedback": {
+        "pass": "The slice excludes both ends.",
+        "fail": "Check if stop indicates an excluded position."
+      },
+      "explanation": "The slice goes from 1 inclusive to -1 exclusive.",
+      "caseNames": [
+        "There is content",
+        "Empty frame",
+        "One character",
+        "Two words"
+      ]
+    },
+    "L19-E04": {
+      "title": "Apostrophe in the message",
+      "prompt": "Fix the code that preserves the exact text п'ять квитків in message and outputs it. Inside, there must be an ASCII apostrophe.",
+      "examples": [
+        "Console shows «п'ять квитків» without quotes."
+      ],
+      "hints": [
+        "Where does the current literal end?",
+        "Another kind of quotes might contain an apostrophe.",
+        "Alternative — escape the apostrophe.",
+        "message = \"___\"\nprint(message)"
+      ],
+      "feedback": {
+        "pass": "The apostrophe is preserved as part of the text.",
+        "fail": "Keep the exact ASCII apostrophe."
+      },
+      "explanation": "Double quotes enclose the literal and allow the ASCII apostrophe inside.",
+      "caseNames": [
+        "Exact text"
+      ]
+    },
+    "L19-E05": {
+      "title": "First character replacement",
+      "prompt": "Write replace_first(text, marker). For a non-empty text, return the string with marker replacing the first character. For an empty text, return marker. marker is a single character.",
+      "examples": [
+        "replace_first(\"кіт\", \"л\") → \"літ\"."
+      ],
+      "hints": [
+        "A new string is needed.",
+        "Construct it from two parts.",
+        "Take marker and slice from position after the first character.",
+        "return marker + text[___:]"
+      ],
+      "feedback": {
+        "pass": "The new text is built from the slice.",
+        "fail": "The slice [1:] works even for empty input."
+      },
+      "explanation": "Concatenation produces a new string with marker and all following characters.",
+      "caseNames": [
+        "Multiple characters",
+        "Empty string",
+        "One character"
+      ]
+    },
+    "L19-E06": {
+      "title": "Uppercase letters in the name",
+      "prompt": "Write uppercase_count(text), which iterates through characters and returns the count of uppercase letters. Use isupper() for individual characters.",
+      "examples": [
+        "uppercase_count(\"aBcD\") → 2."
+      ],
+      "hints": [
+        "Start with zero.",
+        "Loop through the text using a for loop.",
+        "Increment the counter when isupper() returns True.",
+        "for char in text:\n    if char.___():\n        count += 1"
+      ],
+      "feedback": {
+        "pass": "The counter works for uppercase letters and empty input.",
+        "fail": "Place return after the loop."
+      },
+      "explanation": "The counter increases for each capital letter. For \"\", it remains zero.",
+      "caseNames": [
+        "Two capitals",
+        "Empty input",
+        "Cyrillic and a digit",
+        "Only digits"
+      ]
+    },
+    "L19-E07": {
+      "title": "Punctuation marks for capital letters",
+      "prompt": "Write symbolize(text). Return a new string where each capital letter is replaced by \"*\", and all other characters are preserved in their original order.",
+      "examples": [
+        "symbolize(\"Аб-В\") → \"*б-*\"."
+      ],
+      "hints": [
+        "Build the result from an empty string.",
+        "Select one character to add.",
+        "Add \"*\" for a capital letter.",
+        "if char.isupper():\n    output += \"*\"\nelse:\n    output += ___"
+      ],
+      "feedback": {
+        "pass": "Capital letters are replaced, and line breaks are preserved.",
+        "fail": "On each iteration, add one character."
+      },
+      "explanation": "Each iteration adds either a replacement or the original character to the new string.",
+      "caseNames": [
+        "Punctuation",
+        "Lowercase letters",
+        "Empty",
+        "String with a newline"
+      ]
+    },
+    "L19-E08": {
+      "title": "String boundaries",
+      "prompt": "Write edges(text) that returns a string consisting of the first and last characters. For a single-character string, return it once. For an empty string, return \"\".",
+      "examples": [
+        "edges(\"яблуко\") → \"яо\"."
+      ],
+      "hints": [
+        "Consider lengths 0, 1, and 2.",
+        "The short case already has the required form.",
+        "Two strings can be joined using +.",
+        "if len(text) < 2:\n    return text\nreturn text[___] + text[___]"
+      ],
+      "feedback": {
+        "pass": "A single character is not duplicated, and an empty string is handled correctly.",
+        "fail": "Check the condition before indexing."
+      },
+      "explanation": "Short strings return immediately, while longer ones require both positions.",
+      "caseNames": [
+        "Normal text",
+        "Empty",
+        "One character",
+        "Two spaces"
+      ]
+    },
+    "L19-R01": {
+      "title": "Double-ticket",
+      "prompt": "Write ticket(title, room) that returns a string with title, followed by a newline and room. Preserve spaces. Do not print anything.",
+      "examples": [
+        "ticket(\"Кіно\", \"Зал 1\") returns «Кіно», a newline, and then «Зал 1»."
+      ],
+      "hints": [
+        "The result is a single string value.",
+        "It has three consecutive parts.",
+        "Write a newline using an escape sequence.",
+        "return title + \"___\" + room"
+      ],
+      "feedback": {
+        "pass": "The exact text with newline and preserved spaces is returned.",
+        "fail": "Print output does not pass the string to the next code line."
+      },
+      "explanation": "In the literal \\n, the newline character becomes a real newline.",
+      "caseNames": [
+        "Normal ticket",
+        "Empty title",
+        "Spaces in the room"
+      ]
+    },
+    "L19-R02": {
+      "title": "Character-by-character token display",
+      "prompt": "Write show_tokens(text) that prints each character in square brackets, without spaces between groups and without an extra newline. For empty text, no output is produced.",
+      "examples": [
+        "show_tokens(\"К7\") prints [К][7]."
+      ],
+      "hints": [
+        "Iterate through characters using a for loop.",
+        "Add parentheses around each character.",
+        "The end parameter controls the end of the print output.",
+        "print(\"[\" + char + \"]\", end=___)"
+      ],
+      "feedback": {
+        "pass": "Groups are printed in the correct order without extra line breaks.",
+        "fail": "For an empty input, the number of print calls should be zero."
+      },
+      "explanation": "Each group is printed with a single call using end=\"\".",
+      "caseNames": [
+        "Two characters",
+        "Empty input",
+        "Space character"
+      ]
+    }
+  }
+}

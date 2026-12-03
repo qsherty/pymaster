@@ -1,0 +1,693 @@
+{
+  "id": "L07",
+  "level": 3,
+  "title": "Булеві значення та порівняння",
+  "prerequisites": [
+    "L06"
+  ],
+  "introduced": [
+    "bool",
+    "True",
+    "False",
+    "==",
+    "!=",
+    "<",
+    ">",
+    "<=",
+    ">=",
+    "%"
+  ],
+  "reviewed": [
+    "Оператор %",
+    "Типи int і str",
+    "Повернення значення"
+  ],
+  "objectives": [
+    "Передбачити значення True і False для порівнянь",
+    "Відрізнити присвоєння від перевірки рівності",
+    "Записати перевірки межі, нерівності та парності"
+  ],
+  "skills": [
+    {
+      "id": "L07-application",
+      "label": "Записувати порівняння, що працюють на межах"
+    }
+  ],
+  "duration": 60,
+  "mentor": {
+    "purpose": "Програма має вміти сформулювати однозначне питання про дані: чи досягнуто порогу, чи збігається код, чи парна кількість. Відповідь типу bool — True або False; її можна повернути з функції й використати в наступному рішенні.",
+    "syntax": "Спільна форма — `ліве_значення оператор праве_значення`. `==` і `!=` перевіряють рівність та відмінність, `<` і `>` виключають рівність, `<=` і `>=` включають її. Літерали `True` та `False` пишуться з великої літери. Один `=` зберігає значення під іменем.",
+    "choice": "Для тиску «від 100» потрібне `pressure >= 100`. Для «до 100, без 100» підійде `pressure < 100`. Однаковий вигляд не гарантує однакові типи: `18 == '18'` дає False. Порядкове порівняння числа й рядка може дати TypeError.",
+    "trace": "При `count = 15` спочатку обчислюється `count % 2`, маємо 1. Потім `1 == 0` дає False. Для 0 остача 0, отже порівняння дає True. Діапазон 10–15 включно можна записати `10 <= count <= 15`: обидві нерівності мають бути істинними.",
+    "repair": "Якщо відповідь хибна лише біля межі, окремо перевір значення перед порогом, рівно на ньому і відразу після. Не замінюй булевий результат рядком 'True': зовнішній код отримає інший тип."
+  },
+  "examples": [
+    {
+      "title": "Тиск на межі",
+      "code": "def in_limit(pressure):\n    return pressure <= 100\n\nprint(in_limit(99), in_limit(100), in_limit(101))\nprint(type(in_limit(100)))",
+      "expect": {
+        "stdout": "True True False\n<class 'bool'>\n"
+      },
+      "trace": [
+        "Максимум 100 допустимий, тож значення 100 ще дає True.",
+        "Число 101 перевищує межу."
+      ]
+    },
+    {
+      "title": "Число і текст",
+      "code": "print(18 == '18')\nprint(18 < '20')",
+      "expect": {
+        "stdout": "False\n",
+        "error": "TypeError"
+      },
+      "trace": [
+        "Рівність значень різних типів тут хибна.",
+        "Python не впорядковує ціле число й текст разом."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "==, !=",
+      "signature": "left == right / left != right",
+      "types": "Повертають bool",
+      "mutation": "Не змінюють операнди",
+      "applies": "Рівність і нерівність значень",
+      "keywords": [
+        "збіг",
+        "відмінність",
+        "перевірити рівність"
+      ],
+      "example": "18 != '18'  # True",
+      "nonexample": "left = right — присвоєння"
+    },
+    {
+      "name": "<, <=, >, >=",
+      "signature": "left <= right",
+      "types": "Працюють із сумісними впорядкованими типами; повертають bool",
+      "mutation": "Не змінюють значення",
+      "applies": "Межі та порядок",
+      "keywords": [
+        "поріг",
+        "мінімум",
+        "максимум",
+        "діапазон"
+      ],
+      "example": "10 <= count <= 15",
+      "nonexample": "18 < '20' викликає TypeError"
+    },
+    {
+      "name": "True, False",
+      "signature": "True / False",
+      "types": "Значення типу bool",
+      "mutation": "Незмінні",
+      "applies": "Результати умов",
+      "keywords": [
+        "істина",
+        "хиба",
+        "булевий"
+      ],
+      "example": "type(5 >= 5)  # bool",
+      "nonexample": "'False' — рядок"
+    },
+    {
+      "name": "%",
+      "signature": "count % divisor",
+      "types": "Числова остача; дільник має бути ненульовим",
+      "mutation": "Не змінює операнди",
+      "applies": "Остача, перевірка подільності",
+      "keywords": [
+        "парність",
+        "кратність",
+        "остача"
+      ],
+      "example": "count % 2 == 0"
+    }
+  ],
+  "notes": [
+    "«Щонайменше» включає поріг, «понад» виключає.",
+    "У простій функції повертай сам вираз порівняння.",
+    "Нуль ділиться на 2 без остачі."
+  ],
+  "tasks": [
+    {
+      "id": "L07-E01",
+      "format": "prediction",
+      "title": "Чотири відповіді",
+      "prompt": "Передбач вивід без редактора.\n\nprint(4 == 4.0, 4 == '4', 4 < 4, 4 <= 4)",
+      "grade": {
+        "kind": "trace",
+        "answer": "True False False True"
+      },
+      "hints": [
+        "Кожну пару перевіряй окремо.",
+        "Відділи числову рівність від порівняння з рядком.",
+        "Останні оператори відрізняються включенням межі.",
+        "Запиши чотири літерали bool через пробіли."
+      ],
+      "feedback": {
+        "pass": "Числова рівність може бути True попри різні числові типи.",
+        "fail": "Переглянь порівняння з рядком і два випадки рівних меж."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E02",
+      "format": "recall",
+      "title": "Напиши граничне порівняння",
+      "prompt": "Запиши один вираз, що відповідає на питання, чи `seats` вистачить для `guests`. Коли кількість однакова, місць вистачає.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Рівно",
+            "expected": true,
+            "setup": "seats = 4\nguests = 4"
+          },
+          {
+            "name": "Недостатньо",
+            "expected": false,
+            "setup": "seats = 1\nguests = 4"
+          },
+          {
+            "name": "Є запас",
+            "expected": true,
+            "setup": "seats = 8\nguests = 4"
+          }
+        ],
+        "syntax": [
+          "Compare"
+        ]
+      },
+      "hints": [
+        "Визнач, яка величина обмежує іншу.",
+        "Подумай про три випадки: менше, стільки ж, більше.",
+        "Включи рівність у потрібну нерівність.",
+        "seats … guests"
+      ],
+      "feedback": {
+        "pass": "Рівність рахується як достатня кількість місць.",
+        "fail": "Випадок точної рівності має повертати True."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-boundary",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E03",
+      "format": "choice",
+      "title": "Однозначна перевірка коду",
+      "prompt": "Який рядок перевіряє, чи `code` і `expected` мають різні значення?",
+      "grade": {
+        "kind": "choice",
+        "answer": 1,
+        "options": [
+          "code = expected",
+          "code != expected",
+          "code == expected",
+          "code < expected"
+        ]
+      },
+      "hints": [
+        "Питання про відмінність без порядку.",
+        "Відкинь просте присвоєння.",
+        "Потрібний оператор складається зі знаку оклику та рівності.",
+        "Вибери порівняння, істинне для будь-яких різних значень цих полів."
+      ],
+      "feedback": {
+        "pass": "Оператор != відповідає на запитання про відмінність.",
+        "fail": "Порівняння < може бути хибним навіть для різних значень."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e3",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E04",
+      "format": "code",
+      "title": "Віковий поріг",
+      "prompt": "Створи `is_eligible(age)`, що повертає True для 18 років і старше. Надай булеве значення для кожного цілого age.",
+      "grade": {
+        "kind": "function",
+        "entry": "is_eligible",
+        "cases": [
+          {
+            "name": "До межі",
+            "expected": false,
+            "args": [
+              17
+            ]
+          },
+          {
+            "name": "Межа",
+            "expected": true,
+            "args": [
+              18
+            ]
+          },
+          {
+            "name": "Після межі",
+            "expected": true,
+            "args": [
+              19
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Правило починається з 18 включно.",
+        "Повертай результат порівняння напряму.",
+        "Потрібна нерівність із рівністю.",
+        "def is_eligible(age):\n    return age … 18"
+      ],
+      "feedback": {
+        "pass": "Межа і більші значення включені.",
+        "fail": "Не повертай текстові 'True' і 'False'."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-eligible",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E05",
+      "format": "code",
+      "title": "Подільність на два",
+      "prompt": "Напиши `is_even(count)`, що повертає True для парних цілих, включно з нулем і від’ємними.",
+      "grade": {
+        "kind": "function",
+        "entry": "is_even",
+        "cases": [
+          {
+            "name": "Нуль",
+            "expected": true,
+            "args": [
+              0
+            ]
+          },
+          {
+            "name": "Додатне непарне",
+            "expected": false,
+            "args": [
+              15
+            ]
+          },
+          {
+            "name": "Від’ємне парне",
+            "expected": true,
+            "args": [
+              -4
+            ]
+          },
+          {
+            "name": "Від’ємне непарне",
+            "expected": false,
+            "args": [
+              -5
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Парне число не має остачі при діленні на два.",
+        "Спершу обчисли остачу.",
+        "Порівняй її з нулем.",
+        "def is_even(count):\n    return count % … == …"
+      ],
+      "feedback": {
+        "pass": "Остача нульова для всіх парних цілих.",
+        "fail": "Оператор / дає частку й не вимірює остачу."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e5",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E06",
+      "format": "code",
+      "title": "Комірка на складі",
+      "prompt": "Створи `valid_shelf(shelf)`. Доступні полиці з номерами 1–12 включно. Поверни bool для цілого номера.",
+      "grade": {
+        "kind": "function",
+        "entry": "valid_shelf",
+        "cases": [
+          {
+            "name": "Нижня межа",
+            "expected": true,
+            "args": [
+              1
+            ]
+          },
+          {
+            "name": "Верхня межа",
+            "expected": true,
+            "args": [
+              12
+            ]
+          },
+          {
+            "name": "Зовні ліворуч",
+            "expected": false,
+            "args": [
+              0
+            ]
+          },
+          {
+            "name": "Зовні праворуч",
+            "expected": false,
+            "args": [
+              13
+            ]
+          },
+          {
+            "name": "Усередині",
+            "expected": true,
+            "args": [
+              5
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Потрібні нижня і верхня межі.",
+        "Помісти номер між двома нерівностями.",
+        "Обидва кінці входять у діапазон.",
+        "def valid_shelf(shelf):\n    return 1 … shelf … 12"
+      ],
+      "feedback": {
+        "pass": "Ланцюжок перевіряє обидва боки діапазону.",
+        "fail": "Окремий тест на верхню межу пропустить нуль."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e6",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-E07",
+      "format": "code",
+      "title": "Виправ переплутані типи",
+      "prompt": "Функція отримує число `status`, а 200 означає успіх. Виправ перевірку, яка порівнює число з рядком.",
+      "grade": {
+        "kind": "function",
+        "entry": "received",
+        "cases": [
+          {
+            "name": "Успіх",
+            "expected": true,
+            "args": [
+              200
+            ]
+          },
+          {
+            "name": "Інший статус",
+            "expected": false,
+            "args": [
+              201
+            ]
+          },
+          {
+            "name": "Помилка",
+            "expected": false,
+            "args": [
+              404
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Порівнюються значення з різним типом.",
+        "Визнач, чим є аргумент: числом чи рядком.",
+        "Ціле число 200 записують без лапок.",
+        "def received(status):\n    return status == …"
+      ],
+      "feedback": {
+        "pass": "Заміна типу правого значення відновила числову рівність.",
+        "fail": "Якщо використовуєш лапки, виконується порівняння числа з рядком."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e7",
+      "starter": "def received(status):\n    return status == '200'",
+      "examples": []
+    },
+    {
+      "id": "L07-E08",
+      "format": "code",
+      "title": "Укластися в обмеження",
+      "prompt": "Створи `fits(width, limit)`: True, якщо ширина менша за встановлений ліміт або дорівнює йому. Поверни bool для числових ширин.",
+      "grade": {
+        "kind": "function",
+        "entry": "fits",
+        "cases": [
+          {
+            "name": "Рівність",
+            "expected": true,
+            "args": [
+              8,
+              8
+            ]
+          },
+          {
+            "name": "Завелике",
+            "expected": false,
+            "args": [
+              8.1,
+              8
+            ]
+          },
+          {
+            "name": "Є запас",
+            "expected": true,
+            "args": [
+              7.9,
+              8
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Ліміт — найбільша дозволена ширина.",
+        "Ширина на межі теж дозволена.",
+        "Використай <= зверху для limit.",
+        "def fits(width, limit):\n    return width … limit"
+      ],
+      "feedback": {
+        "pass": "Функція працює і з дробовими значеннями.",
+        "fail": "При однакових ширині й ліміті відповідь має бути True."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L07-R01",
+      "format": "recall",
+      "title": "Довжина черги",
+      "prompt": "У змінних `waiting` та `capacity` — кількість людей і місткість. Напиши вираз, що дає True тільки коли людей строго більше за місткість.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "На межі",
+            "expected": false,
+            "setup": "waiting = 7\ncapacity = 7"
+          },
+          {
+            "name": "Переповнення",
+            "expected": true,
+            "setup": "waiting = 8\ncapacity = 7"
+          },
+          {
+            "name": "Місце є",
+            "expected": false,
+            "setup": "waiting = 2\ncapacity = 5"
+          }
+        ],
+        "syntax": [
+          "Compare"
+        ]
+      },
+      "hints": [
+        "Точна місткість ще не переповнена.",
+        "Знайди, яке число має бути строго більшим.",
+        "Обери знак без рівності.",
+        "waiting … capacity"
+      ],
+      "feedback": {
+        "pass": "Рівність правильно лишається хибною.",
+        "fail": "Якщо використав >=, повторно перевір точну місткість."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-boundary",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L07-R02",
+      "format": "code",
+      "title": "Ліміт на повторну спробу",
+      "prompt": "Створи `can_retry(attempts, limit)`. Залишилась можливість повтору лише доки зроблено строго менше спроб за ліміт.",
+      "grade": {
+        "kind": "function",
+        "entry": "can_retry",
+        "cases": [
+          {
+            "name": "Є запас",
+            "expected": true,
+            "args": [
+              2,
+              3
+            ]
+          },
+          {
+            "name": "Вичерпано",
+            "expected": false,
+            "args": [
+              3,
+              3
+            ]
+          },
+          {
+            "name": "Нульовий ліміт",
+            "expected": false,
+            "args": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Новий ліміт",
+            "expected": true,
+            "args": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "На межі нова спроба вже не дозволена.",
+        "Порівняй кількість зроблених спроб з поточним лімітом.",
+        "Знак має бути строгим.",
+        "def can_retry(attempts, limit):\n    return attempts … limit"
+      ],
+      "feedback": {
+        "pass": "Поріг налаштовується аргументом і не включає рівність.",
+        "fail": "Перевір випадок, коли ліміт дорівнює нулю."
+      },
+      "prerequisites": [
+        "L06"
+      ],
+      "skills": [
+        "L07-application"
+      ],
+      "family": "L07-eligible",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L07-E02",
+    "L07-E03",
+    "L07-E04",
+    "L07-E05",
+    "L07-E06"
+  ],
+  "summary": "Формулюй порівняння як запитання з відповіддю bool і перевіряй кожен бік межі, зокрема точну рівність.",
+  "solutions": {
+    "L07-E01": {
+      "answer": "True False False True",
+      "explanation": "Числова рівність може бути True попри різні числові типи."
+    },
+    "L07-E02": {
+      "answer": "seats >= guests",
+      "explanation": "Рівність рахується як достатня кількість місць."
+    },
+    "L07-E03": {
+      "answer": 1,
+      "explanation": "Оператор != відповідає на запитання про відмінність."
+    },
+    "L07-E04": {
+      "answer": "def is_eligible(age):\n    return age >= 18",
+      "explanation": "Межа і більші значення включені."
+    },
+    "L07-E05": {
+      "answer": "def is_even(count):\n    return count % 2 == 0",
+      "explanation": "Остача нульова для всіх парних цілих."
+    },
+    "L07-E06": {
+      "answer": "def valid_shelf(shelf):\n    return 1 <= shelf <= 12",
+      "explanation": "Ланцюжок перевіряє обидва боки діапазону."
+    },
+    "L07-E07": {
+      "answer": "def received(status):\n    return status == 200",
+      "explanation": "Заміна типу правого значення відновила числову рівність."
+    },
+    "L07-E08": {
+      "answer": "def fits(width, limit):\n    return width <= limit",
+      "explanation": "Функція працює і з дробовими значеннями."
+    },
+    "L07-R01": {
+      "answer": "waiting > capacity",
+      "explanation": "Рівність правильно лишається хибною."
+    },
+    "L07-R02": {
+      "answer": "def can_retry(attempts, limit):\n    return attempts < limit",
+      "explanation": "Поріг налаштовується аргументом і не включає рівність."
+    }
+  }
+}

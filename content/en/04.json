@@ -1,0 +1,291 @@
+{
+  "title": "Defining Your Own Function",
+  "summary": "Define the rule once, supply arguments when you call the function, and use return to pass its result to the next calculation.",
+  "objectives": [
+    "Define and call a function with parameters.",
+    "Tell supplied arguments apart from local parameter names.",
+    "Return a value that other code can use."
+  ],
+  "reviewed": [
+    "Assignment",
+    "Arithmetic expressions",
+    "Calls to min() and abs()"
+  ],
+  "skills": [
+    "Define, call, and check a function that returns a value"
+  ],
+  "notes": [
+    "A function definition makes the function available. Each call executes its body.",
+    "Parameters are local names that receive the supplied arguments.",
+    "Use return to make a result available after the call."
+  ],
+  "mentor": {
+    "purpose": "When a formula needs to work with many different measurements, give it a name. A function describes what to do with its inputs and can return the result.",
+    "syntax": "In `def to_minutes(hours, extra):`, the function name comes after def, the parameters go in parentheses, and the colon opens the body. Indent the body by four spaces. `to_minutes(2, 15)` calls the function with two arguments. `return hours * 60 + extra` ends the call and returns its result.",
+    "choice": "A single arithmetic expression can sit where you need it. A function helps when a rule repeats or has a meaningful name. Use `return` when you need the result in a later calculation.",
+    "trace": "After the definition, the name to_minutes is available, and the body has yet to run. In `duration = to_minutes(2, 15)`, the local parameters hours and extra receive 2 and 15. The expression gives 135, and return hands that value back so the assignment can store it in duration.",
+    "repair": "A name defined inside a function belongs to its local scope. Return the value you need, then store it when you call the function. Once a return statement runs, the remaining statements in the body are skipped for that call."
+  },
+  "examples": [
+    {
+      "title": "Convert hours and minutes to one unit",
+      "trace": [
+        "The definition tells Python how to calculate total_minutes once the function is called.",
+        "The first call returns 135. The second returns 35."
+      ]
+    },
+    {
+      "title": "A name local to the function",
+      "trace": [
+        "The name cm is assigned inside the function.",
+        "Outside the function, Python cannot find cm and raises NameError."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "def",
+      "types": "Parameters receive values and take on their types.",
+      "mutation": "Binds a name to the new function.",
+      "applies": "A function header and an indented body.",
+      "keywords": [
+        "define a function",
+        "parameter",
+        "indentation"
+      ],
+      "nonexample": "def double(value) is missing a colon."
+    },
+    {
+      "name": "Function Call",
+      "types": "The function body determines the return type.",
+      "mutation": "Any side effects depend on the body.",
+      "applies": "Functions and other callable values.",
+      "keywords": [
+        "argument",
+        "call a function",
+        "parentheses"
+      ],
+      "nonexample": "double alone is a reference to the function."
+    },
+    {
+      "name": "return",
+      "types": "Passes the value of the expression back to the caller.",
+      "mutation": "Ends the current call.",
+      "applies": "Inside a function body.",
+      "keywords": [
+        "return a value",
+        "result",
+        "local scope"
+      ],
+      "nonexample": "print(value) only displays the value."
+    }
+  ],
+  "id": "L04",
+  "exercises": {
+    "L04-E01": {
+      "title": "When does the body run?",
+      "prompt": "What does this code print? Enter the integers in order, one per line.\n\ndef increment(value):\n    print(value)\n    return value + 1\n\nprint(2)\nprint(increment(8))",
+      "examples": [],
+      "hints": [
+        "Separate the definition from execution.",
+        "Follow the outer statements first, then step into the function call.",
+        "The inner call finishes before the outer print.",
+        "Plan three lines: the number before the call, the parameter value, and the return value."
+      ],
+      "feedback": {
+        "pass": "The output follows the order in which each print call runs.",
+        "fail": "The function’s body prints only when increment is called."
+      },
+      "explanation": "The first print outputs 2. increment receives 8, prints it, and returns 9 for the final print."
+    },
+    "L04-E02": {
+      "title": "Pass an argument from a variable",
+      "prompt": "Write one expression that calls the provided function `convert` with `hours` as its argument. The call should return the number of minutes.",
+      "examples": [],
+      "hints": [
+        "Pass the existing value to the provided function.",
+        "Write the function name before the parentheses.",
+        "Call convert with hours as its argument.",
+        "convert(…)"
+      ],
+      "feedback": {
+        "pass": "The call uses the provided number of hours.",
+        "fail": "Use the variable hours instead of entering a particular number."
+      },
+      "explanation": "The expression supplies the current value of hours to convert.",
+      "caseNames": [
+        "Two hours",
+        "Zero hours"
+      ]
+    },
+    "L04-E03": {
+      "title": "Define a function before calling it",
+      "prompt": "Put the lines in order to define the function, calculate the fare, and print it. The line in the function body is already indented.",
+      "examples": [],
+      "hints": [
+        "Make the function available first.",
+        "The indented body goes immediately after its header.",
+        "The call produces the value for cost.",
+        "Put the header, body, call, and print in that order."
+      ],
+      "feedback": {
+        "pass": "The fare is defined before the call and cost is available before printing.",
+        "fail": "Find where Python first learns what fare means."
+      },
+      "explanation": "Define fare before calling it. Assign its return value to cost, then print cost."
+    },
+    "L04-E04": {
+      "title": "Where can you access a parameter?",
+      "prompt": "The function `def scale(factor): return factor * 10` has already been defined. After `result = scale(3)`, what can you access outside the function?",
+      "examples": [],
+      "hints": [
+        "Think about the scope of the parameter.",
+        "Find the outside name that receives the result of the call.",
+        "The parameter belongs to one call.",
+        "Look for the outside variable and the result of the multiplication."
+      ],
+      "feedback": {
+        "pass": "The outer name holds the value returned by the call.",
+        "fail": "factor is local to scale. Look for the variable used in the assignment outside it."
+      },
+      "explanation": "The parameter factor receives 3 locally. The call returns 30, which the assignment stores as result.",
+      "options": [
+        "factor with the value 3",
+        "result with the value 30",
+        "factor with the value 30",
+        "result with the function itself"
+      ]
+    },
+    "L04-E05": {
+      "title": "Calculate an order total",
+      "prompt": "Define `total_price(price, count)`. It should return the unit price multiplied by the quantity.",
+      "examples": [
+        "total_price(15, 3) → 45",
+        "total_price(0, 10) → 0"
+      ],
+      "hints": [
+        "Each unit has the same price.",
+        "Include both values as parameters and return the calculation.",
+        "Separate the parameters with a comma and multiply with *.",
+        "def total_price(price, count):\n    return …"
+      ],
+      "feedback": {
+        "pass": "The function returns the product for all tested quantities and prices.",
+        "fail": "Return the product of the two parameters from the body."
+      },
+      "explanation": "When the function is called, price and count receive the two supplied values. return sends their product back to the caller.",
+      "caseNames": [
+        "Typical order",
+        "Free item",
+        "Zero units",
+        "Fractional price"
+      ]
+    },
+    "L04-E06": {
+      "title": "Find the spread of temperatures",
+      "prompt": "Write `spread(morning, noon, night)`. Return the difference between the largest and smallest of the three numbers.",
+      "examples": [
+        "spread(2, 14, -3) → 17"
+      ],
+      "hints": [
+        "Find both extremes regardless of input order.",
+        "Find the maximum and minimum, then subtract the minimum from the maximum.",
+        "min and max can each take all three arguments.",
+        "def spread(morning, noon, night):\n    return max(…) - min(…)"
+      ],
+      "feedback": {
+        "pass": "The spread is independent of input order.",
+        "fail": "Subtract the minimum from the maximum, including when both are the same."
+      },
+      "explanation": "max and min find both bounds, then their difference gives the total spread.",
+      "caseNames": [
+        "Temperature varies through the day",
+        "All readings match",
+        "Minimum in the middle"
+      ]
+    },
+    "L04-E07": {
+      "title": "Return a value for another calculation",
+      "prompt": "Fix `area(width, height)` so it returns an area to use in another formula. The function should print nothing.",
+      "examples": [],
+      "hints": [
+        "Change the action after the calculation.",
+        "Send the value back to the caller when the function ends.",
+        "Use return followed by the expression.",
+        "def area(width, height):\n    return …"
+      ],
+      "feedback": {
+        "pass": "The result is available for another calculation, and the console stays empty.",
+        "fail": "Use return in the function body to expose the result."
+      },
+      "explanation": "The caller receives the product of width and height as the return value.",
+      "caseNames": [
+        "Rectangle",
+        "Zero width",
+        "Fractional width"
+      ]
+    },
+    "L04-E08": {
+      "title": "Calculate purchase and delivery charges",
+      "prompt": "Define `invoice(price, count, delivery)` and return the purchase cost including delivery. Give the item subtotal its own local name so the formula is easy to read.",
+      "examples": [],
+      "hints": [
+        "The item subtotal and delivery charge are separate parts.",
+        "Store the product inside the function, then add delivery.",
+        "Use subtotal as the name of the intermediate value.",
+        "def invoice(price, count, delivery):\n    subtotal = …\n    return …"
+      ],
+      "feedback": {
+        "pass": "The function adds delivery once, after calculating the item subtotal.",
+        "fail": "Check which charge applies per item and which applies to the whole order."
+      },
+      "explanation": "The local subtotal holds the item cost. The return expression adds the delivery charge to it.",
+      "caseNames": [
+        "Full cost",
+        "No delivery charge",
+        "Delivery only"
+      ]
+    },
+    "L04-R01": {
+      "title": "Call an existing calculation",
+      "prompt": "The function `included(amount, fee)` and the variables `amount` and `fee` are available. Write a call expression that returns the amount with the fee added.",
+      "examples": [],
+      "hints": [
+        "Recall how a call passes two values.",
+        "Put the variables in the argument positions.",
+        "A comma separates amount from fee.",
+        "included(…, …)"
+      ],
+      "feedback": {
+        "pass": "The call passes both values in the expected order.",
+        "fail": "Check the order in the function definition."
+      },
+      "explanation": "The first argument supplies amount, and the second supplies the fee.",
+      "caseNames": [
+        "With a fee",
+        "Without a fee"
+      ]
+    },
+    "L04-R02": {
+      "title": "Calculate parcel volume",
+      "prompt": "Define `volume(width, height, depth)` to return the product of the three dimensions. Make sure the function also works with fractional dimensions.",
+      "examples": [],
+      "hints": [
+        "Use all three dimensions.",
+        "Multiply twice and return the result.",
+        "The header needs width, height, and depth.",
+        "def volume(width, height, depth):\n    return …"
+      ],
+      "feedback": {
+        "pass": "All three dimensions contribute to the volume.",
+        "fail": "Check for a missing factor or an unnecessary conversion to int."
+      },
+      "explanation": "Multiplying all three parameters handles ordinary, fractional, and zero dimensions.",
+      "caseNames": [
+        "Box",
+        "Flat parcel",
+        "Thin box"
+      ]
+    }
+  }
+}

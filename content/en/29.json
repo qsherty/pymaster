@@ -1,0 +1,295 @@
+{
+  "title": "Integration and verification",
+  "summary": "Build CLI with verified actions. First, define the formula and boundaries, then present the scenario with actual command order, and finally refactor.",
+  "id": "L29",
+  "objectives": [
+    "Add one action and verify its behavior in the full menu.",
+    "Separate validation, computation, and presentation.",
+    "Change the implementation to preserve output and boundary cases."
+  ],
+  "reviewed": [
+    "Handle input, ValueError, break, and continue.",
+    "Include boundary examples and use assert statements.",
+    "Break the task into individual rules."
+  ],
+  "notes": [
+    "Keep the same message and format after refactoring.",
+    "For the scenario, prepare all stdin lines together with the exit command.",
+    "Test empty, false, and two consecutive successful inputs to verify different properties."
+  ],
+  "skills": [
+    "Integrate and test the menu loop with computation."
+  ],
+  "mentor": {
+    "purpose": "The menu links input, data, and user actions. Build vertically: first only exit, then one action with a cross-cutting test, then a second. This helps identify which new part caused a failure.",
+    "syntax": "In loop `while True`, each iteration reads a command. `break` exits the loop; `continue` returns to the start. Before modifying data, parse and validate input. Move computation into a separate function, and keep formatting in `'{:.2f}'.format(value)` near the print statement.",
+    "choice": "Check at different levels: `assert` separately for the formula and stdin sequence for action flow. For example, enter invalid input, then show: the state must remain unchanged. Refactoring is a structural change preserving verified behavior.",
+    "trace": "In the add scenario: 6, add, abc, show, quit — the first add appends to the list, the second triggers ValueError and does not modify it. show prints 6, quit exits the loop. Record this scenario as a reference when moving the formula into a separate function.",
+    "repair": "Do not clear the collection inside the command loop if data is needed between commands. When splitting code into functions, verify that the computation function returns data, not silently prints it or modifies state."
+  },
+  "examples": [
+    {
+      "title": "One working path and exit.",
+      "trace": [
+        "Invalid number does not reach append.",
+        "Second add does not corrupt the first entry and show correctly prints 6."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Command loop",
+      "types": "input() returns str. break exits the loop and produces no return value.",
+      "mutation": "The state changes only in selected branches",
+      "applies": "Sequence of commands with explicit exit",
+      "keywords": [
+        "menu",
+        "action",
+        "output"
+      ]
+    },
+    {
+      "name": "Output formatting",
+      "types": "Numeric value is converted to a string with two decimal places",
+      "mutation": "Does not modify the number",
+      "applies": "Print result, report",
+      "keywords": [
+        "two digits",
+        "format",
+        "number"
+      ]
+    },
+    {
+      "name": "Invariant",
+      "types": "Condition that remains true after each action",
+      "mutation": "Change only after validation",
+      "applies": "Positive sums, unchanged state after errors",
+      "keywords": [
+        "invariant",
+        "validation",
+        "refactoring"
+      ]
+    }
+  ],
+  "exercises": {
+    "L29-E01": {
+      "title": "Where to create the state",
+      "prompt": "Expect output from stdin lines: `4`, `6`, `quit`.\n\nvalues = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    values.append(int(command))\nprint(sum(values))",
+      "examples": [],
+      "hints": [
+        "The list exists before the loop.",
+        "Track the state after each numeric command.",
+        "break does not execute the next append.",
+        "Record the values that ended up in the list, then sum them."
+      ],
+      "feedback": {
+        "pass": "Two iterations accumulated values into one list.",
+        "fail": "The 'quit' string does not convert to a number."
+      },
+      "explanation": "Two iterations accumulated values into one list."
+    },
+    "L29-E02": {
+      "title": "Numeric value in the report",
+      "prompt": "Write one expression with `.format()` that converts the given `mean` into a string with exactly two decimal places and a dot.",
+      "examples": [],
+      "hints": [
+        "Calculation and output functions can work with different types.",
+        "In the formatting, set the precision to 2.",
+        "The 'f' format means a fixed number of digits after the decimal point.",
+        "'{:…}'.format(mean)"
+      ],
+      "feedback": {
+        "pass": "The string format is the same for integers and floating-point inputs.",
+        "fail": "round leaves a number and does not guarantee trailing zeros."
+      },
+      "explanation": "The string format is the same for integers and floating-point inputs.",
+      "caseNames": [
+        "Integer",
+        "Fractional",
+        "Zero"
+      ]
+    },
+    "L29-E03": {
+      "title": "Console logging",
+      "prompt": "Write a program from scratch. `add` reads the next line and adds a positive integer; invalid number prints `помилка` without change. `show` prints the sum as an integer. `quit` exits. Unknown command prints `невідомо`. Do not print any prompts in input().",
+      "examples": [],
+      "hints": [
+        "Four command responses, one shared state",
+        "Check both number syntax and validity before adding",
+        "except ValueError works for int(input()); continue skips append",
+        "values = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    …"
+      ],
+      "feedback": {
+        "pass": "Both errors leave previous values unchanged",
+        "fail": "After an invalid value, the next line is read as a command again"
+      },
+      "explanation": "Both errors leave previous values unchanged",
+      "caseNames": [
+        "Empty and exit",
+        "Errors and accumulation",
+        "Exit ignores the rest"
+      ]
+    },
+    "L29-E04": {
+      "title": "Selected summary without printing",
+      "prompt": "Create `above_average(values, limit)` for a list of numbers: select all values greater than or equal to limit and return their average. If none, return None.",
+      "examples": [],
+      "hints": [
+        "Selection must be completed before computing the average",
+        "Return an empty group separately",
+        "Apply len to the selected values, not all values",
+        "selected = …\nif not selected:\n    return None\nreturn … / …"
+      ],
+      "feedback": {
+        "pass": "The average does not include excluded values and does not divide by zero",
+        "fail": "The average shifts if the divisor includes excluded entries"
+      },
+      "explanation": "The average does not include excluded values and does not divide by zero",
+      "caseNames": [
+        "On the edge",
+        "No match",
+        "Empty",
+        "Fractional summary"
+      ]
+    },
+    "L29-E05": {
+      "title": "Format for two summaries",
+      "prompt": "Write `show_pair(left, right)`. Print `X | Y` on one line, where X and Y have two decimal places, and return None. The check adds a normal line break in expectation.",
+      "examples": [],
+      "hints": [
+        "Each number has its own formatter.",
+        "The template preserves the separator and spaces.",
+        "The first argument to format goes into the first parentheses.",
+        "print('{:…} | {:…}'.format(…, …))"
+      ],
+      "feedback": {
+        "pass": "The representation preserves precision and does not return a foreign value.",
+        "fail": "Verify equal precision in fields and spaces adjacent to the vertical bar."
+      },
+      "explanation": "The representation preserves precision and does not return a foreign value.",
+      "caseNames": [
+        "Mixed",
+        "Negative",
+        "Rounding"
+      ]
+    },
+    "L29-E06": {
+      "title": "Adjust validation without partial changes",
+      "prompt": "Fix `accept(values, raw)`. If raw converts to int > 0, add the number and return True. For all other cases, return False and leave the list unchanged.",
+      "examples": [],
+      "hints": [
+        "Addition comes before checking.",
+        "First parse the number, then check the sign.",
+        "append must be on the single successful path.",
+        "try:\n    value = int(raw)\nexcept ValueError:\n    return False\nif …:\n    return False\n…"
+      ],
+      "feedback": {
+        "pass": "A failed command does not modify the object visible to the caller.",
+        "fail": "The addition method leaves foreign values in the list."
+      },
+      "explanation": "A failed command does not modify the object visible to the caller.",
+      "caseNames": [
+        "Successful change",
+        "Negative",
+        "Text",
+        "Zero"
+      ]
+    },
+    "L29-E07": {
+      "title": "Grouping for review",
+      "prompt": "Create `summary(entries)`. The list records have fields `team` and `points`. Return a dictionary {command: sum}, including commands with zero sum. The input remains unchanged.",
+      "examples": [],
+      "hints": [
+        "For a new key, start with a zero sum.",
+        "For a repeated key, add to the existing sum, do not overwrite.",
+        "The result is a new dictionary; the input is only read.",
+        "if key not in totals:\n    totals[key] = …\ntotals[key] += …"
+      ],
+      "feedback": {
+        "pass": "The function can be tested directly and called from the menu.",
+        "fail": "Zero for a command must remain a key, even if the condition is false."
+      },
+      "explanation": "The function can be tested directly and called from the menu.",
+      "caseNames": [
+        "Multiple records",
+        "Empty",
+        "Sign"
+      ]
+    },
+    "L29-E08": {
+      "title": "Separate the computation from the double output",
+      "prompt": "Create `percent(done, target)` and `display(done, target)`. percent returns `done / target * 100` or None if target is 0. display uses percent, returns `'немає'` when target is 0, otherwise a string with one decimal place and `%`. Both functions are tested separately. For code with your own examples, use the run button.",
+      "examples": [],
+      "hints": [
+        "Computation and presentation return different types.",
+        "Check for division by zero; format only the number.",
+        "Here `value is None` checks specifically for None. Do not use `not value`, as 0.0 is a number.",
+        "value = percent(done, target)\nif value is None:\n    return …\nreturn '{:…}%'.format(value)"
+      ],
+      "feedback": {
+        "pass": "Zero percent is different from no target.",
+        "fail": "An empty result and 0.0% must have different representations."
+      },
+      "explanation": "Zero percent is different from no target.",
+      "caseNames": [
+        "Final string output",
+        "Empty target",
+        "Zero achievements",
+        "Intermediate numeric result",
+        "Intermediate value of None"
+      ]
+    },
+    "L29-R01": {
+      "title": "One line for time",
+      "prompt": "Write an expression `.format()` for the given `hours` and `minutes`: return `HH:MM` with two digits in each integer field (example `02:07`).",
+      "examples": [],
+      "hints": [
+        "Now leading zeros are needed for integers.",
+        "For each field, set width to 2 with zero padding.",
+        "The specification 02d means an integer with a minimum width of 2.",
+        "'{:…}:{:…}'.format(hours, minutes)"
+      ],
+      "feedback": {
+        "pass": "The format adds zeros, preserving the value and order.",
+        "fail": "The format .2f creates a fractional part, but here we need integer fields."
+      },
+      "explanation": "The format adds zeros, preserving the value and order.",
+      "caseNames": [
+        "Short numbers",
+        "Two-digit hour",
+        "North"
+      ]
+    },
+    "L29-R02": {
+      "title": "Visitor registration",
+      "prompt": "Write a menu: `enter` reads a name and adds it if the string is not empty; if empty, print `порожньо`. `undo` removes the last name or prints `порожньо` if no records exist. `count` prints the count, `quit` exits, all else prints `невідомо`. Do not print input prompts.",
+      "examples": [],
+      "hints": [
+        "In undo, first check if there is anything to remove.",
+        "Enter should consume exactly one more line.",
+        "pop() removes the last item when called without an argument.",
+        "elif command == 'undo':\n    if names:\n        …\n    else:\n        …"
+      ],
+      "feedback": {
+        "pass": "Undo accounts for an empty state and updates the count.",
+        "fail": "Empty name and undo of an empty list should separately not modify data."
+      },
+      "explanation": "Undo accounts for an empty state and updates the count.",
+      "caseNames": [
+        "Undo and redo",
+        "Unknown command"
+      ]
+    }
+  },
+  "project": {
+    "title": "Repetition · queue of requests",
+    "length": "40–70 lines",
+    "prompt": "Create a console queue for master requests. Commands add requests with a short name and priority from 1 to 3, show all or only urgent ones, close the oldest request, and generate a summary by priority. Check separately for empty results, invalid priority, and unknown command. Also prepare the exit command in input data.",
+    "checks": [
+      "Addition and summation work for two different priorities.",
+      "An invalid priority adds nothing.",
+      "Closing removes the oldest entry and is safe for an empty queue.",
+      "Selecting urgent items preserves order; exit terminates the loop."
+    ]
+  }
+}

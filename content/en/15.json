@@ -1,0 +1,344 @@
+{
+  "title": "Mixed practice with collections",
+  "summary": "You can design a short function with nested access, checks, modifications, and multiple returns, avoiding repetitive code for similar actions.",
+  "id": "L15",
+  "objectives": [
+    "Choose a list or tuple for each level of data.",
+    "Combine nested access, existence checks, and summary functions.",
+    "Describe when a function modifies the input object and what it returns in each branch."
+  ],
+  "reviewed": [
+    "Indices and slices, list methods, search, tuples, and returning multiple results."
+  ],
+  "notes": [
+    "Define the structure of each level before choosing an index or method.",
+    "A well-named intermediate value reduces the number of nested indices in a single line.",
+    "Establish the boundaries of a function: what it reads, what it modifies, and what it returns."
+  ],
+  "skills": [
+    "Combining collections in functions"
+  ],
+  "mentor": {
+    "purpose": "Imagine measurements grouped by station names. A list is easy to extend. A tuple keeps a station name and its log together. Work only with the needed part and keep separate values that the function returns.",
+    "syntax": "In records = [(\"парк\", [7, 9]), (\"порт\", [4])], the expression records[-1][1] accesses the port's log. Unpacking name, readings = records[-1] shows the roles of its parts. Calls to sum(readings), min(readings), and max(readings) provide different summaries. Before calling pop or min, ensure the readings list is not empty.",
+    "choice": "A list is needed if you add or remove elements. A tuple is convenient to return when the number of parts is fixed. Use 'in' for existence checks; use indexing to read the first or last position. If preserving original order is needed, keep a sorted version separately.",
+    "trace": "When last = samples.pop(), the order is: determine the last value, remove it from the list, and only then assign it to last. If the function returns last, the caller receives the removed value, and the original list is now shorter.",
+    "repair": "Don't check only the outer length. In [(\"парк\", [])] the station record exists, but the log is empty. Unpack the required record and check the actual list you're using. If you need to find a value before index, check 'in' on the same container."
+  },
+  "examples": [
+    {
+      "title": "From record to numbers",
+      "trace": [
+        "Take the last record and extract its name and list.",
+        "sum calculates the total for the port list.",
+        "in checks if a number exists within this list."
+      ]
+    },
+    {
+      "title": "Removal with return",
+      "trace": [
+        "pop returns the removed 8, and the original becomes [4].",
+        "For an empty list, the branch returns None when trying pop."
+      ]
+    },
+    {
+      "title": "Station data may be empty",
+      "trace": [
+        "Two record positions don't mean there are measurements.",
+        "len(values) returns 0.",
+        "sum([]) returns 0."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "List of tuples",
+      "types": "list of tuples and integer indices; returns the field value.",
+      "mutation": "Reading preserves the structure.",
+      "applies": "Record positions and data inside",
+      "nonexample": "len(records[0]) counts the fields in the record.",
+      "keywords": [
+        "record",
+        "nested access",
+        "field"
+      ]
+    },
+    {
+      "name": "Membership in a collection",
+      "types": "Element and list or tuple; returns a bool.",
+      "mutation": "The collection is preserved.",
+      "applies": "Check for existence before modification",
+      "nonexample": "7 in [[3, 7]] returns False because the direct element is a list.",
+      "keywords": [
+        "presence",
+        "duplicate",
+        "search"
+      ]
+    },
+    {
+      "name": "Safe removal",
+      "types": "Non-empty list; pop returns the removed element.",
+      "mutation": "Reduces the existing list.",
+      "applies": "Editing with empty collection check",
+      "nonexample": "Calling [].pop() raises an IndexError.",
+      "keywords": [
+        "remove",
+        "pop",
+        "empty list"
+      ]
+    },
+    {
+      "name": "Summary and pair",
+      "types": "list of numbers; returns a tuple with sum and count.",
+      "mutation": "Does not modify values.",
+      "applies": "Measurements, prices, ratings",
+      "nonexample": "Sum and count have different meanings even when both are zero.",
+      "keywords": [
+        "total",
+        "data",
+        "count"
+      ]
+    }
+  ],
+  "exercises": {
+    "L15-E01": {
+      "title": "Order and nested modification",
+      "prompt": "Write two lines of output.\n\nstations = [(\"ліс\", [5, 7]), (\"порт\", [9])]\nname, values = stations[0]\nprint(name, 7 in values)\nvalues.pop()\nprint(stations[0][1])",
+      "examples": [
+        "First print before modification, then after."
+      ],
+      "hints": [
+        "The name and values come from the first entry.",
+        "Before pop, the list contains 7.",
+        "After pop, the same list is shortened.",
+        "The first line prints the name and whether 7 is present."
+      ],
+      "feedback": {
+        "pass": "The shared list changes after the first print.",
+        "fail": "Check when exactly pop is executed."
+      },
+      "explanation": "Unpacking does not copy the nested list, so removal through values is visible in stations."
+    },
+    "L15-E02": {
+      "title": "Data structure for a group",
+      "prompt": "Which example shows an outer list open for adding new groups, and each group recorded as a tuple (name, list of numbers)?",
+      "examples": [
+        "Two different levels of structure are needed."
+      ],
+      "hints": [
+        "Start by choosing outer brackets.",
+        "A group record has exactly two fields.",
+        "The second field is a list of numbers.",
+        "Search for [(name, [numbers])]."
+      ],
+      "feedback": {
+        "pass": "Both levels address the task.",
+        "fail": "Check that the outer collection is a list, the record is a tuple, and the last field is also a list."
+      },
+      "explanation": "You can extend both the outer and inner lists. The two fields of the last record remain in place.",
+      "options": [
+        "[[\"сад\", (3, 7)]]",
+        "((\"сад\", [3, 7]),)",
+        "[(\"сад\", [3, 7])]",
+        "[(\"сад\", 3, 7)]"
+      ]
+    },
+    "L15-E03": {
+      "title": "Search only in the last group",
+      "prompt": "Given records, a non-empty list of records (name, list of numbers), and target. Write one expression that returns True if target is in the list of numbers of the last record.",
+      "examples": [
+        "For [(\"сад\", [3, 7]), (\"порт\", [4])] and target = 7, expect False."
+      ],
+      "hints": [
+        "Determine in which record you need to search.",
+        "The second position of the tuple contains numbers.",
+        "Use 'in' on the inner list.",
+        "target in records[-1][___]"
+      ],
+      "feedback": {
+        "pass": "Only the inner collection of the last record is checked.",
+        "fail": "The first index selects the tuple, the second selects the list."
+      },
+      "explanation": "records[-1][1] opens the numeric list from the last record.",
+      "caseNames": [
+        "Present only in the first",
+        "Present in the last",
+        "Last one is empty"
+      ]
+    },
+    "L15-E04": {
+      "title": "Error during withdrawal",
+      "prompt": "Fix withdraw(values) so that it removes the last element from a non-empty list and returns that element. For [] it should return None.",
+      "examples": [
+        "For [4, 8] it should return 8 and leave [4]."
+      ],
+      "hints": [
+        "After pop, the last element is different.",
+        "In a list with one element, after pop, there is no index -1.",
+        "Use the value returned by pop.",
+        "return values.___()"
+      ],
+      "feedback": {
+        "pass": "The function returns the removed element and leaves the list in the correct state.",
+        "fail": "Return the result of the method, not a new end of the list."
+      },
+      "explanation": "pop both modifies the collection and returns the previous last element.",
+      "caseNames": [
+        "Multiple measurements",
+        "One element",
+        "Empty input"
+      ]
+    },
+    "L15-E05": {
+      "title": "Station summary",
+      "prompt": "Write station_report(record). record is a tuple (name, list of numbers). Return a tuple (name, sum of numbers, maximum number). For empty data, return (name, 0, None). The original data remains unchanged.",
+      "examples": [
+        "station_report((\"порт\", [4, 7])) → (\"порт\", 11, 7)."
+      ],
+      "hints": [
+        "The name should remain in the report.",
+        "Unpack the name and the list.",
+        "Check the list before max.",
+        "name, readings = record\nif len(readings) == 0:\n    return name, 0, None\nreturn name, ___(readings), ___(readings)"
+      ],
+      "feedback": {
+        "pass": "The report format is the same for empty and regular measurements.",
+        "fail": "Calculate the maximum only if data exists."
+      },
+      "explanation": "The name is carried over to the report. Two functions compute the sum and maximum only where numbers exist.",
+      "caseNames": [
+        "Two indicators",
+        "Only negative values",
+        "No data"
+      ]
+    },
+    "L15-E06": {
+      "title": "Cancellation if a marker is present",
+      "prompt": "Write cancel_if_present(items, marker). If marker is in the list items, remove the last element and return it. If marker is not present, leave the list unchanged and return None. The marker and the removed value can be different.",
+      "examples": [
+        "cancel_if_present([\"А\", \"Б\"], \"А\") returns \"Б\" and changes the list to [\"А\"]."
+      ],
+      "hints": [
+        "Separate the condition from the action.",
+        "The condition searches for a marker anywhere in the list.",
+        "The action always relates to the last position in the list.",
+        "if marker in items:\n    return items.___()\nreturn None"
+      ],
+      "feedback": {
+        "pass": "The presence of the marker determines whether the list is modified.",
+        "fail": "Do not remove the marker position. The last position is removed only if the condition is met."
+      },
+      "explanation": "The 'in' condition automatically returns False for an empty list. It returns True only if the list has an accessible last element.",
+      "caseNames": [
+        "The marker is the first one",
+        "The marker does not exist",
+        "There is only one marker",
+        "Empty input"
+      ]
+    },
+    "L15-E07": {
+      "title": "The first value at the station",
+      "prompt": "Write first_reading(records, position). records — a list of records (name, list of numbers), position — the current station index. Return (name, first reading) or (name, None) if the list of readings is empty.",
+      "examples": [
+        "first_reading([(\"ліс\", []), (\"порт\", [4, 9])], -1) → (\"порт\", 4)."
+      ],
+      "hints": [
+        "The index is needed to select a record, not a number.",
+        "Unpack the record.",
+        "Check the inner list before reading the first element.",
+        "name, readings = records[___]\nif len(readings) == 0:\n    return name, None\nreturn name, readings[___]"
+      ],
+      "feedback": {
+        "pass": "The result combines the name of the correct station with its first available reading.",
+        "fail": "The length of the outer list does not indicate whether readings exist in the selected record."
+      },
+      "explanation": "After selecting the station, its own list is checked, and zero is returned as a valid measurement.",
+      "caseNames": [
+        "The last station",
+        "An empty station",
+        "One reading"
+      ]
+    },
+    "L15-E08": {
+      "title": "Fix the last reading",
+      "prompt": "Write replace_last(values, measured). If values contains elements, replace the last value with measured and return the original last value. If the list is empty, append measured and return None. Modify the list passed in.",
+      "examples": [
+        "For [4, 6] and 8, the result is 6, and the list becomes [4, 8]."
+      ],
+      "hints": [
+        "Handle an empty list separately.",
+        "Save the original last element before modification.",
+        "An empty list can be extended using append.",
+        "previous = values[-1]\nvalues[___] = measured\nreturn previous"
+      ],
+      "feedback": {
+        "pass": "Return the previous value, while the new value remains in the original list.",
+        "fail": "Ensure the original last value is saved before assignment."
+      },
+      "explanation": "The two branches have different actions: append for [], replace in place for non-empty lists.",
+      "caseNames": [
+        "Value replacement",
+        "One record",
+        "First entry"
+      ]
+    },
+    "L15-R01": {
+      "title": "Remove by exact match",
+      "prompt": "Write remove_first(labels, marker). If marker is in labels, remove its first occurrence and return True. Otherwise, leave the list unchanged and return False.",
+      "examples": [
+        "For [\"х\", \"у\", \"х\"] and \"х\", expect True and [\"у\", \"х\"]."
+      ],
+      "hints": [
+        "The position depends on the found match.",
+        "First check for existence.",
+        "index gives the first position, and pop can take a position argument.",
+        "position = labels.___(marker)\nlabels.pop(___)"
+      ],
+      "feedback": {
+        "pass": "The first match is removed; if the marker is not present, the list remains unchanged.",
+        "fail": "pop without an argument removes the last item. Pass the found index instead."
+      },
+      "explanation": "Check in before index, and pop receives the index of the first occurrence.",
+      "caseNames": [
+        "Two occurrences",
+        "Occurrence in the middle",
+        "Missing",
+        "Empty input"
+      ]
+    },
+    "L15-R02": {
+      "title": "Sorted copy with a counter",
+      "prompt": "Write prepare_display(record). record is a tuple (name, list of numbers). Return a tuple (name, count, sorted list) without modifying the nested list.",
+      "examples": [
+        "prepare_display((\"сад\", [7, 2])) → (\"сад\", 2, [2, 7])."
+      ],
+      "hints": [
+        "The report has three parts.",
+        "Unpack the tuple and work with its list.",
+        "The sorted() function returns a new list.",
+        "name, values = record\nreturn name, len(values), ___(values)"
+      ],
+      "feedback": {
+        "pass": "The report structure is correct, and the original order is preserved.",
+        "fail": "len must get the list of numbers, not the entire tuple."
+      },
+      "explanation": "Unpacking assigns parts of the record, after which two functions generate the display data.",
+      "caseNames": [
+        "Reverse order",
+        "Duplicates",
+        "Empty record"
+      ]
+    }
+  },
+  "project": {
+    "title": "Number editor",
+    "length": "15–20 lines",
+    "prompt": "Create a list of numbers and three functions: summary with sum and bounds, check if a number exists, and cancel the last entered value. Return the summary as a tuple, preserve the original order until editing, and show the state after cancellation. Prepare typical and empty scenarios through sequential function calls.",
+    "checks": [
+      "For [7, -2, 7, 3] the summary has a sum of 15, minimum -2, and maximum 7.",
+      "For an empty collection, the summary has a sum of 0 and both bounds are None.",
+      "Checking for 7 in the first collection returns True, while checking for 9 returns False.",
+      "Removing returns 3 and modifies the list to [7, -2, 7]. For an empty list, the function returns None."
+    ]
+  }
+}

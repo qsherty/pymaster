@@ -1,0 +1,374 @@
+{
+  "title": "Objects, attributes, and methods",
+  "summary": "You distinguish reading data, referencing an action, and calling it. The type and documentation help clarify available operations, and numeric methods may return a tuple.",
+  "id": "L14",
+  "objectives": [
+    "Differentiate between an attribute's value, a reference to a method, and the result of calling it.",
+    "Check the type and find documentation for available operations.",
+    "Apply numeric attributes and methods, unpack their results."
+  ],
+  "reviewed": [
+    "type, help, function reference, lists and tuples"
+  ],
+  "notes": [
+    "Without parentheses, a method can be passed to help or saved for later calling.",
+    "Assign a value to a variable before accessing it via a dot. This is especially convenient with numeric literals.",
+    "The as_integer_ratio method returns an exact ratio for a float value that is actually stored."
+  ],
+  "skills": [
+    "Selecting an attribute and calling a method"
+  ],
+  "mentor": {
+    "purpose": "The dot opens up what is accessible through a specific value. Parts of such names provide ready data, while others represent actions, i.e., methods. When you get a value of a new type, first determine what you can read from and call on it.",
+    "syntax": "object.attribute — access to an attribute. For an integer n, the attribute n.imag stores the imaginary part, so it returns 0. n.bit_length is a reference to a method, while n.bit_length() calls it: the result is the number of bits for the absolute value of the number, 0 for zero. For a float x, calling x.as_integer_ratio() returns a tuple with an exact numerator and positive denominator for the stored value.",
+    "choice": "Use type(x) if the type is unknown. help(x.bit_length) displays documentation for the bound method without calling it. In help(x.bit_length()), bit_length runs first, so help receives its integer result and displays help for that value. The function len(items) is called with an argument; the method items.append(value) is called through a list and modifies that list.",
+    "trace": "In x = 0.125, calling x.as_integer_ratio() produces (1, 8): Python stores 0.125 exactly. Writing numerator, denominator = x.as_integer_ratio() unpacks them into names. For values like 0.1, the ratio is exact for the stored float and may differ from the decimal representation 1/10.",
+    "repair": "In bits = n.bit_length, a method is stored, so you can't perform arithmetic on bits as if it were a number. Add parentheses to call it. The parentheses in n.imag are unnecessary because imag is already a numeric attribute. Before calling a method on an unknown value, check its type. For example, float does not have a bit_length method, so Python will raise an AttributeError."
+  },
+  "examples": [
+    {
+      "title": "Reading and calling via dot notation",
+      "trace": [
+        "imag is already an integer value of 0.",
+        "The absolute value of 8 in binary is 1000.",
+        "bit_length returns 4."
+      ]
+    },
+    {
+      "title": "The method can be stored and then called later.",
+      "trace": [
+        "measure refers to the method of the number 9.",
+        "Parentheses call a method.",
+        "The type of the result shows int."
+      ]
+    },
+    {
+      "title": "Exact relationship for 0.125",
+      "trace": [
+        "Calling returns a tuple (1, 8).",
+        "The two values are unpacked into separate names."
+      ]
+    },
+    {
+      "title": "An attribute does not take parentheses",
+      "trace": [
+        "Accessing number.imag returns an int 0.",
+        "Trying to call int as a method causes a TypeError."
+      ]
+    },
+    {
+      "title": "The method depends on the type",
+      "trace": [
+        "The value has a float type.",
+        "The bit_length attribute does not exist on it, so an AttributeError occurs."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "The dot operator",
+      "types": "The name belongs to a type or object; the form of the result depends on the name.",
+      "mutation": "Reading an attribute preserves data. Calling depends on the method.",
+      "applies": "Access to a property or action",
+      "nonexample": "value.bit_length without parentheses gives a method.",
+      "keywords": [
+        "dot",
+        "attribute",
+        "method",
+        "parentheses"
+      ]
+    },
+    {
+      "name": "int.imag",
+      "types": "int; returns int 0.",
+      "mutation": "An integer is stored.",
+      "applies": "Reading the imaginary part of an integer",
+      "nonexample": "n.imag() raises TypeError because n.imag is a number.",
+      "keywords": [
+        "imaginary part",
+        "attribute",
+        "imag"
+      ]
+    },
+    {
+      "name": "int.bit_length()",
+      "types": "int; returns the integer number of bits for the absolute value.",
+      "mutation": "An integer is stored.",
+      "applies": "Size of the integer in binary representation",
+      "nonexample": "For zero, the method returns 0.",
+      "keywords": [
+        "bit",
+        "length",
+        "binary"
+      ]
+    },
+    {
+      "name": "float.as_integer_ratio()",
+      "types": "Finite float; returns a pair of integers with a positive denominator.",
+      "mutation": "A float is stored.",
+      "applies": "Exact ratio of integers for the represented float",
+      "nonexample": "The precision of the ratio relates to the value stored in the float.",
+      "keywords": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "ratio"
+      ]
+    },
+    {
+      "name": "type()",
+      "types": "Arbitrary value; returns the type.",
+      "mutation": "The value is preserved.",
+      "applies": "Diagnosis before accessing a method",
+      "nonexample": "To show the type, pass the result of type to print.",
+      "keywords": [
+        "type",
+        "type",
+        "check"
+      ]
+    },
+    {
+      "name": "help()",
+      "types": "Function, method, type, or educational module; returns None.",
+      "mutation": "Displays help in the console.",
+      "applies": "Check available method and its arguments",
+      "nonexample": "help(n.bit_length()) shows help for the number returned by the method.",
+      "keywords": [
+        "help",
+        "help",
+        "signature",
+        "documentation"
+      ]
+    }
+  ],
+  "exercises": {
+    "L14-E01": {
+      "title": "After the dot",
+      "prompt": "Write one line of output.\n\nn = -4\nprint(n.imag, n.bit_length())",
+      "examples": [
+        "Binary representation of number 4 is 100."
+      ],
+      "hints": [
+        "Both parts relate to int.",
+        "imag is already a number.",
+        "bit_length calculates the number of bits in the absolute value of the number.",
+        "The first result is 0."
+      ],
+      "feedback": {
+        "pass": "The attribute returns 0, while the called method returns 3.",
+        "fail": "The minus sign does not add a bit to bit_length."
+      },
+      "explanation": "Three bits are needed for the modulus of 4. The imaginary part of the integer is zero."
+    },
+    "L14-E02": {
+      "title": "Documentation for the method",
+      "prompt": "Given amount = 9. Which command will show the documentation for bit_length?",
+      "examples": [
+        "Pass the method object as an argument to help."
+      ],
+      "hints": [
+        "You need to display the method's documentation.",
+        "Calling bit_length before this is unnecessary.",
+        "help accepts a reference to a method.",
+        "Look for help with a dot and without inner parentheses."
+      ],
+      "feedback": {
+        "pass": "help receives the method itself without executing it.",
+        "fail": "With parentheses after bit_length, the method runs first and help receives its numeric result."
+      },
+      "explanation": "Without parentheses, amount.bit_length is a bound method object, which help can document without executing. With parentheses, bit_length runs first and help receives the returned integer.",
+      "options": [
+        "help(amount.bit_length())",
+        "type(amount.bit_length())",
+        "help(amount.bit_length)",
+        "amount.bit_length()"
+      ]
+    },
+    "L14-E03": {
+      "title": "The required size of the integer",
+      "prompt": "Given an integer of type int. Write an expression that returns the number of bits in its absolute value.",
+      "examples": [
+        "For integer = -8, expect 4."
+      ],
+      "hints": [
+        "The operation is available directly on the number itself.",
+        "Access the method via a dot.",
+        "The name of the method bit_length.",
+        "integer.bit_length___"
+      ],
+      "feedback": {
+        "pass": "Call the method and get the number of bits.",
+        "fail": "Check that after the method name there are parentheses."
+      },
+      "explanation": "bit_length counts the bits of the absolute value, treating zero as a special case.",
+      "caseNames": [
+        "Negative number",
+        "Zero",
+        "Positive number"
+      ]
+    },
+    "L14-E04": {
+      "title": "Correct the size calculation",
+      "prompt": "Given n of type int. Fix the code so that bits contains the number of bits in the absolute value of n, and reserved is that number plus one reserved bit.",
+      "examples": [
+        "For n = 7, expect bits = 3, reserved = 4."
+      ],
+      "hints": [
+        "What type is the value in bits now?",
+        "A result of an operation is needed to perform the + operation.",
+        "Apply parentheses when calling the method.",
+        "bits = n.bit_length___"
+      ],
+      "feedback": {
+        "pass": "Now bits holds the numeric result of the method call, so addition works.",
+        "fail": "A reference to the method cannot be added to a number."
+      },
+      "explanation": "After the method call, bits holds an int. reserved is a separate computed value.",
+      "caseNames": [
+        "Short code",
+        "Zero code",
+        "With sign"
+      ]
+    },
+    "L14-E05": {
+      "title": "Denominator of the exact ratio",
+      "prompt": "Given x of type float. Write one expression that returns only the denominator of the exact ratio. In one operation call the required method, in another get the element from the resulting tuple.",
+      "examples": [
+        "For x = 0.125, expect 8."
+      ],
+      "hints": [
+        "The denominator is the second part of the ratio.",
+        "First get the pair, then select one element from it.",
+        "The as_integer_ratio() method returns a tuple, and indexing starts at zero.",
+        "x.as_integer_ratio()[…]"
+      ],
+      "feedback": {
+        "pass": "The second element of the pair is read after calling the method.",
+        "fail": "One integer is required. Check the position of the denominator."
+      },
+      "explanation": "The method returns a pair, from which index 1 retrieves the positive denominator.",
+      "caseNames": [
+        "Eighth part",
+        "Negative number",
+        "With zero fractional part"
+      ]
+    },
+    "L14-E06": {
+      "title": "Write the quotient as a fraction",
+      "prompt": "Write fraction_label(value). value is a finite float. Unpack its numerator and denominator and return a string in the format \"numerator/denominator\" without spaces.",
+      "examples": [
+        "fraction_label(0.125) → \"1/8\"."
+      ],
+      "hints": [
+        "First get the pair of integers.",
+        "Unpack it and convert both numbers to strings.",
+        "Insert the string \"/\" between the text parts.",
+        "numerator, denominator = value.___()\nreturn str(numerator) + \"/\" + str(___)"
+      ],
+      "feedback": {
+        "pass": "The result shows both parts of the exact ratio separated by one delimiter.",
+        "fail": "Check that you return a string, not print it or divide two numbers."
+      },
+      "explanation": "The method provides two numbers. Converting to str allows joining them with /. float(value) also supports the integer 0 as an argument with the same value.",
+      "caseNames": [
+        "Eighth part",
+        "Negative quotient",
+        "Zero"
+      ]
+    },
+    "L14-E07": {
+      "title": "Integer number label",
+      "prompt": "Create a function profile_int(number). Return a pair (imaginary part, number of bits in the absolute value) as a tuple. number is an integer.",
+      "examples": [
+        "profile_int(-9) → (0, 4)."
+      ],
+      "hints": [
+        "There are two independent elements.",
+        "The imaginary part is already accessible as an attribute.",
+        "The second result retrieves the method that needs to be called.",
+        "return number.imag, number.___()"
+      ],
+      "feedback": {
+        "pass": "The attribute and the method's result are returned as a tuple.",
+        "fail": "Add parentheses after bit_length. Parentheses are not needed for imag."
+      },
+      "explanation": "Accessing imag gives the value directly. bit_length() computes the total number of bits.",
+      "caseNames": [
+        "Negative number",
+        "Zero",
+        "One bit"
+      ]
+    },
+    "L14-E08": {
+      "title": "Log of lengths",
+      "prompt": "Write log_bits(entries, number) that appends the number of bits in the absolute value of number to the end of the list entries. Return the new length of this list. number is an integer.",
+      "examples": [
+        "For entries = [2], number = 7, the list becomes [2, 3], and the function returns 2."
+      ],
+      "hints": [
+        "Find the numeric result through number.",
+        "Add it to the list using a method.",
+        "Use the len() function to get the length after addition.",
+        "entries.append(number.___())\nreturn len(___)"
+      ],
+      "feedback": {
+        "pass": "Methods are applied to objects of the appropriate type, and the length accounts for the new entry.",
+        "fail": "Check on which object each method is called, and do not assign the result of append."
+      },
+      "explanation": "An internal call returns a number, append adds it to the list, and len reads the current length.",
+      "caseNames": [
+        "Appending to the log",
+        "First entry",
+        "Bits of zero"
+      ]
+    },
+    "L14-R01": {
+      "title": "Whole integer value in measurement",
+      "prompt": "Write is_whole(value) for a finite float. Use the pair from as_integer_ratio() and return True if the denominator is 1, otherwise False.",
+      "examples": [
+        "is_whole(-2.0) → True, is_whole(0.125) → False."
+      ],
+      "hints": [
+        "Pay attention to the denominator, not the sign.",
+        "Take the ratio of integers and get the second element.",
+        "Comparison with one returns a boolean.",
+        "numerator, denominator = value.___()\nreturn denominator == ___"
+      ],
+      "feedback": {
+        "pass": "The ratio distinguishes between integers and floating-point values.",
+        "fail": "Check the denominator. The numerator might be zero."
+      },
+      "explanation": "The method returns a simplified ratio. A denominator of 1 means an integer.",
+      "caseNames": [
+        "Negative integer",
+        "Fraction",
+        "Zero",
+        "Positive fractional part"
+      ]
+    },
+    "L14-R02": {
+      "title": "Number of places for the code",
+      "prompt": "Write fits(number, capacity) for an integer number and a non-negative integer capacity. Return True if the number of bits in the absolute value of number does not exceed capacity.",
+      "examples": [
+        "fits(-8, 3) → False, fits(-8, 4) → True."
+      ],
+      "hints": [
+        "Compare the required size with the available size.",
+        "bit_length returns the required bits.",
+        "Exact equality must pass.",
+        "return number.bit_length() ___ capacity"
+      ],
+      "feedback": {
+        "pass": "Boundary equality and the zero case are considered.",
+        "fail": "Use <= to allow exact equality."
+      },
+      "explanation": "The comparison is applied to the numeric result of the method and the available capacity.",
+      "caseNames": [
+        "Insufficient bits",
+        "Exactly the required amount",
+        "Zero bits",
+        "There is stock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "title": "Debugging and testing",
+  "summary": "You can limit the error scope, write a check before editing, and rerun tests until typical and edge cases align with the specification.",
+  "id": "L27",
+  "objectives": [
+    "Reproduce the error on specific input data and identify its type.",
+    "Check typical, edge, and error cases separately.",
+    "Use pure functions and assert statements for step-by-step verification of implementation."
+  ],
+  "reviewed": [
+    "Loops, return values, and accumulation of numbers.",
+    "Dictionary, nested data, and missing keys.",
+    "Handle user input and implement a menu loop starting at line L26."
+  ],
+  "notes": [
+    "A test is an input, a checked result, and a reason why the case is important.",
+    "The minimal example should leave the error visible without extra details.",
+    "Check the input structure's state after the function call, if the contract guarantees no mutation."
+  ],
+  "skills": [
+    "Reproduce errors and check edge-case behavior."
+  ],
+  "mentor": {
+    "purpose": "Fixing starts with reproducing: record the exact input and expected output. If Python raises an exception, the traceback shows the path from calls to the error location; the last line names the class and message. In the course result field, you can read the class and message directly. If the program returns a number but it's incorrect, compare states step by step.",
+    "syntax": "A syntax error occurs during code reading, an execution error when Python reaches a problematic operation, and a logical error when code runs but produces unexpected results. The assert expression checks truthiness; a false value raises an AssertionError. You can add a message after the comma. Assert is suitable for small tests; for typical user input and actions, explicit checks are needed.",
+    "choice": "A pure function depends only on arguments, returns a result, and does not modify external state or input data. Checking calculations is easier separately from input and print. To update a dictionary of simple counts without mutation, create a shallow copy using copy(), update the copy, and return it. If values are nested, a shallow copy still shares those objects.",
+    "trace": "In the sum function for [3, 4, 2], the correct state progression is: 0 → 3 → 7 → 9. If after the second number you see 4, write the smallest example [3, 4] and compare the updates: total = price overwrites the previous state, total += price adds the contribution. Also check [], a single entry, and a negative adjustment if the contract allows it.",
+    "repair": "Choose one small step, add a test, then move to the next. For KeyError, compare the actual key with the dictionary's keys and define behavior when a key is missing. For ZeroDivisionError, check the length before division on empty data. After the fix, re-run the case where the error originally occurred and the normal case that previously worked."
+  },
+  "examples": [
+    {
+      "title": "A key-error exception class",
+      "trace": [
+        "Calling quantity received a dictionary containing only Tea.",
+        "Access via [] queries the key Coffee.",
+        "In the last line of the full traceback, there would be KeyError: 'Coffee'."
+      ]
+    },
+    {
+      "title": "Checks for a function without modifying input",
+      "trace": [
+        "Tests separately cover zero entries, one entry, and multiple entries.",
+        "Each assert would stop the program after the first false condition."
+      ]
+    },
+    {
+      "title": "A logical error now visible",
+      "trace": [
+        "Working syntax gives 4 instead of 7.",
+        "A false check raises an AssertionError with a message."
+      ]
+    },
+    {
+      "title": "A new state version without mutation",
+      "trace": [
+        "copy creates a separate external dictionary.",
+        "Assignment only modifies result.",
+        "The presence of different values before and after serves as a test for the absence of unwanted mutation."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Traceback",
+      "types": "Diagnostic Python message with function calls and error location.",
+      "mutation": "Reading the message does not alter the data.",
+      "applies": "Syntax and execution errors; reproduction.",
+      "keywords": [
+        "Diagnosis",
+        "KeyError",
+        "error class",
+        "reproduction"
+      ],
+      "signatureText": "Last line → exception type and message"
+    },
+    {
+      "name": "assert",
+      "types": "False condition → AssertionError; true condition allows continuation.",
+      "mutation": "Can halt execution; a message appears on failure.",
+      "applies": "Learning tests and invariants.",
+      "nonexample": "For invalid input in the menu, use separate handling branches.",
+      "keywords": [
+        "boundary case",
+        "check",
+        "test"
+      ]
+    },
+    {
+      "name": "dict.copy",
+      "types": "Dictionary → shallow copy of the outer dictionary.",
+      "mutation": "Creates separate tables of keys and values. Nested values may be shared.",
+      "applies": "Dictionaries with counts, strings, and other values.",
+      "keywords": [
+        "pure function",
+        "copy",
+        "mutation"
+      ]
+    },
+    {
+      "name": "Check for empty data",
+      "types": "True condition for an empty collection.",
+      "mutation": "Allows completion of computation before reaching a dangerous operation.",
+      "applies": "Protection against division by zero, missing index, and max() on empty collections.",
+      "keywords": [
+        "empty case",
+        "boundary",
+        "protection"
+      ]
+    }
+  ],
+  "exercises": {
+    "L27-E01": {
+      "title": "State after unsuccessful accumulation",
+      "prompt": "Expected two lines of output:\ndef units(values):\n    total = 0\n    for value in values:\n        total = value\n    return total\nprint(units([3, 4, 2]))\nprint(units([]))",
+      "examples": [
+        "Track every assignment to total."
+      ],
+      "hints": [
+        "The right side of the assignment takes only the current number.",
+        "After three iterations, the last number is retained.",
+        "Input of [] leaves the initial value of 0.",
+        "First line is the last element. Second line is …"
+      ],
+      "feedback": {
+        "pass": "Assignment replaces the state, and an empty loop does not change the initial value.",
+        "fail": "Record the states after 3, 4, and 2 iterations separately. Simple assignment does not accumulate."
+      },
+      "explanation": "Assignment replaces the state, and an empty loop does not change the initial value."
+    },
+    "L27-E02": {
+      "title": "Formulate the assert condition",
+      "prompt": "There is a function cart_total(prices). Write only one boolean expression that can be placed after assert to check that an empty cart has a sum of zero.",
+      "examples": [
+        "A correct function must make this expression true."
+      ],
+      "hints": [
+        "The expression must involve a function call.",
+        "Build an empty argument and compare the result with zero.",
+        "The == operator checks for equality.",
+        "cart_total(…) == …"
+      ],
+      "feedback": {
+        "pass": "The test checks the observable result for an empty argument and is independent of the internal algorithm.",
+        "fail": "Check specifically for equality to zero. None also has a false truth value, but it is not the expected sum."
+      },
+      "explanation": "The test checks the observable result for an empty argument and is independent of the internal algorithm.",
+      "caseNames": [
+        "Condition with a valid basket",
+        "False non-zero total",
+        "False empty answer"
+      ]
+    },
+    "L27-E03": {
+      "title": "Restore accumulation with corrections",
+      "prompt": "Fix reconcile(adjustments) so it returns the sum of all numeric adjustments, including negative ones. If there are no adjustments, return 0.",
+      "examples": [
+        "[3, -2, 4] → 5."
+      ],
+      "hints": [
+        "Reproduce the case where the loop result differs from the last number.",
+        "Add a new adjustment to the previous state.",
+        "Shortened addition with preservation — +=.",
+        "for change in adjustments:\n    total … change"
+      ],
+      "feedback": {
+        "pass": "After each iteration, total contains the sum of all previously seen adjustments. This can be verified with a separate trace.",
+        "fail": "Negative adjustments should also be added, and an empty input simply returns the initial value."
+      },
+      "explanation": "After each iteration, total contains the sum of all previously seen adjustments. This can be verified with a separate trace.",
+      "caseNames": [
+        "Negative adjustment inside",
+        "Zero adjustments",
+        "Sum less than the last deposit"
+      ]
+    },
+    "L27-E04": {
+      "title": "Return a modified copy of the balances",
+      "prompt": "Write update_stock(stock, name, quantity). It returns a new dictionary with the specified quantity for name. The original dictionary of numeric quantities must remain unchanged. If quantity < 0, return None and keep the input unchanged. Adding a new key is allowed.",
+      "examples": [
+        "{'Tea': 2}, 'Tea', 5 → {'Tea': 5}; the initial Tea remains 2."
+      ],
+      "hints": [
+        "The input dictionary remains accessible during the test for comparison.",
+        "Check the boundary, then create a clean copy and modify it.",
+        "dict.copy() is sufficient here because the values are numbers.",
+        "result = stock.copy()\nresult[…] = …\nreturn …"
+      ],
+      "feedback": {
+        "pass": "An external copy isolates a new dictionary. A mutated argument does not affect the original call.",
+        "fail": "Check whether the assignment targets a copy, and whether zero is considered valid."
+      },
+      "explanation": "An external copy isolates a new dictionary. A mutated argument does not affect the original call.",
+      "caseNames": [
+        "Update of existing",
+        "New zero value",
+        "Incorrect count"
+      ]
+    },
+    "L27-E05": {
+      "title": "Three boundary cases for delivery cost tariff",
+      "prompt": "Use assert to verify three cases for the already provided delivery_cost(weight). Rules: for weight 0, cost is 0; for positive weight up to 2 inclusive, cost is 5; for weight greater than 2, cost is 9. Check exactly weights 0, 2, and 3. Test execution will substitute both correct and incorrect implementations.",
+      "examples": [
+        "Correct implementation passes all checks. Incorrect one at boundary 2 raises an AssertionError."
+      ],
+      "hints": [
+        "Each weight represents a different branch.",
+        "Match three expected costs with three function calls.",
+        "Use assert and == to check the returned value.",
+        "assert delivery_cost(0) == …\nassert delivery_cost(…) == …\nassert …"
+      ],
+      "feedback": {
+        "pass": "Each assert reveals a separate behavioral error; together they protect the boundary and adjacent branches.",
+        "fail": "If the correct version passes but one defect is missed, add a check for this specific weight."
+      },
+      "explanation": "Each assert reveals a separate behavioral error; together they protect the boundary and adjacent branches.",
+      "caseNames": [
+        "Correct function",
+        "Incorrect zero value",
+        "Missing equality for two",
+        "Incorrect delivery cost"
+      ]
+    },
+    "L27-E06": {
+      "title": "Zero instead of missing key",
+      "prompt": "Implement stock_level(records, name). The records dictionary contains known names and integer quantities. Return the quantity for name or 0 if the name is not present. Do not add a key to records.",
+      "examples": [
+        "{'Tea': 4}, 'Rice' → 0; records remains {'Tea': 4}."
+      ],
+      "hints": [
+        "Absence here has a defined result.",
+        "A read operation may have a default value.",
+        "dict.get uses the second argument for a missing key.",
+        "return records.get(…, …)"
+      ],
+      "feedback": {
+        "pass": "get returns a default value without creating a key or raising KeyError.",
+        "fail": "Check whether an unknown name raises KeyError and does not get added to the dictionary."
+      },
+      "explanation": "get returns a default value without creating a key or raising KeyError.",
+      "caseNames": [
+        "Missing key",
+        "Known key",
+        "Empty dictionary"
+      ]
+    },
+    "L27-E07": {
+      "title": "Average of accepted batches that were considered",
+      "prompt": "Write average_batch(records). Each record has a numeric field 'score' and a boolean field 'accepted'. Return the average only for accepted records. If no records are accepted, return None. A zero accepted score is a valid measurement.",
+      "examples": [
+        "Accepted 0 and 8, rejected 9 gives 4.0."
+      ],
+      "hints": [
+        "The existence of a record and its acceptance are separate conditions.",
+        "Build a list of scores from accepted records and verify it.",
+        "For the average, the same set of entries is used in both sum and len.",
+        "accepted = [… for … if …]\nif not accepted:\n    return …"
+      ],
+      "feedback": {
+        "pass": "Separate filtering ensures an exact denominator. Early return protects both empty scenarios.",
+        "fail": "The case with a rejected record checks the denominator; the case with zero checks the acceptance condition."
+      },
+      "explanation": "Separate filtering ensures an exact denominator. Early return protects both empty scenarios.",
+      "caseNames": [
+        "Zero valid measurement",
+        "All records rejected",
+        "Empty batch",
+        "Different denominator"
+      ]
+    },
+    "L27-E08": {
+      "title": "Sequence of creation and modification",
+      "prompt": "The program reported a KeyError for an unknown product. Order the actions to fix it, starting with fixing the error, and ending with a recheck.",
+      "examples": [
+        "First, reproduce the exact error, then run regression tests after fixing it."
+      ],
+      "hints": [
+        "The error message must come from a specific run.",
+        "Find the cause of the code change.",
+        "The first and last steps are runs.",
+        "Reproduce → … → fix → …"
+      ],
+      "feedback": {
+        "pass": "Reproduction reveals the observed cause; retesting verifies the exact crash and ensures normal behavior continues to work.",
+        "fail": "Do not modify the code until the desired behavior for missing keys is defined. Retesting happens after the fix."
+      },
+      "explanation": "Reproduction reveals the observed cause; retesting verifies the exact crash and ensures normal behavior continues to work.",
+      "options": [
+        "Rerun the same input and one ordinary example",
+        "Read the exception type and key on the last line of the traceback and trace them back to the lookup",
+        "Make the smallest fix that matches the expected behavior for a missing key",
+        "Save the specific input and reproduce the failure"
+      ]
+    },
+    "L27-R01": {
+      "title": "Calculation after shipment cancellation",
+      "prompt": "Write shipped_units(rows). Each row has 'units' with a non-negative integer and 'status', one of 'sent', 'waiting', 'cancelled'. Only sum 'sent'; other statuses and empty input contribute zero.",
+      "examples": [
+        "sent: 2, cancelled: 10, sent: 4 → 6."
+      ],
+      "hints": [
+        "Not all records affect the overall state.",
+        "Compare status before accumulation.",
+        "Initial sum of 0 handles empty input.",
+        "if row['status'] == …:\n    total += …"
+      ],
+      "feedback": {
+        "pass": "Rejected shipment is skipped. Accepted records are added without reinitializing the state.",
+        "fail": "Cancelled or deferred shipment does not contribute to the count and does not reset previously calculated units."
+      },
+      "explanation": "Rejected shipment is skipped. Accepted records are added without reinitializing the state.",
+      "caseNames": [
+        "Cancelled between two shipments",
+        "Only pending status",
+        "Mixed set with zero",
+        "Empty array"
+      ]
+    },
+    "L27-R02": {
+      "title": "Cases that expose incorrect splitting",
+      "prompt": "There is a function pack_count(items, size) that returns the number of full packs and remainder as a tuple. Write an assert for three calls: (7, 3), (6, 3), (0, 3). Automatic testing substitutes both correct and faulty implementations.",
+      "examples": [
+        "7 things in a package of 3 give (2, 1)."
+      ],
+      "hints": [
+        "Each case represents a separate boundary: remainder, exact division, zero.",
+        "List the expected value pairs for the code.",
+        "== compares both positions of the tuple.",
+        "assert pack_count(7, 3) == (…, …)\nassert …"
+      ],
+      "feedback": {
+        "pass": "Three small checks distinguish loss of remainder, error on exact boundary, and defect in the zero case.",
+        "fail": "Check both positions in each of the three cases. Exact division and zero both have zero remainder."
+      },
+      "explanation": "Three small checks distinguish loss of remainder, error on exact boundary, and defect in the zero case.",
+      "caseNames": [
+        "All boundaries are correct",
+        "Loss of non-zero remainder",
+        "Incorrect equal boundary",
+        "Incorrect zero case"
+      ]
+    }
+  },
+  "project": {
+    "title": "Mini-project: inventory tracking",
+    "length": "30–50 readable lines",
+    "prompt": "Build a console inventory tracker. The menu should allow adding items with a unique, non-empty name and a non-negative integer quantity, display all items, update the quantity of an existing item, calculate the total quantity, and exit. Choose and record command names. Separate the validation of quantity and the total calculation from the menu so they can be tested independently. Prepare input lines for each test and briefly indicate which error becomes visible due to them.",
+    "checks": [
+      "An empty list can be displayed, and the total quantity is 0.",
+      "After adding Tea: 3 and Rice: 4, the total is 7; after changing Tea to 0, the total becomes 4.",
+      "Negative quantity, text instead of a number, an unknown name during update, and re-adding an item do not alter the previous state.",
+      "An unknown command does not close the menu. The exit command ends the scenario.",
+      "Test one calculation or validation rule separately with three assert statements."
+    ]
+  }
+}

@@ -1,0 +1,812 @@
+{
+  "id": "L29",
+  "level": 11,
+  "title": "Інтеграція і перевірка",
+  "prerequisites": [
+    "L28"
+  ],
+  "introduced": [
+    "menu loop",
+    "function integration",
+    "validation",
+    "formatting",
+    "edge cases",
+    "refactoring"
+  ],
+  "reviewed": [
+    "Ввід, ValueError, break і continue",
+    "Граничні приклади та assert",
+    "Поділ задачі на окремі правила"
+  ],
+  "objectives": [
+    "Додати одну дію й перевірити її в цілому меню",
+    "Відокремити валідацію, обчислення і представлення",
+    "Змінити реалізацію зі збереженням виходу та межових випадків"
+  ],
+  "skills": [
+    {
+      "id": "L29-application",
+      "label": "Інтегрувати і перевіряти цикл меню та обчислення"
+    }
+  ],
+  "duration": 85,
+  "extension": true,
+  "mentor": {
+    "purpose": "Меню зв’язує введення, дані і дії користувача. Побудуй вертикально: спочатку тільки вихід, потім одна дія з наскрізним тестом, потім друга. Так за хибного результату видно, яка нова частина його спричинила.",
+    "syntax": "У циклі `while True` кожен оберт зчитує команду. `break` завершує цикл; `continue` повертає на початок. Перед зміною даних перетвори й перевір вхід. Винеси обчислення в окрему функцію, а форматування `'{:.2f}'.format(value)` залиш біля друку.",
+    "choice": "Перевірки різних рівнів: `assert` окремо для формули та сценарій stdin для послідовності дій. Наприклад, введи неправильне значення, потім команду показу: стан має лишитися попереднім. Рефакторинг — зміна будови коду зі збереженням перевіреної поведінки.",
+    "trace": "У сценарії add, 6, add, abc, show, quit перший add поповнює список, другий потрапляє у ValueError і не змінює його. show друкує 6, quit завершує цикл. Запиши цей сценарій як еталон до перенесення формули в окрему функцію.",
+    "repair": "Не очищай колекцію всередині циклу команд, якщо дані потрібні між командами. При поділі коду на функції перевір, що функція обчислення повертає дані, а не мовчки друкує їх або змінює стан."
+  },
+  "examples": [
+    {
+      "title": "Один робочий шлях і вихід",
+      "code": "readings = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    if command == 'add':\n        try:\n            reading = int(input())\n        except ValueError:\n            print('помилка')\n            continue\n        readings.append(reading)\n    elif command == 'show':\n        print(sum(readings))",
+      "expect": {
+        "stdout": "помилка\n6\n"
+      },
+      "trace": [
+        "Неправильне число не доходить до append.",
+        "Другий оберт add не руйнує перший запис і show друкує 6."
+      ],
+      "stdin": [
+        "add",
+        "6",
+        "add",
+        "abc",
+        "show",
+        "quit"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Командний цикл",
+      "signature": "while True: … break",
+      "types": "input() повертає str; break не повертає значення",
+      "mutation": "Стан змінюється лише у вибраних гілках",
+      "applies": "Послідовність команд з явним виходом",
+      "keywords": [
+        "меню",
+        "дія",
+        "вихід"
+      ],
+      "example": "while True:\n    if input() == 'quit':\n        break"
+    },
+    {
+      "name": "Форматування виходу",
+      "signature": "'{:.2f}'.format(value)",
+      "types": "Числове value перетворюється на рядок із двома десятковими знаками",
+      "mutation": "Не змінює число",
+      "applies": "Друк результату, звіт",
+      "keywords": [
+        "два знаки",
+        "формат",
+        "число"
+      ],
+      "example": "'{:.2f}'.format(3)  # '3.00'"
+    },
+    {
+      "name": "Інваріант",
+      "signature": "перевірка → зміна",
+      "types": "Умова, яка має лишатися істинною після кожної дії",
+      "mutation": "Зміна лише після валідації",
+      "applies": "Позитивні суми, незмінний стан після помилок",
+      "keywords": [
+        "інваріант",
+        "валідація",
+        "рефакторинг"
+      ],
+      "example": "if reading > 0:\n    readings.append(reading)"
+    }
+  ],
+  "notes": [
+    "Зберігай те саме повідомлення і формат після рефакторингу.",
+    "Для сценарію підготуй усі рядки stdin, разом з командою виходу.",
+    "Порожній, хибний і два послідовні успішні входи перевіряють різні властивості."
+  ],
+  "tasks": [
+    {
+      "id": "L29-E01",
+      "format": "prediction",
+      "title": "Де створити стан",
+      "prompt": "Передбач вивід з рядками stdin `4`, `6`, `quit`.\n\nvalues = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    values.append(int(command))\nprint(sum(values))",
+      "grade": {
+        "kind": "trace",
+        "answer": "10"
+      },
+      "hints": [
+        "Список існує перед циклом.",
+        "Простеж стан після кожної числової команди.",
+        "break не виконує наступний append.",
+        "Запиши значення, які опинились у списку, потім склади."
+      ],
+      "feedback": {
+        "pass": "Два оберти накопичили значення в одному списку.",
+        "fail": "Рядок quit не перетворюється на число."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E02",
+      "format": "recall",
+      "title": "Числове значення у звіті",
+      "prompt": "Напиши один вираз з `.format()`, який перетворює надане `mean` на рядок рівно з двома десятковими знаками і крапкою.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Ціле",
+            "expected": "6.00",
+            "setup": "mean = 6"
+          },
+          {
+            "name": "Дробове",
+            "expected": "3.14",
+            "setup": "mean = 3.14159"
+          },
+          {
+            "name": "Нуль",
+            "expected": "0.00",
+            "setup": "mean = 0"
+          }
+        ]
+      },
+      "hints": [
+        "Функції обчислення й виводу можуть працювати з різними типами.",
+        "У розмітці рядка задай точність 2.",
+        "Формат f означає фіксовану кількість знаків після крапки.",
+        "'{:…}'.format(mean)"
+      ],
+      "feedback": {
+        "pass": "Формат рядка однаковий і для цілих, і для дробових входів.",
+        "fail": "round лишає число і не гарантує завершальні нулі."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-display",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E03",
+      "format": "code",
+      "title": "Консольний журнал спостережень",
+      "prompt": "Напиши програму з порожнього редактора. `add` читає наступний рядок і додає додатне ціле; некоректне число друкує `помилка` без зміни. `show` друкує суму цілим числом. `quit` завершує. Невідома команда друкує `невідомо`. Підказок у input() не друкуй.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Порожньо і вихід",
+            "stdin": [
+              "show",
+              "quit"
+            ],
+            "stdout": "0\n"
+          },
+          {
+            "name": "Помилки й накопичення",
+            "stdin": [
+              "add",
+              "5",
+              "add",
+              "abc",
+              "add",
+              "-3",
+              "add",
+              "4",
+              "show",
+              "x",
+              "quit"
+            ],
+            "stdout": "помилка\nпомилка\n9\nневідомо\n"
+          },
+          {
+            "name": "Вихід ігнорує решту",
+            "stdin": [
+              "quit",
+              "show"
+            ],
+            "stdout": ""
+          }
+        ]
+      },
+      "hints": [
+        "Чотири відповіді на команди, один спільний стан.",
+        "Перевір і синтаксис числа, і допустимість перед додаванням.",
+        "except ValueError працює для int(input()); continue пропускає append.",
+        "values = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    …"
+      ],
+      "feedback": {
+        "pass": "Обидві помилки залишають попередні значення на місці.",
+        "fail": "Після нечислового значення наступний рядок має знову читатися як команда."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-cli",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E04",
+      "format": "code",
+      "title": "Відібраний підсумок без друку",
+      "prompt": "Створи `above_average(values, limit)` для списку чисел: відбери всі значення, що не менші за limit, і поверни їх середнє. Якщо жодного — поверни None.",
+      "grade": {
+        "kind": "function",
+        "entry": "above_average",
+        "cases": [
+          {
+            "name": "На порозі",
+            "expected": 4,
+            "args": [
+              [
+                1,
+                3,
+                5
+              ],
+              3
+            ]
+          },
+          {
+            "name": "Немає збігу",
+            "expected": null,
+            "args": [
+              [
+                1,
+                2
+              ],
+              3
+            ]
+          },
+          {
+            "name": "Порожній",
+            "expected": null,
+            "args": [
+              [],
+              0
+            ]
+          },
+          {
+            "name": "Дробовий підсумок",
+            "expected": 4.5,
+            "args": [
+              [
+                1,
+                3,
+                6
+              ],
+              3
+            ]
+          }
+        ],
+        "tolerance": 1e-08
+      },
+      "hints": [
+        "Відбір має бути завершений до обчислення середнього.",
+        "Порожню групу поверни окремо.",
+        "Застосуй len до відібраних, а не до всіх.",
+        "selected = …\nif not selected:\n    return None\nreturn … / …"
+      ],
+      "feedback": {
+        "pass": "Середнє не враховує невибрані значення і не ділить на нуль.",
+        "fail": "Середнє зміститься, якщо дільник включає відкинуті записи."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e4",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E05",
+      "format": "code",
+      "title": "Формат для двох підсумків",
+      "prompt": "Напиши `show_pair(left, right)`. Друкуй `X | Y` в одному рядку, де X і Y мають два десяткові знаки, і повертай None. Перевірка додає звичайний перенос рядка в очікування.",
+      "grade": {
+        "kind": "function",
+        "entry": "show_pair",
+        "cases": [
+          {
+            "name": "Змішані",
+            "expected": null,
+            "args": [
+              0,
+              2.5
+            ],
+            "stdout": "0.00 | 2.50\n"
+          },
+          {
+            "name": "Від’ємні",
+            "expected": null,
+            "args": [
+              -1.25,
+              1
+            ],
+            "stdout": "-1.25 | 1.00\n"
+          },
+          {
+            "name": "Округлення",
+            "expected": null,
+            "args": [
+              3.14159,
+              0.08
+            ],
+            "stdout": "3.14 | 0.08\n"
+          }
+        ]
+      },
+      "hints": [
+        "Кожне число має власний заповнювач.",
+        "Шаблон зберігає роздільник і пробіли.",
+        "Перший аргумент format піде в перші дужки.",
+        "print('{:…} | {:…}'.format(…, …))"
+      ],
+      "feedback": {
+        "pass": "Представлення зберігає точність і не повертає стороннього значення.",
+        "fail": "Перевір однакову точність полів і пробіли біля вертикальної риски."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e5",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E06",
+      "format": "code",
+      "title": "Полагодь валідацію без часткових змін",
+      "prompt": "Виправ `accept(values, raw)`. Якщо raw перетворюється в int > 0, додай число й поверни True. Для решти поверни False й залиш список без змін.",
+      "grade": {
+        "kind": "function",
+        "entry": "accept",
+        "cases": [
+          {
+            "name": "Вдала зміна",
+            "expected": true,
+            "args": [
+              [
+                3
+              ],
+              "8"
+            ],
+            "state": {
+              "$args": [
+                [
+                  3,
+                  8
+                ],
+                "8"
+              ]
+            }
+          },
+          {
+            "name": "Від’ємне",
+            "expected": false,
+            "args": [
+              [
+                3
+              ],
+              "-1"
+            ],
+            "state": {
+              "$args": [
+                [
+                  3
+                ],
+                "-1"
+              ]
+            }
+          },
+          {
+            "name": "Текст",
+            "expected": false,
+            "args": [
+              [],
+              "no"
+            ],
+            "state": {
+              "$args": [
+                [],
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "Нуль",
+            "expected": false,
+            "args": [
+              [
+                5
+              ],
+              "0"
+            ],
+            "state": {
+              "$args": [
+                [
+                  5
+                ],
+                "0"
+              ]
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Додавання стоїть раніше за перевірку.",
+        "Спочатку розбери число, потім перевір знак.",
+        "append має бути на єдиному успішному шляху.",
+        "try:\n    value = int(raw)\nexcept ValueError:\n    return False\nif …:\n    return False\n…"
+      ],
+      "feedback": {
+        "pass": "Невдала команда не змінює об’єкт, який бачить викликач.",
+        "fail": "Спосіб з додаванням наперед залишає сторонні значення у списку."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e6",
+      "starter": "def accept(values, raw):\n    value = int(raw)\n    values.append(value)\n    return value > 0",
+      "examples": []
+    },
+    {
+      "id": "L29-E07",
+      "format": "code",
+      "title": "Групування для перегляду",
+      "prompt": "Створи `summary(entries)`. Список записів має поля `team`, `points`. Поверни словник {команда: сума}, включно з командами, що мають нуль. Вхід лишається незмінним.",
+      "grade": {
+        "kind": "function",
+        "entry": "summary",
+        "cases": [
+          {
+            "name": "Кілька записів",
+            "expected": {
+              "A": 0,
+              "B": 7
+            },
+            "args": [
+              [
+                {
+                  "team": "B",
+                  "points": 2
+                },
+                {
+                  "team": "A",
+                  "points": 0
+                },
+                {
+                  "team": "B",
+                  "points": 5
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Порожній",
+            "expected": {},
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "Знак",
+            "expected": {
+              "C": 2
+            },
+            "args": [
+              [
+                {
+                  "team": "C",
+                  "points": 5
+                },
+                {
+                  "team": "C",
+                  "points": -3
+                }
+              ]
+            ],
+            "state": {
+              "$args": [
+                [
+                  {
+                    "team": "C",
+                    "points": 5
+                  },
+                  {
+                    "team": "C",
+                    "points": -3
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Для нового ключа потрібна початкова сума.",
+        "Для повторного ключа додавай, не перезаписуй.",
+        "Результат — новий словник, вхід тільки читається.",
+        "if key not in totals:\n    totals[key] = …\ntotals[key] += …"
+      ],
+      "feedback": {
+        "pass": "Функцію можна напряму тестувати і викликати з меню.",
+        "fail": "Нуль для команди має залишитися ключем, навіть якщо він хибний як умова."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e7",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-E08",
+      "format": "code",
+      "title": "Виділи обчислення з подвійного виводу",
+      "prompt": "Створи `percent(done, target)` і `display(done, target)`. percent повертає `done / target * 100` або None, якщо target=0. display використовує percent, повертає `'немає'` для target=0, інакше рядок з одним десятковим знаком та `%`. Обидві функції перевіряються окремо. Для коду з власними прикладами використай кнопку запуску.",
+      "grade": {
+        "kind": "function",
+        "entry": "display",
+        "cases": [
+          {
+            "name": "Підсумковий рядок",
+            "args": [
+              1,
+              4
+            ],
+            "expected": "25.0%"
+          },
+          {
+            "name": "Порожня ціль",
+            "args": [
+              4,
+              0
+            ],
+            "expected": "немає"
+          },
+          {
+            "name": "Нуль досягнень",
+            "args": [
+              0,
+              9
+            ],
+            "expected": "0.0%"
+          },
+          {
+            "name": "Проміжний числовий результат",
+            "entry": "percent",
+            "args": [
+              1,
+              4
+            ],
+            "expected": 25
+          },
+          {
+            "name": "Проміжне значення None",
+            "entry": "percent",
+            "args": [
+              4,
+              0
+            ],
+            "expected": null
+          }
+        ]
+      },
+      "hints": [
+        "Обчислення і представлення повертають різні типи.",
+        "Перевір нуль до ділення; відформатуй лише число.",
+        "Тут `value is None` перевіряє саме None. Не використовуй `not value`, бо 0.0 є числом.",
+        "value = percent(done, target)\nif value is None:\n    return …\nreturn '{:…}%'.format(value)"
+      ],
+      "feedback": {
+        "pass": "Нуль відсотків відрізняється від відсутності цілі.",
+        "fail": "Порожній результат і 0.0% повинні мати різне представлення."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L29-R01",
+      "format": "recall",
+      "title": "Один рядок для часу",
+      "prompt": "Запиши вираз `.format()` для наданих `hours` і `minutes`: поверни `HH:MM` з двома цифрами в кожному цілому полі (приклад `02:07`).",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Короткі числа",
+            "expected": "02:07",
+            "setup": "hours=2\nminutes=7"
+          },
+          {
+            "name": "Двозначна година",
+            "expected": "11:03",
+            "setup": "hours=11\nminutes=3"
+          },
+          {
+            "name": "Північ",
+            "expected": "00:00",
+            "setup": "hours=0\nminutes=0"
+          }
+        ]
+      },
+      "hints": [
+        "Тепер початкові нулі потрібні цілим числам.",
+        "Для кожного поля задай ширину 2 з доповненням нулем.",
+        "Специфікація 02d означає ціле число з мінімальною шириною 2.",
+        "'{:…}:{:…}'.format(hours, minutes)"
+      ],
+      "feedback": {
+        "pass": "Формат додає нулі, зберігаючи значення й порядок.",
+        "fail": "Формат .2f створює дробову частину, а тут потрібні цілі поля."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-display",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L29-R02",
+      "format": "code",
+      "title": "Реєстрація відвідувачів",
+      "prompt": "Напиши меню: `enter` читає ім’я і додає його, якщо рядок непорожній; порожній друкує `порожньо`. `undo` видаляє останнє ім’я або друкує `порожньо`, якщо записів нема. `count` друкує кількість, `quit` завершує, усе інше — `невідомо`. Не друкуй підказок input.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Скасування і повтор",
+            "stdin": [
+              "undo",
+              "enter",
+              "Оля",
+              "enter",
+              "",
+              "count",
+              "undo",
+              "count",
+              "quit"
+            ],
+            "stdout": "порожньо\nпорожньо\n1\n0\n"
+          },
+          {
+            "name": "Невідома команда",
+            "stdin": [
+              "other",
+              "enter",
+              "Рома",
+              "enter",
+              "Рома",
+              "count",
+              "quit"
+            ],
+            "stdout": "невідомо\n2\n"
+          }
+        ]
+      },
+      "hints": [
+        "В undo спочатку дізнайся, чи є що видалити.",
+        "enter має споживати рівно ще один рядок.",
+        "pop() без аргументів видаляє останній елемент.",
+        "elif command == 'undo':\n    if names:\n        …\n    else:\n        …"
+      ],
+      "feedback": {
+        "pass": "Скасування враховує порожній стан і оновлює кількість.",
+        "fail": "Порожнє ім’я та undo порожнього списку мають окремо не змінювати дані."
+      },
+      "prerequisites": [
+        "L28"
+      ],
+      "skills": [
+        "L29-application"
+      ],
+      "family": "L29-cli",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L29-E02",
+    "L29-E03",
+    "L29-E04",
+    "L29-E06",
+    "L29-E08"
+  ],
+  "summary": "Нарощуй CLI перевіреними діями. Спочатку формула і межі, далі сценарій зі справжнім порядком команд, останнім — рефакторинг.",
+  "solutions": {
+    "L29-E01": {
+      "answer": "10",
+      "explanation": "Два оберти накопичили значення в одному списку."
+    },
+    "L29-E02": {
+      "answer": "'{:.2f}'.format(mean)",
+      "explanation": "Формат рядка однаковий і для цілих, і для дробових входів."
+    },
+    "L29-E03": {
+      "answer": "values = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    elif command == 'add':\n        try:\n            value = int(input())\n        except ValueError:\n            print('помилка')\n            continue\n        if value <= 0:\n            print('помилка')\n            continue\n        values.append(value)\n    elif command == 'show':\n        print(sum(values))\n    else:\n        print('невідомо')",
+      "explanation": "Обидві помилки залишають попередні значення на місці."
+    },
+    "L29-E04": {
+      "answer": "def above_average(values, limit):\n    selected = [value for value in values if value >= limit]\n    if not selected:\n        return None\n    return sum(selected) / len(selected)",
+      "explanation": "Середнє не враховує невибрані значення і не ділить на нуль."
+    },
+    "L29-E05": {
+      "answer": "def show_pair(left, right):\n    print('{:.2f} | {:.2f}'.format(left, right))",
+      "explanation": "Представлення зберігає точність і не повертає стороннього значення."
+    },
+    "L29-E06": {
+      "answer": "def accept(values, raw):\n    try:\n        value = int(raw)\n    except ValueError:\n        return False\n    if value <= 0:\n        return False\n    values.append(value)\n    return True",
+      "explanation": "Невдала команда не змінює об’єкт, який бачить викликач."
+    },
+    "L29-E07": {
+      "answer": "def summary(entries):\n    totals = {}\n    for row in entries:\n        key = row['team']\n        if key not in totals:\n            totals[key] = 0\n        totals[key] += row['points']\n    return totals",
+      "explanation": "Функцію можна напряму тестувати і викликати з меню."
+    },
+    "L29-E08": {
+      "answer": "def percent(done, target):\n    if target == 0:\n        return None\n    return done / target * 100\n\ndef display(done, target):\n    value = percent(done, target)\n    if value is None:\n        return 'немає'\n    return '{:.1f}%'.format(value)",
+      "explanation": "Нуль відсотків відрізняється від відсутності цілі."
+    },
+    "L29-R01": {
+      "answer": "'{:02d}:{:02d}'.format(hours, minutes)",
+      "explanation": "Формат додає нулі, зберігаючи значення й порядок."
+    },
+    "L29-R02": {
+      "answer": "names = []\nwhile True:\n    command = input()\n    if command == 'quit':\n        break\n    elif command == 'enter':\n        name = input()\n        if name:\n            names.append(name)\n        else:\n            print('порожньо')\n    elif command == 'undo':\n        if names:\n            names.pop()\n        else:\n            print('порожньо')\n    elif command == 'count':\n        print(len(names))\n    else:\n        print('невідомо')",
+      "explanation": "Скасування враховує порожній стан і оновлює кількість."
+    }
+  },
+  "project": {
+    "title": "Репетиція · черга звернень",
+    "length": "40–70 рядків",
+    "prompt": "Створи консольну чергу звернень до майстерні. Команди додають звернення з короткою назвою та пріоритетом від 1 до 3, показують усі або тільки термінові, закривають найстаріше звернення і будують підсумок за пріоритетами. Окремо перевір порожні результати, неправильний пріоритет і незнайому команду. У вхідних даних підготуй також команду виходу.",
+    "checks": [
+      "Додавання і підсумок працюють для двох різних пріоритетів.",
+      "Некоректний пріоритет нічого не додає.",
+      "Закриття видаляє найстаріший запис і безпечне для порожньої черги.",
+      "Вибір термінових зберігає порядок, вихід завершує цикл."
+    ]
+  }
+}

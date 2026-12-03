@@ -1,0 +1,139 @@
+.cm-editor.pm-editor,
+.pm-python-code {
+  --pm-code-font: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+  --pm-code-text: #d4d4d4;
+  --pm-code-variable: #9cdcfe;
+  --pm-code-function: #dcdcaa;
+  color: var(--pm-code-text);
+  font-family: var(--pm-code-font);
+}
+
+.cm-editor.pm-editor {
+  background: #1e1e1e;
+  color-scheme: dark;
+  font-size: var(--pm-editor-font-size, 15px);
+}
+
+.pm-editor.cm-focused {
+  outline: 2px solid #719cf1;
+  outline-offset: -2px;
+}
+
+.pm-editor .cm-content {
+  caret-color: #dadddf;
+  padding: 12px 0;
+}
+
+.pm-editor .cm-scroller {
+  font-family: var(--pm-code-font);
+  line-height: 1.62;
+  min-height: var(--pm-editor-min-height, auto);
+  max-height: var(--pm-editor-max-height, 28rem);
+  overflow: auto;
+  scrollbar-color: #474c55 #1e1e1e;
+}
+
+.pm-editor .cm-line {
+  padding: 0 8px 0 10px;
+}
+
+.pm-editor .cm-gutters {
+  background: #1e1e1e;
+  color: #929398;
+  border-right: 1px solid #33363d;
+}
+
+.pm-editor .cm-lineNumbers .cm-gutterElement {
+  padding-right: 4px;
+}
+
+.pm-editor .cm-foldGutter {
+  color: #aeb6c2;
+  font-size: .94em;
+}
+
+.pm-editor .cm-foldPlaceholder {
+  background: #262a34;
+  border-color: #444b58;
+  color: #bcc5d3;
+}
+
+.pm-editor .cm-activeLine,
+.pm-editor .cm-activeLineGutter {
+  background: #262626;
+}
+
+.pm-editor .cm-activeLineGutter {
+  color: #e4e6eb;
+}
+
+.pm-editor .cm-cursor,
+.pm-editor .cm-dropCursor {
+  border-left-color: #e4e6eb;
+}
+
+.pm-editor.cm-focused .cm-selectionBackground,
+.pm-editor .cm-selectionBackground,
+.pm-editor .cm-content ::selection {
+  background: #264f78;
+}
+
+.pm-editor .cm-matchingBracket {
+  background: #3a454e;
+  outline: 1px solid #697581;
+}
+
+.pm-editor .cm-nonmatchingBracket {
+  background: #542e31;
+  color: #ffaaa6;
+}
+
+.pm-editor .cm-line.pm-error-line {
+  background: #40262a;
+  box-shadow: inset 2px 0 #e58183;
+}
+
+.pm-indent-0 { --pm-indent-tint: #7f99e4; }
+.pm-indent-1 { --pm-indent-tint: #62ad8e; }
+.pm-indent-2 { --pm-indent-tint: #c4a35f; }
+.pm-indent-3 { --pm-indent-tint: #b38abd; }
+
+.pm-editor :is(.pm-indent-0, .pm-indent-1, .pm-indent-2, .pm-indent-3) {
+  background-color: color-mix(in srgb, var(--pm-indent-tint) 7%, transparent);
+  box-shadow: inset 1px 0 color-mix(in srgb, var(--pm-indent-tint) 35%, transparent);
+}
+
+.pm-editor .pm-indent-active {
+  background-color: color-mix(in srgb, var(--pm-indent-tint) 15%, transparent);
+  box-shadow: inset 1px 0 color-mix(in srgb, var(--pm-indent-tint) 73%, transparent);
+}
+
+.pm-python-keyword { color: #569cd6; }
+.pm-python-control { color: #c586c0; }
+.pm-python-variable { color: var(--pm-code-variable); }
+.pm-python-attribute { color: #b0d8e8; }
+.pm-python-parameter, .pm-python-parameter .pm-python-variable { color: #b6d7ff; }
+.pm-python-function, .pm-python-definition { color: var(--pm-code-function); }
+.pm-python-method { color: #c6d3a0; }
+.pm-python-definition { font-weight: 600; }
+.pm-python-class, .pm-python-builtin, .pm-python-builtin .pm-python-function { color: #4ec9b0; }
+.pm-python-string { color: #ce9178; }
+.pm-python-escape { color: #d7ba7d; }
+.pm-python-number { color: #b5cea8; }
+.pm-python-boolean { color: #569cd6; }
+.pm-python-none { color: #7ca6e7; }
+.pm-python-operator { color: var(--pm-code-text); }
+.pm-python-punctuation { color: #b5b5b5; }
+.pm-python-comment { color: #6a9955; }
+.pm-python-invalid { color: #ffaaa6; }
+
+.pm-python-comment-alert, .pm-python-comment-alert .pm-python-comment { color: #f08f8c; }
+.pm-python-comment-question, .pm-python-comment-question .pm-python-comment { color: #82b1f0; }
+.pm-python-comment-todo, .pm-python-comment-todo .pm-python-comment { color: #e8ac76; }
+.pm-python-comment-important, .pm-python-comment-important .pm-python-comment { color: #9ccc81; }
+
+.pm-bracket-0 { color: #e7bf57; }
+.pm-bracket-1 { color: #cf8acc; }
+.pm-bracket-2 { color: #78aef6; }
+.pm-bracket-active { background-color: #3d434c; }
+.pm-bracket-invalid { color: #ff9696; }

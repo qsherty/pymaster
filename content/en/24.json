@@ -1,0 +1,377 @@
+{
+  "title": "NumPy and Operators",
+  "summary": "Now you can explain the difference between a regular collection and a numeric array, select elements by index or mask, and return native Python data.",
+  "id": "L24",
+  "objectives": [
+    "Predict what the + operator does with lists and arrays.",
+    "Read the array shape, access elements by two indices, and group values using a boolean mask.",
+    "Convert a list to an array, compute the mean, and return regular Python data."
+  ],
+  "reviewed": [
+    "Import with an alias, use type(), dir(), and help() from L23.",
+    "Zero-based indexing, lists of lists, and indexing.",
+    "Comparison and boolean result from L07."
+  ],
+  "notes": [
+    "shape is accessed without parentheses; tolist() and np.mean(...) require a function call.",
+    "Numeric mask comparisons produce as many results as there were positions compared.",
+    "Empty data — a special solution for the author, not a random computation result."
+  ],
+  "skills": [
+    "Operations and indexing in NumPy arrays"
+  ],
+  "mentor": {
+    "purpose": "When there is a one-dimensional array and you need to shift each number equally or select all values above a threshold, a NumPy array expresses the data operation in a single expression. Here we use one-dimensional measurements and rectangular tables. NumPy is imported under the common alias np.",
+    "syntax": "np.array(values) creates an ndarray. np.asarray(values) also returns an ndarray and can reuse a compatible array it receives. shape is an attribute that holds a tuple. For two rows and three columns, shape is (2, 3). matrix[row, column] reads one element. Both indices start at zero. The tolist() method converts an array to ordinary Python lists.",
+    "choice": "The behavior of an operator depends on the types of its operands. Lists [1, 2] + [3, 4] concatenate into a four-element list. Two one-dimensional arrays of the same length are added element-wise. The expression array + 3 adds a number to each element. This type-dependent behavior is called operator overloading. For a simple summary of regular lists, use sum(values) / len(values) if the list is not empty.",
+    "trace": "For readings = np.array([13, 18, 9]), the expression readings >= 13 produces the array [True, True, False]. Substitute this mask into readings[mask], and the array collects two values at the True positions: [13, 18]. np.mean(readings) computes the average of all values and returns a scalar number. type, dir, and help help you understand the methods and shape of the new object.",
+    "repair": "The Python expression python_rows[1, 0] on a regular list of lists raises a TypeError: list expects a single index. Use python_rows[1][0] or convert the table to an ndarray. In the if mask, an array with multiple elements has ambiguous truth value, so pass the mask to indexing. Before computing the mean, define what to return for empty input dimensions."
+  },
+  "examples": [
+    {
+      "title": "The operator reads the data type",
+      "trace": [
+        "Lists are concatenated while preserving order.",
+        "Arrays of equal length add corresponding positions.",
+        "The number 3 operates on each position of the left array."
+      ]
+    },
+    {
+      "title": "Row axis and column axis",
+      "trace": [
+        "The first dimension equals the number of rows, the second equals the number of columns.",
+        "matrix[1, 0] reads the first column of the second row.",
+        "The type confirms that the data is an ndarray object."
+      ]
+    },
+    {
+      "title": "Masked selection",
+      "trace": [
+        "There is a separate comparison result for each observation.",
+        "The mask preserves correspondence to original positions.",
+        "The mean 40 / 3 is calculated across all three observations."
+      ]
+    },
+    {
+      "title": "A list expects a single index at a time",
+      "trace": [
+        "A row with two indices passes a tuple (1, 0) to the list.",
+        "A list accepts a single index or a slice. Here, rows[1][0] is sufficient."
+      ]
+    },
+    {
+      "title": "Agree in advance on an empty result",
+      "trace": [
+        "First, check if the list is empty.",
+        "For two numbers, the mean is 7.0.",
+        "For missing dimensions, the call stops with None defined."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "np.array",
+      "types": "A sequence of values or data items → ndarray.",
+      "mutation": "Creates an array; does not modify the original list.",
+      "applies": "NumPy; nested lists for a rectangular table structure.",
+      "keywords": [
+        "array",
+        "conversion"
+      ]
+    },
+    {
+      "name": "np.asarray",
+      "types": "Array-like values → ndarray.",
+      "mutation": "For compatible ndarrays, the same object can be used.",
+      "applies": "NumPy; sequences and existing arrays.",
+      "keywords": [
+        "conversion",
+        "array"
+      ]
+    },
+    {
+      "name": "ndarray.shape",
+      "types": "Attribute → tuple[int, ...] of axis dimensions.",
+      "mutation": "Reads the shape.",
+      "applies": "NumPy arrays. One-dimensional shape is also a tuple.",
+      "nonexample": "array.shape() tries to call the tuple of dimensions as a function.",
+      "keywords": [
+        "shape",
+        "dimensions",
+        "rows",
+        "columns"
+      ]
+    },
+    {
+      "name": "np.mean",
+      "types": "Numeric data → numeric scalar; without axis, averages all elements.",
+      "mutation": "Reads data.",
+      "applies": "Numeric arrays and array-like values.",
+      "nonexample": "For an empty list, define a default result first.",
+      "keywords": [
+        "mean",
+        "aggregation"
+      ]
+    },
+    {
+      "name": "ndarray.tolist",
+      "types": "Array → nested lists and scalars; for an array with no axes returns a scalar.",
+      "mutation": "Creates standard Python data.",
+      "applies": "Arrays of any dimension.",
+      "keywords": [
+        "list",
+        "return format"
+      ]
+    },
+    {
+      "name": "Indexing ndarray",
+      "types": "Two indices → table element; boolean mask → selected array.",
+      "mutation": "Reading does not modify the array.",
+      "applies": "2D arrays and 1D arrays with compatible mask.",
+      "keywords": [
+        "position",
+        "index",
+        "boolean mask",
+        "selection"
+      ]
+    },
+    {
+      "name": "Vector arithmetic",
+      "types": "Data of compatible shape → ndarray with element-wise results.",
+      "mutation": "Expressions without assignment to array produce results separately.",
+      "applies": "Pairs of compatible arrays, as well as array and scalar.",
+      "keywords": [
+        "add element-wise",
+        "multiply all"
+      ]
+    }
+  ],
+  "exercises": {
+    "L24-E01": {
+      "title": "What the mask determines",
+      "prompt": "Write two lines of result:\nimport numpy as np\nscores = np.asarray([12, 8, 15])\nmask = scores >= 12\nprint(mask.tolist())\nprint(scores[mask].tolist())",
+      "examples": [
+        "First line — list of booleans, second — list of numbers."
+      ],
+      "hints": [
+        "The >= sign includes boundary values.",
+        "Compare each score with 12 and preserve the order.",
+        "The mask returns True at the first and last score positions.",
+        "[True, …, …]\n[12, …]"
+      ],
+      "feedback": {
+        "pass": "The first score is selected due to >=, the second does not pass, the last one does.",
+        "fail": "Check the boundary of 12 and the order of boolean values."
+      },
+      "explanation": "The first score is selected due to >=, the second does not pass, the last one does."
+    },
+    "L24-E02": {
+      "title": "Remember the 2D index",
+      "prompt": "There is a 2D ndarray grid and integer row and col. Write one expression that reads a cell using the pair of indices in square brackets.",
+      "examples": [
+        "In [[3, 7], [11, 13]], at row=1 and col=0, the value is 11."
+      ],
+      "hints": [
+        "Indices start from zero.",
+        "Find the row before the column.",
+        "For a ndarray, a pair with a comma can be a single index.",
+        "grid[…, …]"
+      ],
+      "feedback": {
+        "pass": "NumPy interprets a pair of indices as an address along the row and column axes.",
+        "fail": "Check the order of row, col and use single square brackets."
+      },
+      "explanation": "NumPy interprets a pair of indices as an address along the row and column axes.",
+      "caseNames": [
+        "Second row",
+        "Third column"
+      ]
+    },
+    "L24-E03": {
+      "title": "Fix the table type",
+      "prompt": "Fix the program that reads the row, col position. The variable 'rows' contains a rectangular Python list of lists. Convert it to a NumPy array and print the number at two coordinates.",
+      "examples": [
+        "For [[9, 5], [8, 4]], at row=0 and col=1, the expected value is 5."
+      ],
+      "hints": [
+        "The print call is already present after indexing.",
+        "Change the type of the object receiving the coordinate pair.",
+        "np.asarray creates a NumPy array from a nested list.",
+        "grid = np.asarray(…)\nprint(grid[…, …])"
+      ],
+      "feedback": {
+        "pass": "After conversion to a NumPy array, the pair of coordinates selects a cell while preserving the rectangular table format.",
+        "fail": "A TypeError may indicate that two coordinates are still being passed directly to a list."
+      },
+      "explanation": "After converting NumPy, the function understands a pair of coordinates, and the data remains in the same rectangular table format.",
+      "caseNames": [
+        "Right side of the first row",
+        "Last position"
+      ]
+    },
+    "L24-E04": {
+      "title": "Shift temperature readings across the entire series",
+      "prompt": "Write adjust_readings(values, offset). The function takes a list of numbers and adds offset to each value using a NumPy array operation; it returns a regular Python list. An empty list is represented as [].",
+      "examples": [
+        "[10, 12] with an offset of -2 gives [8, 10]."
+      ],
+      "hints": [
+        "One offset applies to all positions.",
+        "Transform the values, perform the addition, and return a regular Python list.",
+        "Add a number to the ndarray and call tolist() on the new array.",
+        "return (np.asarray(…) + …).tolist()"
+      ],
+      "feedback": {
+        "pass": "The array adds the scalar element-wise, and tolist() returns the data in regular Python form.",
+        "fail": "Check whether the result is a list and whether the offset has been applied to each element."
+      },
+      "explanation": "The array adds the scalar element-wise, and tolist() returns the data in regular Python form.",
+      "caseNames": [
+        "Negative offset",
+        "Fractional offset",
+        "Empty row"
+      ]
+    },
+    "L24-E05": {
+      "title": "Summary of measurement series",
+      "prompt": "Create stats(values) for a brief report. For a non-empty list of numbers, return [minimum, maximum, mean]; compute the mean using NumPy. For an empty series, return None. After verification, explain how to compute the same mean using standard Python methods.",
+      "examples": [
+        "[3, 12, 6] returns [3, 12, 7.0].",
+        "Missing measurements return None."
+      ],
+      "hints": [
+        "Immediately define the result for an empty dataset.",
+        "Split the calculation into minimum, maximum, and average.",
+        "Known min/max work with lists; np.mean works with arrays.",
+        "if not values:\n    return …\nreturn [min(…), max(…), np.mean(…)]"
+      ],
+      "feedback": {
+        "pass": "Here, NumPy computes the average; for a non-empty regular list, sum(values) / len(values) gives the same average.",
+        "fail": "Check the order of results and the behavior with an empty set."
+      },
+      "explanation": "Here, NumPy computes the average; for a non-empty regular list, sum(values) / len(values) gives the same average.",
+      "caseNames": [
+        "Regular sequence",
+        "One value",
+        "Fractional average",
+        "Missing data"
+      ]
+    },
+    "L24-E06": {
+      "title": "Filter out extreme days",
+      "prompt": "Create hot_days(values, limit). Return the original measurements that are strictly greater than limit, in their original order as a Python list. Use a NumPy boolean mask.",
+      "examples": [
+        "[28, 30, 33, 29, 31] with limit 30 gives [33, 31]."
+      ],
+      "hints": [
+        "Return only the actual values that passed the check.",
+        "Build a boolean comparison for each position.",
+        "The result > becomes an array index.",
+        "mask = data … limit\nreturn data[mask].…"
+      ],
+      "feedback": {
+        "pass": "A strict limit excludes values equal to limit, and indexing with a mask preserves order and duplicates.",
+        "fail": "Return the selected values, not True/False. Verify the comparison operator."
+      },
+      "explanation": "A strict limit excludes values equal to limit, and indexing with a mask preserves order and duplicates.",
+      "caseNames": [
+        "Equality to the limit",
+        "No days",
+        "Preserve duplicates"
+      ]
+    },
+    "L24-E07": {
+      "title": "Merge two sensors positionally",
+      "prompt": "From two given lists, left and right, of equal length, create a variable called combined. It should contain a Python list of pairwise sums in the same order. Compute the sum using NumPy.",
+      "examples": [
+        "left=[2, 5], right=[7, 1] → combined=[9, 6]."
+      ],
+      "hints": [
+        "The length of the result equals the length of each input.",
+        "For each position, combine two numbers indicated by the same index.",
+        "Add two NumPy arrays so that + works element-wise.",
+        "combined = (np.asarray(…) + np.asarray(…)).tolist()"
+      ],
+      "feedback": {
+        "pass": "The same operation + is applied to every pair of positions in the ndarray.",
+        "fail": "Four elements in the first example show the combination of two lists."
+      },
+      "explanation": "The same operation + is applied to every pair of positions in the ndarray.",
+      "caseNames": [
+        "Different order",
+        "Negative readings",
+        "Two empty channels"
+      ]
+    },
+    "L24-E08": {
+      "title": "Size attribute",
+      "prompt": "How to view the shape of a ndarray matrix? A tuple of axis dimensions is needed, without computing the mean or transforming the data.",
+      "examples": [
+        "For a rectangle with two rows and three columns, expect (2, 3)."
+      ],
+      "hints": [
+        "Dimensions are already stored in the attribute.",
+        "Find an entry by name using a dot notation.",
+        "shape is an attribute.",
+        "Accessing an attribute does not require ()."
+      ],
+      "feedback": {
+        "pass": "matrix.shape reads a tuple of axes; calling shape() would attempt to call the tuple as a function.",
+        "fail": "Match an attribute, a method for transformation, and a function that aggregates values."
+      },
+      "explanation": "matrix.shape reads a tuple of axes; calling shape() would attempt to call the tuple as a function.",
+      "options": [
+        "matrix.shape()",
+        "matrix.tolist()",
+        "matrix.shape",
+        "np.mean(matrix)"
+      ]
+    },
+    "L24-R01": {
+      "title": "Dimensions of a rectangular array",
+      "prompt": "Implement dimensions(rows). The function takes a non-empty rectangular list of lists and returns a tuple representing the shape of a NumPy array. At least one row and one column are guaranteed.",
+      "examples": [
+        "[[7, 9, 3]] → (1, 3)."
+      ],
+      "hints": [
+        "The shape corresponds to the order of axes.",
+        "Convert the nested list to an array and examine its shape.",
+        "shape returns a tuple.",
+        "return np.asarray(…).…"
+      ],
+      "feedback": {
+        "pass": "The shape takes the number of rows and columns from a rectangular table.",
+        "fail": "A tuple of dimensions is required, not a nested list or just the length of the outer list."
+      },
+      "explanation": "The shape takes the number of rows and columns from a rectangular table.",
+      "caseNames": [
+        "One row",
+        "Two rows",
+        "Square"
+      ]
+    },
+    "L24-R02": {
+      "title": "Credit after adjustment",
+      "prompt": "Implement adjusted_positives(values, fee). Subtract fee from each initial value using a NumPy operation, then return a list of the remaining values that are strictly greater than zero.",
+      "examples": [
+        "[10, 2, 7, 5] after fee=5 returns [5, 2]."
+      ],
+      "hints": [
+        "Test the value that becomes zero after subtraction.",
+        "First get the new numbers, then create a mask.",
+        "Compare the array of remainders with zero.",
+        "balances = np.asarray(…) - …\nreturn balances[balances … 0].tolist()"
+      ],
+      "feedback": {
+        "pass": "The mask is aligned with the original array, so only positive remainders are returned.",
+        "fail": "Check the computation time for the mask and the exclusion of zero."
+      },
+      "explanation": "The mask is aligned with the original array, so only positive remainders are returned.",
+      "caseNames": [
+        "Exactly zero after change",
+        "Fractional collection",
+        "No remainders"
+      ]
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "title": "Designing without a template",
+  "summary": "The contract and examples define the boundary of a function. Check this boundary before integration and leave additional solutions outside the main code.",
+  "id": "L28",
+  "objectives": [
+    "Prepare a short algorithm according to the program requirements.",
+    "Choose a data model, responsibility boundaries, and test cases.",
+    "Justify handling of empty sets and tie cases."
+  ],
+  "reviewed": [
+    "Dictionary and nested data",
+    "Pure functions and assert statements",
+    "Loops, filter, and min with key"
+  ],
+  "notes": [
+    "Write 4–7 steps to the code and provide one example each for normal, empty, and ambiguous input.",
+    "A test should name the expected result before function execution.",
+    "For short calculations, return a structured value so the external code can handle the remainder."
+  ],
+  "skills": [
+    "Design a function contract and verify it from scratch."
+  ],
+  "mentor": {
+    "purpose": "Imagine a reading club program that sums reading times. Before writing code, clarify what a record is, which records are included, what form the summary should take, and what happens with an empty list.",
+    "syntax": "Write the contract in words: 'takes a list of dictionaries with 'name' and 'minutes' fields; returns a dictionary with total sum and count'. Separately specify whether input data can be modified. The contract explains how to use the function.",
+    "choice": "A list is ordered and may have duplicates. A dictionary is convenient for key-based access; however, a duplicate name as a key replaces the previous entry. Extract this action into a separate function that can be tested with custom inputs.",
+    "trace": "For records 6, 0, 14 and the rule 'only count positive values', first mark which remain: 6 and 14. Then compute sum 20 and count 2. For no records, expect 0 and 0. After building the example, proceed to implementation.",
+    "repair": "If a function both calculates and prints, and a test wants to read the result, make the calculation a separate function with return. State one specific boundary and provide an example against it. For threshold 10, try 9, 10, and 11 separately."
+  },
+  "examples": [
+    {
+      "title": "First define behavior, then integrate",
+      "trace": [
+        "The initial summary works equally well for both empty and non-empty lists.",
+        "The number 0 is skipped; positive values 6 and 14 give a total of 20."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Function contract",
+      "types": "Types and constraints are aligned with implementation",
+      "mutation": "Check whether the function modifies the input",
+      "applies": "For task-specific and helper functions",
+      "nonexample": "“Return something useful” gives no exact expected value to test against.",
+      "keywords": [
+        "condition",
+        "contract",
+        "expectation"
+      ],
+      "signatureText": "Input → result, errors, and changes"
+    },
+    {
+      "name": "Boundary test",
+      "types": "A boolean expression checks data at the boundary",
+      "mutation": "Raises AssertionError if the expression is false",
+      "applies": "Tests rules, boundaries, and empty inputs",
+      "keywords": [
+        "boundary",
+        "test",
+        "empty"
+      ]
+    }
+  ],
+  "exercises": {
+    "L28-E01": {
+      "title": "Repeated name affects the data",
+      "prompt": "Expect output.\n\nvisits = {'Оля': 10, 'Іван': 5}\nvisits['Оля'] = 4\nprint(len(visits), visits['Оля'])",
+      "examples": [],
+      "hints": [
+        "Think whether this is the third entry in this dictionary.",
+        "Check for key existence before assignment",
+        "Assignment to an existing key overrides the value",
+        "Count the keys and read the current value for Olivia"
+      ],
+      "feedback": {
+        "pass": "The dictionary has two keys, and Olivia's value is stored as the last one",
+        "fail": "If expecting 3, check whether a key can repeat in the dictionary"
+      },
+      "explanation": "The dictionary has two keys, and Olivia's value is stored as the last one"
+    },
+    "L28-E02": {
+      "title": "Check the exact threshold",
+      "prompt": "For the given `rows`, write one expression that returns a list of minutes from `cutoff` inclusive, in the original order. Each item is a dictionary with key `minutes`.",
+      "examples": [],
+      "hints": [
+        "Select the value from each entry that satisfies the condition.",
+        "Iterate through the list once, checking the condition before inclusion.",
+        "A list comprehension combines an expression, a for loop, and an if condition.",
+        "[… for row in rows if … >= cutoff]"
+      ],
+      "feedback": {
+        "pass": "The filter preserves order and includes only the required values.",
+        "fail": "The condition is inclusive, and only positive minutes are needed, not the entire dictionary."
+      },
+      "explanation": "The filter preserves order and includes only the required values.",
+      "caseNames": [
+        "Below and on the boundary",
+        "Empty input",
+        "The threshold has changed"
+      ]
+    },
+    "L28-E03": {
+      "title": "Club reading report",
+      "prompt": "Create `reading_stats(entries)`. Each entry has fields `title` and `minutes` (an integer). Return a dictionary with keys `total` and `count` for positive durations. Do not modify inputs.",
+      "examples": [],
+      "hints": [
+        "No grouping of names is needed; entries are counted individually.",
+        "Select positive minutes and only then count them.",
+        "sum and len operate on the same filtered list.",
+        "def reading_stats(entries):\n    positive = …\n    return {'total': …, 'count': …}"
+      ],
+      "feedback": {
+        "pass": "The total works both for duplicates and for an empty list.",
+        "fail": "Check that no zero or negative entries were counted."
+      },
+      "explanation": "The total works both for duplicates and for an empty list.",
+      "caseNames": [
+        "Data with zero",
+        "Repeated names",
+        "Empty input",
+        "Returning zero"
+      ]
+    },
+    "L28-E04": {
+      "title": "First shortest session",
+      "prompt": "Create `first_shortest(entries)` for a list of dictionaries with `title` and positive `minutes`. Return the title of the first shortest session. For an empty list, return None.",
+      "examples": [],
+      "hints": [
+        "First, define the behavior without candidates.",
+        "Compare by duration, and return the field title.",
+        "min with key returns the first initial record in a tie.",
+        "if not entries:\n    return None\nreturn min(entries, key=…)['title']"
+      ],
+      "feedback": {
+        "pass": "The found record provides the title, and a tie is resolved by order.",
+        "fail": "min of an empty list raises a ValueError, so handle the guard case."
+      },
+      "explanation": "The found record provides the title, and a tie is resolved by order.",
+      "caseNames": [
+        "Normal",
+        "Tie",
+        "Empty"
+      ]
+    },
+    "L28-E05": {
+      "title": "Three tests before connection",
+      "prompt": "In the environment, `level(minutes)`: returns `'довга'` for 30+ minutes, `'коротка'` for 1–29 minutes, and `'немає'` for 0 or less. Write an assert for 0, 29, and 30 with exact expected strings. The check replaces the implementation so each of the three errors triggers an AssertionError.",
+      "examples": [],
+      "hints": [
+        "Define the expected behavior manually before running.",
+        "Each check fixes one boundary.",
+        "Use assert to compare the result of the function call with the expected string.",
+        "assert level(…) == '…'"
+      ],
+      "feedback": {
+        "pass": "Three tests distinguish the correct rule from three boundary errors.",
+        "fail": "Check 0, 29, and 30 separately, including values at the boundaries."
+      },
+      "explanation": "Three tests distinguish the correct rule from three boundary errors.",
+      "caseNames": [
+        "Correct implementation",
+        "Incorrect zero case",
+        "Before the boundary",
+        "At the boundary"
+      ]
+    },
+    "L28-E06": {
+      "title": "Two independent boundary responsibilities",
+      "prompt": "Create `ticket_cost(count, rate)` and `total_with_fee(count, rate, fee)`. The first returns ticket cost; the second returns the same cost with a fee if count > 0, otherwise zero. Print both results for the given `count`, `rate`, `fee`, one per line. Call ticket_cost in the second function.",
+      "examples": [],
+      "hints": [
+        "The two functions have different contracts.",
+        "Separate the ticket price from the collection rule.",
+        "Only the second function decides whether to add the fee.",
+        "def total_with_fee(count, rate, fee):\n    if …:\n        return 0\n    return ticket_cost(…) + fee"
+      ],
+      "feedback": {
+        "pass": "Collection does not occur without tickets, and the shared formula is used twice.",
+        "fail": "Check for zero tickets when collection is non-zero."
+      },
+      "explanation": "Collection does not occur without tickets, and the shared formula is used twice.",
+      "caseNames": [
+        "There is a reservation",
+        "No tickets",
+        "No collection"
+      ]
+    },
+    "L28-E07": {
+      "title": "Fix the duplication of entries",
+      "prompt": "Function `time_by_reader(entries)` should aggregate minutes by name. Fix it so that the same reader can have multiple entries. Input is a list of dictionaries with `reader` and `minutes`.",
+      "examples": [],
+      "hints": [
+        "Assigning a new time replaces the previous one.",
+        "Create a starting zero value only for a new reader.",
+        "Use 'in' to check for a key and '+=' for accumulation.",
+        "if reader not in totals:\n    totals[reader] = 0\ntotals[reader] += …"
+      ],
+      "feedback": {
+        "pass": "A duplicate key adds data instead of replacing it.",
+        "fail": "If the result shows only the last reader's time, recheck the operator."
+      },
+      "explanation": "A duplicate key adds data instead of replacing it.",
+      "caseNames": [
+        "Review",
+        "Empty input",
+        "The reader has only zero"
+      ]
+    },
+    "L28-E08": {
+      "title": "Change the requirement without altering the input",
+      "prompt": "Create `headlines(entries, limit)`: return article names that have at least 'limit' views; after each name, add `'!'` when views are at least twice the limit or more. `limit` is positive, with fields `title` and `views`. Preserve order.",
+      "examples": [],
+      "hints": [
+        "There is a selection criterion and a separate rule for marking.",
+        "First skip records below the threshold, then check the second threshold.",
+        "append adds the prepared name only once.",
+        "if entry['views'] >= limit:\n    title = …\n    if …:\n        title += '!'\n    selected.append(title)"
+      ],
+      "feedback": {
+        "pass": "Changing the representation does not affect the selection or order.",
+        "fail": "The name on the double line already has the appropriate marking."
+      },
+      "explanation": "Changing the representation does not affect the selection or order.",
+      "caseNames": [
+        "Mixed list",
+        "Empty",
+        "Two boundaries"
+      ]
+    },
+    "L28-R01": {
+      "title": "Select key and value",
+      "prompt": "Write one expression that builds a new dictionary from the given `scores`, keeping participants with scores of 5 or higher.",
+      "examples": [],
+      "hints": [
+        "Only names and scores remain in the result.",
+        "Get pairs from the input dictionary and check the scores.",
+        "Use items and a dictionary generator.",
+        "{person: score for … in scores.items() if …}"
+      ],
+      "feedback": {
+        "pass": "The new dictionary preserves the corresponding pairs without modifying the input.",
+        "fail": "Pay attention to the result type and inclusion of five."
+      },
+      "explanation": "The new dictionary preserves the corresponding pairs without modifying the input.",
+      "caseNames": [
+        "At the boundary",
+        "Empty",
+        "Different scores"
+      ]
+    },
+    "L28-R02": {
+      "title": "Window monitoring report",
+      "prompt": "Create `sensor_report(readings, limit)` for a list of numbers. Return dictionary `{'above': кількість, 'below_or_equal': решта}` containing values strictly above limit. Account for duplicates.",
+      "examples": [],
+      "hints": [
+        "All observations belong to exactly one group.",
+        "Count those above the threshold; the rest can be the difference.",
+        "Boundary values are included in below_or_equal.",
+        "above = …\nreturn {'above': above, 'below_or_equal': …}"
+      ],
+      "feedback": {
+        "pass": "The two groups together contain all observations.",
+        "fail": "Compare individual values at the boundary and duplicates separately."
+      },
+      "explanation": "The two groups together contain all observations.",
+      "caseNames": [
+        "Values at the boundary",
+        "Empty input",
+        "Negative"
+      ]
+    }
+  }
+}

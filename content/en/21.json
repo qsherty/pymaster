@@ -1,0 +1,348 @@
+{
+  "title": "Keys and Values",
+  "summary": "Determine which structure is to the left of each set of parentheses. Then state whether you only need to read, create, or replace a field, and what to do if the key does not exist.",
+  "id": "L21",
+  "objectives": [
+    "Identify the key and value in a dictionary pair.",
+    "Find, add, and update a field via a key, considering the absence of the key.",
+    "Traverse nested structures from the outer list down to the record field."
+  ],
+  "reviewed": [
+    "List index",
+    "None",
+    "Conditional expressions and if",
+    "Object modification through assignment"
+  ],
+  "notes": [
+    "Key — identifier of a field, value — data of that field.",
+    "In dictionary, 'in' checks for key existence. A zero value can also be present.",
+    "For nested collections, break the path into steps: list index, then record key."
+  ],
+  "skills": [
+    "Reading and checking keys",
+    "Creating and modifying a dictionary record"
+  ],
+  "mentor": {
+    "purpose": "A record can be found by its number in the list. In a product card, it's more convenient to refer to fields like 'name', 'quantity', and 'price'. A dictionary allows assigning a value to each such key and retrieving it by the field name.",
+    "syntax": "Curly braces pair a key with a value: `item = {\"name\": \"Tea\", \"price\": 5}`. A colon separates key from value, and commas separate pairs. An empty dictionary is `{}`. The expression `item[\"price\"]` reads a field. `item[\"price\"] = 6` replaces it. The assignment `item[\"stock\"] = 3` creates a field if the key does not exist. Keys are unique. In modern Python, dictionaries remember the order of key insertion; replacing a value does not reorder keys.",
+    "choice": "In a list, square brackets contain indices. In a dictionary, square brackets contain a key; if the key is an integer, it is still a key, not a position. `key in item` checks keys specifically. If a key might be missing, check before reading. Practical addition: `item.get(\"stock\", 0)` returns 0 if the key is missing and leaves the dictionary unchanged. If the key exists and has a value of None, get returns None.",
+    "trace": "Let orders = [{\"name\": \"Tea\", \"price\": 5}]. The expression `orders[0][\"price\"]` first retrieves the first dictionary from the list, then reads its key \"price\". After `orders[0][\"price\"] = 6`, this same path returns 6. Other fields remain unchanged.",
+    "repair": "Accessing a missing key using [] raises a KeyError. For example, keys \"price\" and \"Price\" are different. In `if item[\"stock\"]:`, a zero value makes the condition false, even though the field is present, making it a poor check for field existence. Use `\"stock\" in item` when you need to distinguish between a missing field and a field with zero value."
+  },
+  "examples": [
+    {
+      "title": "Path to the order field",
+      "trace": [
+        "External index 0 retrieves a record from the list.",
+        "Assignment updates the price and adds the key stock.",
+        "The 'in' operator finds the key stock even when its value is zero."
+      ]
+    },
+    {
+      "title": "Missing key",
+      "trace": [
+        "The dictionary contains only the name field.",
+        "Python tries to find price before print and raises a KeyError."
+      ]
+    },
+    {
+      "title": "Stock with a default value",
+      "trace": [
+        "An existing stock has a value of None.",
+        "For a missing reserved key, get returns 0.",
+        "The method does not create the reserved key."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Dictionary literal",
+      "types": "Sequence of key-value pairs → dict.",
+      "mutation": "Creates a new dictionary.",
+      "applies": "Records with unique keys, such as strings or numbers.",
+      "nonexample": "{} is an empty dictionary. To access price, the exact key 'price' is required.",
+      "keywords": [
+        "create",
+        "record",
+        "fields",
+        "dictionary"
+      ]
+    },
+    {
+      "name": "Key access",
+      "types": "Key → value stored under this key, or KeyError.",
+      "mutation": "Reading preserves the dictionary unchanged.",
+      "applies": "Dictionaries. Access for nested data is performed left to right.",
+      "nonexample": "mapping[0] searches for key 0; it does not mean the first entry.",
+      "keywords": [
+        "get",
+        "field",
+        "nested",
+        "reading"
+      ]
+    },
+    {
+      "name": "Key assignment",
+      "types": "Key and value → updates the corresponding pair.",
+      "mutation": "Modifies the dictionary in place.",
+      "applies": "Adds a new field or updates an existing one.",
+      "nonexample": "Assigning to an existing key replaces its value and does not create a duplicate.",
+      "keywords": [
+        "write",
+        "update",
+        "change",
+        "add"
+      ]
+    },
+    {
+      "name": "Key membership",
+      "types": "Key and dictionary → boolean.",
+      "mutation": "The dictionary is preserved unchanged.",
+      "applies": "To check existence of a field, regardless of its value.",
+      "nonexample": "0 in {\"price\": 0} returns False, because 0 is a value.",
+      "keywords": [
+        "does it exist",
+        "presence",
+        "search for a key"
+      ]
+    },
+    {
+      "name": "dict.get()",
+      "types": "Key and default value → stored value or default.",
+      "mutation": "does not insert the key",
+      "applies": "safe reading of an optional field",
+      "nonexample": "If the key exists and holds None, returns None even with a default value of 1",
+      "keywords": [
+        "optional field",
+        "default",
+        "fallback value"
+      ]
+    }
+  ],
+  "exercises": {
+    "L21-E01": {
+      "title": "is the field zero?",
+      "prompt": "There is `item = {\"stock\": 0, \"name\": \"Tea\"}`. What will `print(\"stock\" in item, 0 in item, item[\"stock\"])` print? Write one line.",
+      "examples": [
+        "Absence of a key and presence of a zero value are different states"
+      ],
+      "hints": [
+        "separate keys from their values",
+        "check two memberships, then read the count",
+        "in is applied to dictionary keys",
+        "True … …"
+      ],
+      "feedback": {
+        "pass": "stock is a key. The number 0 is the value for key 'stock', but there is no key 0",
+        "fail": "the first two results are boolean. the last one is the stored quantity"
+      },
+      "explanation": "stock is a key. The number 0 is the value for key 'stock', but there is no key 0"
+    },
+    "L21-E02": {
+      "title": "price in the first card",
+      "prompt": "Given a non-empty list `catalog`, each element of which is a dictionary with key \"price\". Write an expression that returns the price of the first card",
+      "examples": [
+        "For [{\"price\": 5}] the answer is 5"
+      ],
+      "hints": [
+        "Split the path into two steps.",
+        "First, select a record, then within it, select a specific field.",
+        "Indexing starts at 0; the key 'price' is a string.",
+        "catalog[…][…]"
+      ],
+      "feedback": {
+        "pass": "The first pair of brackets retrieves a record from the list, the second reads a field from the dictionary.",
+        "fail": "The order of brackets determines which collection you're accessing."
+      },
+      "explanation": "The first pair of brackets retrieves a record from the list, the second reads a field from the dictionary.",
+      "caseNames": [
+        "One card",
+        "Choose the first"
+      ]
+    },
+    "L21-E03": {
+      "title": "New product card",
+      "prompt": "Given `name` and `quantity`, write an expression with a dictionary literal that creates a new card with exactly two keys: \"name\" and \"stock\", and the corresponding input values.",
+      "examples": [
+        "For Tea and 3, the expected result is {\"name\": \"Tea\", \"stock\": 3}."
+      ],
+      "hints": [
+        "Create two pairs in one expression.",
+        "To the left of the colon — the field name; to the right — the assigned value.",
+        "Use curly braces and a comma between pairs.",
+        "{\"name\": …, \"stock\": …}"
+      ],
+      "feedback": {
+        "pass": "The literal describes keys as string constants, while variables on the right provide data specific to a particular card.",
+        "fail": "Values must be taken from variables. Parentheses are needed around field names."
+      },
+      "explanation": "The literal describes keys as string constants, while variables on the right provide data specific to a particular card.",
+      "caseNames": [
+        "Standard card",
+        "No stock available"
+      ]
+    },
+    "L21-E04": {
+      "title": "Check for field existence",
+      "prompt": "The record 'item' may have a field \"stock\", possibly with value 0. What expression reliably checks whether the field exists?",
+      "examples": [
+        "For {\"stock\": 0}, the answer should be True."
+      ],
+      "hints": [
+        "You need information about the field, not its quantity.",
+        "Check for existence before reading.",
+        "In a dictionary, the 'in' operator takes a key.",
+        "\"stock\" … item"
+      ],
+      "feedback": {
+        "pass": "The 'in' operator checks for a key and works independently of the stored value.",
+        "fail": "Accessing item[\"stock\"] may raise a KeyError, and bool(0) is False."
+      },
+      "explanation": "The 'in' operator checks for a key and works independently of the stored value.",
+      "options": [
+        "\"stock\" in item",
+        "bool(item[\"stock\"])",
+        "\"stock\" == item[\"stock\"]",
+        "0 in item"
+      ]
+    },
+    "L21-E05": {
+      "title": "Don't lose a free item",
+      "prompt": "Fix `price_or_note(item)`: return the current price for key \"price\" including 0. If the field doesn't exist, return string \"Без ціни\". Do not modify the data.",
+      "examples": [
+        "For {\"price\": 0}, the result is 0."
+      ],
+      "hints": [
+        "Check the key before accessing in parentheses.",
+        "Return a numeric value if the key exists, otherwise return a string.",
+        "Membership checking works independently of the value.",
+        "if \"price\" … item:\n    return …"
+      ],
+      "feedback": {
+        "pass": "The condition checks the key before reading. A price of 0 passes because the key exists.",
+        "fail": "If the field is missing, the function should return a message and not modify the record."
+      },
+      "explanation": "The condition checks the key before reading. A price of 0 passes because the key exists.",
+      "caseNames": [
+        "Regular price",
+        "Free",
+        "Price missing"
+      ]
+    },
+    "L21-E06": {
+      "title": "Product card with price and quantity",
+      "prompt": "Write `new_item(name, price, stock)`. Return a new dictionary with fields \"name\", \"price\", and \"stock\". Copy values from parameters, preserve number and string types.",
+      "examples": [
+        "The Tea card contains a price of 5 and a quantity of 3."
+      ],
+      "hints": [
+        "Record three key-value pairs.",
+        "Name the fields of the object, data comes through parameters.",
+        "Return a dictionary literal using return.",
+        "return {\"name\": …, \"price\": …, \"stock\": …}"
+      ],
+      "feedback": {
+        "pass": "The literal creates a dictionary with three fields. Values retain their original types without conversion.",
+        "fail": "Do not replace 0 or the decimal price with text. Keys must exactly match the requirements."
+      },
+      "explanation": "The literal creates a dictionary with three fields. Values retain their original types without conversion.",
+      "caseNames": [
+        "Tea",
+        "All sold",
+        "Decimal price"
+      ]
+    },
+    "L21-E07": {
+      "title": "Update quantity in place",
+      "prompt": "Write `set_stock(item, quantity)`: modify the exact input dictionary by assigning a new quantity to its \"stock\" key. If the key does not exist, create it. Keep all other fields unchanged. Return None.",
+      "examples": [
+        "{\"name\": \"Tea\", \"stock\": 3} after quantity = 0 has stock 0."
+      ],
+      "hints": [
+        "Work with the field of the object that the function received.",
+        "One assignment by key handles both cases.",
+        "Assignment via square brackets modifies the dictionary in place.",
+        "item[\"stock\"] = …"
+      ],
+      "feedback": {
+        "pass": "Assignment by key works for both updating and inserting. A function without an explicit return returns None.",
+        "fail": "The returned new dictionary does not update the original. Check the state of the original object."
+      },
+      "explanation": "Assignment by key works for both updating and inserting. A function without an explicit return returns None.",
+      "caseNames": [
+        "Update existing",
+        "Add a field",
+        "Empty record"
+      ]
+    },
+    "L21-E08": {
+      "title": "Reservation for selected order",
+      "prompt": "Write `reserved_at(orders, index)`: for a correct non-negative index, return the value of \"reserved\" from the record at that index. If the field \"reserved\" does not exist, return 0; if its value is None, return None.",
+      "examples": [
+        "For [{\"reserved\": 9}, {\"reserved\": 2}] and index 1, expect 2."
+      ],
+      "hints": [
+        "Find the required order, then the needed field.",
+        "First, use list indexing. For the optional field, choose a default value.",
+        "Use get() or check in before [].",
+        "order = orders[…]\nreturn order.get(…, …)"
+      ],
+      "feedback": {
+        "pass": "After indexing, you have a dictionary. Its get() method distinguishes between missing and present fields, with missing fields returning None.",
+        "fail": "The default value applies only to missing keys. For an existing key with value None, the result must remain None."
+      },
+      "explanation": "After indexing, you have a dictionary. Its get() method distinguishes between missing and present fields, with missing fields returning None.",
+      "caseNames": [
+        "Second statement",
+        "Missing field",
+        "Unknown fallback"
+      ]
+    },
+    "L21-R01": {
+      "title": "Compare the names of two stations",
+      "prompt": "Write `same_station(visits, first, second)`. There is a list of records with a required key \"station\". Using correct indices first and second, compare the values of this field and return a boolean. Equality is case-sensitive.",
+      "examples": [
+        "For A, B, A at indices 0 and 2, the result is True."
+      ],
+      "hints": [
+        "Get the name from both visits.",
+        "Break down the two nested accesses and compare their results.",
+        "Order of parentheses: list index, dictionary key.",
+        "return visits[first][…] == visits[second][…]"
+      ],
+      "feedback": {
+        "pass": "For each index, the path retrieves exactly the station name. Equality compares these names, not the entire records.",
+        "fail": "The signature defines both indices. Do not assume that the first two records are being compared."
+      },
+      "explanation": "For each index, the path retrieves exactly the station name. Equality compares these names, not the entire records.",
+      "caseNames": [
+        "One station",
+        "Different case",
+        "One record"
+      ]
+    },
+    "L21-R02": {
+      "title": "Status of completed request",
+      "prompt": "Write `mark_ready(ticket)`: modify the passed record directly, set \"ready\" to True and \"reason\" to an empty string. Create these fields if they don't exist. Preserve all other data and return None.",
+      "examples": [
+        "After the call for {}, both fields should appear."
+      ],
+      "hints": [
+        "The updated request needs two properties.",
+        "Set True for readiness and clear the old reason.",
+        "Each assignment uses its own key in parentheses.",
+        "ticket[\"ready\"] = …\nticket[\"reason\"] = …"
+      ],
+      "feedback": {
+        "pass": "Two separate assignments modify only the target keys in the same dictionary.",
+        "fail": "Check that the reason is cleared even in the previous entry and that the client or code did not disappear."
+      },
+      "explanation": "Two separate assignments modify only the target keys in the same dictionary.",
+      "caseNames": [
+        "Queue with entry",
+        "New request",
+        "Previous reason"
+      ]
+    }
+  }
+}

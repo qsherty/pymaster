@@ -1,0 +1,270 @@
+[
+  {
+    "id": "L01",
+    "level": 1,
+    "title": "Змінні та виконання коду",
+    "prerequisites": [],
+    "concepts": "assignment, reassignment, print(), comments, indentation, str/int/float, type()"
+  },
+  {
+    "id": "L02",
+    "level": 1,
+    "title": "Арифметика та порядок операцій",
+    "prerequisites": [
+      "L01"
+    ],
+    "concepts": "+, -, *, /, //, %, **, unary -, parentheses, string repetition"
+  },
+  {
+    "id": "L03",
+    "level": 1,
+    "title": "Вбудовані функції та перетворення",
+    "prerequisites": [
+      "L02"
+    ],
+    "concepts": "min(), max(), abs(), round(), int(), float(), str(), type()"
+  },
+  {
+    "id": "L04",
+    "level": 2,
+    "title": "Власна функція",
+    "prerequisites": [
+      "L03"
+    ],
+    "concepts": "def, function name, parameters, arguments, call, return, scope basics"
+  },
+  {
+    "id": "L05",
+    "level": 2,
+    "title": "Параметри, None та побічні ефекти",
+    "prerequisites": [
+      "L04"
+    ],
+    "concepts": "default arguments, keyword and positional args, None, print vs return, side effects, print sep/end"
+  },
+  {
+    "id": "L06",
+    "level": 2,
+    "title": "Документація та функції як аргументи",
+    "prerequisites": [
+      "L05"
+    ],
+    "concepts": "help(), docstrings, reference vs call, higher-order functions, max(key=...)"
+  },
+  {
+    "id": "L07",
+    "level": 3,
+    "title": "Булеві значення та порівняння",
+    "prerequisites": [
+      "L06"
+    ],
+    "concepts": "bool, True, False, ==, !=, <, >, <=, >=, %"
+  },
+  {
+    "id": "L08",
+    "level": 3,
+    "title": "Складні умови",
+    "prerequisites": [
+      "L07"
+    ],
+    "concepts": "and, or, not, precedence, bool(), truthiness"
+  },
+  {
+    "id": "L09",
+    "level": 3,
+    "title": "Розгалуження",
+    "prerequisites": [
+      "L08"
+    ],
+    "concepts": "if, elif, else, indentation, first matching branch, nested if"
+  },
+  {
+    "id": "L10",
+    "level": 4,
+    "title": "Списки та індекси",
+    "prerequisites": [
+      "L09"
+    ],
+    "concepts": "list, nested lists, zero/negative index, len(), IndexError"
+  },
+  {
+    "id": "L11",
+    "level": 4,
+    "title": "Зрізи і зміна елементів",
+    "prerequisites": [
+      "L10"
+    ],
+    "concepts": "start:stop, omitted boundaries, negative slices, list mutation and slice assignment"
+  },
+  {
+    "id": "L12",
+    "level": 4,
+    "title": "Функції та методи списків",
+    "prerequisites": [
+      "L11"
+    ],
+    "concepts": "append(), pop(), index(), in, len(), sorted(), sum(), min(), max()"
+  },
+  {
+    "id": "L13",
+    "level": 5,
+    "title": "Кортежі та розпакування",
+    "prerequisites": [
+      "L12"
+    ],
+    "concepts": "tuple, immutability, tuple syntax, unpacking, multiple returns, swap"
+  },
+  {
+    "id": "L14",
+    "level": 5,
+    "title": "Об’єкти, атрибути та методи",
+    "prerequisites": [
+      "L13"
+    ],
+    "concepts": "dot syntax, attribute, method reference/call, type(), help(), int.imag, bit_length(), float.as_integer_ratio()"
+  },
+  {
+    "id": "L15",
+    "level": 5,
+    "title": "Змішана практика колекцій",
+    "prerequisites": [
+      "L14"
+    ],
+    "concepts": "lists, tuples, nested access, function call, mutation, membership"
+  },
+  {
+    "id": "L16",
+    "level": 6,
+    "title": "Цикл for",
+    "prerequisites": [
+      "L15"
+    ],
+    "concepts": "for ... in ..., iteration variable, lists, tuples, strings, print(end=...)"
+  },
+  {
+    "id": "L17",
+    "level": 6,
+    "title": "range та накопичення",
+    "prerequisites": [
+      "L16"
+    ],
+    "concepts": "range(), accumulator, counter, +=, conditional filtering, multiplication product"
+  },
+  {
+    "id": "L18",
+    "level": 6,
+    "title": "while та list comprehensions",
+    "prerequisites": [
+      "L17"
+    ],
+    "concepts": "while, termination, infinite loop, list comprehensions, filter and transform"
+  },
+  {
+    "id": "L19",
+    "level": 7,
+    "title": "Рядки як послідовності",
+    "prerequisites": [
+      "L18"
+    ],
+    "concepts": "single/double/triple quotes, escape sequences, newline, immutable str, indexing, slicing, iteration"
+  },
+  {
+    "id": "L20",
+    "level": 7,
+    "title": "Методи рядків і форматування",
+    "prerequisites": [
+      "L19"
+    ],
+    "concepts": "upper(), lower(), index(), startswith(), endswith(), split(), join(), str(), concatenation, str.format(), format specifiers"
+  },
+  {
+    "id": "L21",
+    "level": 8,
+    "title": "Ключі та значення",
+    "prerequisites": [
+      "L20"
+    ],
+    "concepts": "dict, key/value, access, assignment, in, KeyError, nested access"
+  },
+  {
+    "id": "L22",
+    "level": 8,
+    "title": "Перебір словника та частоти",
+    "prerequisites": [
+      "L21"
+    ],
+    "concepts": "keys(), values(), items(), for k,v, dict comprehensions, counting, list of dicts"
+  },
+  {
+    "id": "L23",
+    "level": 9,
+    "title": "Імпорт та документація",
+    "prerequisites": [
+      "L22"
+    ],
+    "concepts": "import, from, as, modules, namespaces, submodules, math, dir(), help(), type()"
+  },
+  {
+    "id": "L24",
+    "level": 9,
+    "title": "NumPy та оператори",
+    "prerequisites": [
+      "L23"
+    ],
+    "concepts": "numpy as np, array/asarray, shape, mean(), tolist(), indexing, vector arithmetic, Boolean arrays, operator overloading"
+  },
+  {
+    "id": "L25",
+    "level": 10,
+    "title": "Алгоритм перед кодом",
+    "prerequisites": [
+      "L24"
+    ],
+    "concepts": "inputs, outputs, constraints, pseudocode, decomposition, selecting known functions"
+  },
+  {
+    "id": "L26",
+    "level": 10,
+    "title": "Введення користувача та меню",
+    "prerequisites": [
+      "L25"
+    ],
+    "concepts": "input(), int/float conversion, basic try/except ValueError, break/continue, while menu"
+  },
+  {
+    "id": "L27",
+    "level": 10,
+    "title": "Дебаг та тестування",
+    "prerequisites": [
+      "L26"
+    ],
+    "concepts": "traceback, edge cases, pure functions, incremental implementation, basic assert"
+  },
+  {
+    "id": "L28",
+    "level": 11,
+    "title": "Проєктування без шаблону",
+    "prerequisites": [
+      "L27"
+    ],
+    "concepts": "requirements, input/output, data model, function boundaries, tests"
+  },
+  {
+    "id": "L29",
+    "level": 11,
+    "title": "Інтеграція і перевірка",
+    "prerequisites": [
+      "L28"
+    ],
+    "concepts": "menu loop, function integration, validation, formatting, edge cases, refactoring"
+  },
+  {
+    "id": "L30",
+    "level": 11,
+    "title": "Фінальний самостійний проєкт",
+    "prerequisites": [
+      "L29"
+    ],
+    "concepts": "independent capstone, testing, explanation, transfer"
+  }
+]

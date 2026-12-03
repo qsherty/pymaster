@@ -1,0 +1,395 @@
+{
+  "title": "Imports and documentation",
+  "summary": "Names belonging to a module's namespace can be accessed. You can import a module or a specific attribute, deliberately name it, and check its behavior with a small example.",
+  "id": "L23",
+  "objectives": [
+    "Explain which name appears after each form of import.",
+    "Find the required function in the module, read its call syntax, and verify its type.",
+    "Use math for square roots, logarithms, and geometric calculations."
+  ],
+  "reviewed": [
+    "Use a function reference, call it, and use help() with L06.",
+    "Functions with parameters and return values from L04.",
+    "Check membership in a collection using 'in'."
+  ],
+  "notes": [
+    "In the form import ... as ..., use the name after 'as'.",
+    "In the pair math.sqrt and math.sqrt(81), parentheses distinguish a function reference from a function call.",
+    "The search sequence is: dir → help → a short control example."
+  ],
+  "skills": [
+    "Search for and apply module capabilities."
+  ],
+  "mentor": {
+    "purpose": "Imagine a task that requires computing a square's side from its area. Common operations are already implemented in the math module. The module organizes definitions and values under a shared name. Its namespace helps identify where sqrt and pi come from and allows different modules to use the same local names.",
+    "syntax": "import math binds the name math. Then math.sqrt(area) calls a function and math.pi reads a number. import math as maths binds the name maths to the same module. from math import sqrt as root binds the name root directly. Submodule names use dots. For example, import numpy.linalg as algebra binds algebra to the linear algebra submodule. Lesson 24 introduces the numerical arrays provided by NumPy.",
+    "choice": "When several features are needed in one file, import math keeps a visible prefix 'math'. When only one function with a clear name is needed, use explicit from. Importing with * may overwrite existing names. dir(math) helps identify available names, help(math.log) explains the function's purpose and arguments, and type(math.pi) shows that pi is a float. For the upper integer bound, look for ceil; for the lower, use floor.",
+    "trace": "After import math as maths, the expression maths.sqrt refers to the function. maths.sqrt(81) computes 9.0, and maths.log(32, 2) returns 5.0, since 2 to the power of 5 equals 32. Open help(maths.log) to learn about the natural base used when no second argument is provided.",
+    "repair": "After from math import sqrt, call sqrt(81). The name math hasn't been created yet in this file, so math.sqrt(81) will cause a NameError. If you see a TypeError from math.pi(), check whether you're calling a function. The numeric attribute math.pi should be read without parentheses."
+  },
+  "examples": [
+    {
+      "title": "Three ways to access the square root",
+      "trace": [
+        "The names math and maths refer to the module.",
+        "The name root directly refers to sqrt.",
+        "All three calls return the same numbers."
+      ]
+    },
+    {
+      "title": "Search by name and check the type",
+      "trace": [
+        "dir(math) returns a list of available names.",
+        "type(math.pi) gives float.",
+        "The second argument of log defines the base."
+      ]
+    },
+    {
+      "title": "Submodule and its individual name",
+      "trace": [
+        "The dotted path leads to a specific submodule of the NumPy package.",
+        "After as, the submodule is available as algebra; here, it's sufficient to browse its names."
+      ]
+    },
+    {
+      "title": "After from, the namespace changes differently",
+      "trace": [
+        "The operator creates the name sqrt in this file.",
+        "Accessing an undefined math results in an error."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "import",
+      "types": "The operator that binds a name to a module.",
+      "mutation": "Adds the name of the module or its alias to the current namespace.",
+      "applies": "Modules and packages available in the environment.",
+      "nonexample": "import math as maths binds maths. The name math is still unavailable unless you import it separately.",
+      "keywords": [
+        "import",
+        "module",
+        "namespace"
+      ]
+    },
+    {
+      "name": "from … import",
+      "types": "Import operator for a specific attribute",
+      "mutation": "Binds an attribute name or alias alongside other local names.",
+      "applies": "Functions, constants, and submodules.",
+      "nonexample": "from math import sqrt binds sqrt. It leaves the name math undefined.",
+      "keywords": [
+        "Importing a name",
+        "Alias"
+      ]
+    },
+    {
+      "name": "math.sqrt",
+      "types": "A valid non-negative number → float.",
+      "mutation": "Leaves the argument unchanged.",
+      "applies": "The math module.",
+      "nonexample": "math.sqrt(-1) raises ValueError.",
+      "keywords": [
+        "Square root",
+        "Area",
+        "Side"
+      ]
+    },
+    {
+      "name": "math.log",
+      "types": "Positive numbers x and base; base ≠ 1 → float.",
+      "mutation": "Leaves the arguments unchanged.",
+      "applies": "The math module; without base, uses natural logarithm.",
+      "keywords": [
+        "Logarithm",
+        "Exponent",
+        "Base"
+      ]
+    },
+    {
+      "name": "math.pi",
+      "types": "A numeric attribute float, an approximate value of π.",
+      "mutation": "Reading an attribute does not modify the module.",
+      "applies": "The math module.",
+      "nonexample": "math.pi() raises TypeError.",
+      "keywords": [
+        "Constant",
+        "attribute",
+        "Circumference length"
+      ]
+    },
+    {
+      "name": "math.ceil",
+      "types": "Real number → smallest integer not less than x.",
+      "mutation": "Leaves the argument unchanged.",
+      "applies": "The math module.",
+      "keywords": [
+        "Ceiling",
+        "upper bound"
+      ]
+    },
+    {
+      "name": "math.floor",
+      "types": "Real number → largest integer not greater than x.",
+      "mutation": "Leaves the argument unchanged.",
+      "applies": "The math module.",
+      "keywords": [
+        "Floor",
+        "lower bound"
+      ]
+    },
+    {
+      "name": "dir",
+      "types": "Object → list of string names.",
+      "mutation": "Read accessible attributes.",
+      "applies": "Modules, types, and other objects.",
+      "keywords": [
+        "Attribute search",
+        "Inspection"
+      ]
+    },
+    {
+      "name": "help",
+      "types": "Object → help output, returns None.",
+      "mutation": "Prints help information.",
+      "applies": "Functions, types, and teaching modules.",
+      "keywords": [
+        "documentation",
+        "Arguments"
+      ]
+    },
+    {
+      "name": "type",
+      "types": "Object → its type.",
+      "mutation": "Reads the value's type.",
+      "applies": "Most Python values.",
+      "keywords": [
+        "type",
+        "Diagnosis"
+      ]
+    }
+  ],
+  "exercises": {
+    "L23-E01": {
+      "title": "Two accesses to the root",
+      "prompt": "Expected two lines of output:\nimport math as metres\nfrom math import sqrt\nprint(metres.sqrt(81))\nprint(sqrt(9))",
+      "examples": [
+        "Write two lines in order of calls."
+      ],
+      "hints": [
+        "Find the source of each name.",
+        "Calculate the square root of 81, then the square root of 9.",
+        "The sqrt function from math returns a float.",
+        "The first line has the form 9.…"
+      ],
+      "feedback": {
+        "pass": "Both methods lead to sqrt from math, so they output 9.0 and 3.0.",
+        "fail": "Check each call against its argument and the decimal form of the result."
+      },
+      "explanation": "Both methods lead to sqrt from math, so they output 9.0 and 3.0."
+    },
+    "L23-E02": {
+      "title": "Remember the logarithm call",
+      "prompt": "In the context, math is already imported. Given a positive value and base, write one expression for the logarithm of value with base base.",
+      "examples": [
+        "With value=32 and base=2, the expression returns 5.0."
+      ],
+      "hints": [
+        "You need to find the exponent.",
+        "Pass the number and base as separate arguments.",
+        "math.log takes the base as its second argument.",
+        "math.log(…, …)"
+      ],
+      "feedback": {
+        "pass": "An explicit second argument sets the base and distinguishes this call from the natural logarithm.",
+        "fail": "Check the position of base: changing argument order changes the result."
+      },
+      "explanation": "An explicit second argument sets the base and distinguishes this call from the natural logarithm.",
+      "caseNames": [
+        "Base two",
+        "Base ten",
+        "Value one"
+      ]
+    },
+    "L23-E03": {
+      "title": "Fix the short import",
+      "prompt": "Restore the script: import only sqrt from math so that the existing name root appears. The program should output the square root of the given area.",
+      "examples": [
+        "An area of 49 gives 7.0."
+      ],
+      "hints": [
+        "Use the name expected by the second line.",
+        "Create root exactly during import.",
+        "After importing a function, add as.",
+        "from math import … as root"
+      ],
+      "feedback": {
+        "pass": "The alias root is linked to math.sqrt without an intermediate name math.",
+        "fail": "A NameError for root means the alias hasn't been created yet."
+      },
+      "explanation": "The alias root is linked to math.sqrt without an intermediate name math.",
+      "caseNames": [
+        "Positive area",
+        "Zero area"
+      ]
+    },
+    "L23-E04": {
+      "title": "Collect the signature in the correct order",
+      "prompt": "Order the lines so each name is defined before use and the signature appears at the end.",
+      "examples": [
+        "It is necessary to output 'Side 9.0'."
+      ],
+      "hints": [
+        "First find the line that imports a new module.",
+        "Calculate the side before forming the signature.",
+        "print executes after assignment of message.",
+        "import math → … → message = … → …"
+      ],
+      "feedback": {
+        "pass": "Dependencies create a single order: module, number, text, output.",
+        "fail": "Read each line from left to right and check who defines the required names."
+      },
+      "explanation": "Dependencies create a single order: module, number, text, output."
+    },
+    "L23-E05": {
+      "title": "Circumference length for drawing",
+      "prompt": "Write a function circumference(radius) that returns 2πr for a non-negative radius. Take π from the math module.",
+      "examples": [
+        "Radius 3 gives approximately 18.84956.",
+        "Radius 0 gives 0."
+      ],
+      "hints": [
+        "Restore the formula from the condition.",
+        "Import the module and return the product.",
+        "math.pi is a numeric attribute.",
+        "def circumference(radius):\n    return 2 * … * …"
+      ],
+      "feedback": {
+        "pass": "math.pi provides accurate value of the constant, while a function can be called with multiple different radii.",
+        "fail": "Check that a numeric result is returned and that pi is not called as a function."
+      },
+      "explanation": "math.pi provides accurate value of the constant, while a function can be called with multiple different radii.",
+      "caseNames": [
+        "Integer radius",
+        "Degenerate circle",
+        "Floating-point radius"
+      ]
+    },
+    "L23-E06": {
+      "title": "Side and binary exponent",
+      "prompt": "Implement scale_summary(area, value). Arguments are a non-negative area and a positive number. Return a list containing the square root of the area and the logarithm of value with base 2.",
+      "examples": [
+        "For 81 and 32, the result is [9.0, 5.0]."
+      ],
+      "hints": [
+        "Each result is computed from a separate argument.",
+        "Create a list in the order 'side, exponent'.",
+        "Import sqrt and log and set the base to 2.",
+        "return [sqrt(…), log(…, …)]"
+      ],
+      "feedback": {
+        "pass": "Two math functions solve different parts of the problem, and the list maintains a defined order.",
+        "fail": "Match each position in the list with an argument. For the second number, base 2 is required."
+      },
+      "explanation": "Two math functions solve different parts of the problem, and the list maintains a defined order.",
+      "caseNames": [
+        "Square and exponent",
+        "Zero and one",
+        "Fractional side"
+      ]
+    },
+    "L23-E07": {
+      "title": "Probe for an unknown module",
+      "prompt": "In the context, there is a learning module tool and a text candidate. Set the variable found to True if candidate appears among the names returned by dir(tool), and to False otherwise.",
+      "examples": [
+        "For the math module and candidate='sqrt', the value found is True."
+      ],
+      "hints": [
+        "The task asks whether a name exists in the list.",
+        "First, get the list of names from tool.",
+        "Use 'in' to check for membership in a list; use 'dir' for a module to list its attributes.",
+        "found = candidate in …"
+      ],
+      "feedback": {
+        "pass": "Membership checking returns a boolean value for any given name.",
+        "fail": "Compare candidate with the elements returned by dir, not with the name of the module itself."
+      },
+      "explanation": "Membership checking returns a boolean value for any given name.",
+      "caseNames": [
+        "Known name",
+        "Unknown name",
+        "A constant is also an attribute"
+      ]
+    },
+    "L23-E08": {
+      "title": "Find out how to choose the upper integer bound",
+      "prompt": "What operation in the math documentation corresponds to the smallest integer that is not less than a given number? If needed, review the documentation for ceil and floor.",
+      "examples": [
+        "For input 7.1, the required value is 8."
+      ],
+      "hints": [
+        "The result must be an integer and not less than the given number.",
+        "Compare the results for 7.1 with the two adjacent integers.",
+        "ceil gives the upper bound; floor gives the lower bound.",
+        "Ignore the square root and numeric constant."
+      ],
+      "feedback": {
+        "pass": "ceil(7.1) returns 8, the smallest integer greater than or equal to 7.1.",
+        "fail": "floor gives the lower bound; sqrt computes the square root, and pi stores a constant value."
+      },
+      "explanation": "ceil(7.1) returns 8, the smallest integer greater than or equal to 7.1.",
+      "options": [
+        "math.floor",
+        "math.ceil",
+        "math.sqrt",
+        "math.pi"
+      ]
+    },
+    "L23-R01": {
+      "title": "Lower bound for height",
+      "prompt": "The function height_band(value) should return the lower integer bound of height. Import floor directly from math and use it in the calculation.",
+      "examples": [
+        "For -1.2, the required value is -2; for 2.8, the required value is 2."
+      ],
+      "hints": [
+        "Imagine a height scale with integer divisions.",
+        "Choose a division that is less than or equal to value.",
+        "floor rounds down and behaves differently from int for -1.2.",
+        "from math import …\ndef height_band(value):\n    return …"
+      ],
+      "feedback": {
+        "pass": "floor defines the lower bound even below the zero mark.",
+        "fail": "Compare the behavior on a negative fraction: simple int conversion rounds toward zero."
+      },
+      "explanation": "floor defines the lower bound even below the zero mark.",
+      "caseNames": [
+        "Below zero",
+        "Above zero",
+        "Integer height"
+      ]
+    },
+    "L23-R02": {
+      "title": "Distinguish data from the function",
+      "prompt": "There is an attribute 'value' in math. Save the result of checking whether the type of 'value' is float in is_float. Work with 'value' as a value suitable for inspection.",
+      "examples": [
+        "The constant math.pi returns True; the reference to math.sqrt returns False."
+      ],
+      "hints": [
+        "Inspect the object's type and keep the object as it is.",
+        "Compare the obtained type with float.",
+        "type(value) returns a type object. Compare it with is when you need an exact type check.",
+        "is_float = type(value) … float"
+      ],
+      "feedback": {
+        "pass": "type inspects the object without executing a function, so attributes and functions are distinguishable.",
+        "fail": "Compare the type of value; calling value() is needed only for computing the function's result."
+      },
+      "explanation": "type inspects the object without executing a function, so attributes and functions are distinguishable.",
+      "caseNames": [
+        "Constant",
+        "Square root as a function",
+        "Another constant"
+      ]
+    }
+  }
+}

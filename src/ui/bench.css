@@ -1,0 +1,79 @@
+.terminal .terminal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+}
+.terminal .terminal-label { color: var(--ink, #e4e6eb); margin: 0; }
+.terminal .terminal-state { color: var(--muted, #969da8); }
+.terminal[data-state='ok'] .terminal-state { color: var(--success, #85c69d); }
+.terminal:is([data-state='failed'],[data-state='error'],[data-state='unavailable']) .terminal-state {
+  color: var(--red, #f18f9a);
+}
+.terminal:is([data-state='timeout'],[data-state='limit']) .terminal-state { color: var(--amber, #e2b879); }
+.terminal[data-state='busy'] .terminal-state { color: var(--accent, #719cf1); }
+.terminal-channel {
+  max-height: min(16rem, 28vh);
+  overflow: auto;
+  border-top: 1px solid var(--editor-line, #30343b);
+  margin-top: .5rem;
+  padding-block: .45rem .15rem;
+}
+.terminal-channel-name {
+  color: var(--muted, #969da8);
+  font-size: .76rem;
+  font-weight: 600;
+}
+.terminal .terminal-exception .terminal-channel-name,
+.terminal .runtime-error { color: var(--red, #f18f9a); }
+.terminal .traceback { margin-top: .4rem; tab-size: 4; }
+.terminal .terminal-guide { color: var(--muted, #969da8); margin: .5rem 0 .15rem; font-size: .8rem; }
+.bench-shortcuts {
+  padding: .45rem .75rem;
+  color: var(--muted, #969da8);
+  background: var(--editor-panel, #1c1f24);
+  border-top: 1px solid var(--editor-line, #30343b);
+  font-size: .74rem;
+  line-height: 1.65;
+}
+.bench-shortcuts kbd {
+  background: var(--editor, #17191c);
+  border: 1px solid var(--editor-line, #30343b);
+  border-radius: .25rem;
+  padding: 0 .25rem;
+  color: var(--ink, #e4e6eb);
+  font-family: var(--mono, monospace);
+  font-size: .72rem;
+}
+.bench-dialog {
+  background: var(--editor, #17191c);
+  color: var(--ink, #e4e6eb);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+.bench-dialog::backdrop { background: #0e0f11; }
+.bench-dialog .bench-expanded {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  --pm-editor-min-height: 100%;
+  --pm-editor-max-height: none;
+}
+.bench-expanded .editor-space { flex: 1; display: flex; flex-direction: column; min-height: 40vh; }
+.bench-expanded .editor-space > .cm-editor { flex: 1; }
+.bench-expanded .terminal { flex: none; }
+@media (max-width: 600px) {
+  .bench-dialog .workbench-head .inline-actions { justify-content: flex-start; }
+  .bench-shortcuts { font-size: .71rem; }
+}

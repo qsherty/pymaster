@@ -1,0 +1,807 @@
+{
+  "duration": 55,
+  "id": "L14",
+  "level": 5,
+  "title": "Об’єкти, атрибути та методи",
+  "prerequisites": [
+    "L13"
+  ],
+  "introduced": [
+    "dot syntax",
+    "attribute",
+    "method reference/call",
+    "type()",
+    "help()",
+    "int.imag",
+    "bit_length()",
+    "float.as_integer_ratio()"
+  ],
+  "reviewed": [
+    "type, help, посилання на функцію, список і кортежі."
+  ],
+  "objectives": [
+    "Відрізнити значення атрибута, посилання на метод і результат виклику.",
+    "Перевіряти тип і знаходити довідку про доступну операцію.",
+    "Застосувати числові атрибути й методи, розпакувати їхній результат."
+  ],
+  "mentor": {
+    "purpose": "Крапка відкриває те, що доступне через конкретне значення. Частина таких імен дає готові дані, а частина — дії, тобто методи. Коли ти отримуєш значення нового типу, спочатку з’ясуй, що саме на ньому можна прочитати та викликати.",
+    "syntax": "object.attribute — доступ до атрибута. Для цілого числа n атрибут n.imag зберігає уявну частину, тому повертає 0. n.bit_length — посилання на метод, а n.bit_length() викликає його: результатом є кількість бітів для модуля числа, за нуля 0. Для x типу float виклик x.as_integer_ratio() повертає кортеж із точним чисельником і додатним знаменником для збереженого значення.",
+    "choice": "Використовуй type(x), якщо невідомий тип. help(x.bit_length) запитує довідку до виконання методу. help(x.bit_length()) уже отримає число. Функція len(items) викликається з аргументом; метод items.append(value) викликається через список і змінює цей список.",
+    "trace": "У x = 0.125 виклик x.as_integer_ratio() утворює (1, 8): Python зберігає 0.125 точно. Запис numerator, denominator = x.as_integer_ratio() розпаковує їх в імена. Для значень на зразок 0.1 відношення точне для збереженого float і може відрізнятися від десяткового запису 1/10.",
+    "repair": "У bits = n.bit_length збережено метод, тож із bits ще не можна робити арифметику як із числом. Додай дужки виклику. У n.imag дужки зайві, бо атрибут уже числовий. Перш ніж викликати метод невідомого значення, перевір його тип. Наприклад, у float немає методу bit_length, тому Python повідомить AttributeError."
+  },
+  "examples": [
+    {
+      "title": "Читання і виклик через крапку",
+      "code": "value = -8\nprint(value.imag)\nprint(value.bit_length())",
+      "trace": [
+        "imag уже є цілим значенням 0.",
+        "Модуль числа 8 записується у двійковому вигляді як 1000.",
+        "bit_length повертає 4."
+      ],
+      "expect": {
+        "stdout": "0\n4\n"
+      }
+    },
+    {
+      "title": "Метод можна зберегти і викликати",
+      "code": "number = 9\nmeasure = number.bit_length\nprint(measure())\nprint(type(measure()))",
+      "trace": [
+        "measure посилається на метод числа 9.",
+        "Круглі дужки викликають метод.",
+        "type від результату показує int."
+      ],
+      "expect": {
+        "stdout": "4\n<class 'int'>\n"
+      }
+    },
+    {
+      "title": "Точне відношення для 0.125",
+      "code": "x = 0.125\nnumerator, denominator = x.as_integer_ratio()\nprint(numerator, denominator)",
+      "trace": [
+        "Виклик повертає кортеж (1, 8).",
+        "Два значення розпаковано в окремі імена."
+      ],
+      "expect": {
+        "stdout": "1 8\n"
+      }
+    },
+    {
+      "title": "Атрибут не приймає дужок",
+      "code": "number = 4\nprint(number.imag())",
+      "trace": [
+        "Доступ number.imag повертає int 0.",
+        "Спроба викликати int як метод спричиняє TypeError."
+      ],
+      "expect": {
+        "error": "TypeError"
+      }
+    },
+    {
+      "title": "Метод залежить від типу",
+      "code": "x = 0.125\nprint(x.bit_length())",
+      "trace": [
+        "Значення має тип float.",
+        "Назви bit_length на ньому немає, тому виникає AttributeError."
+      ],
+      "expect": {
+        "error": "AttributeError"
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "Крапка",
+      "signature": "value.name · value.name(...)",
+      "types": "Ім’я належить типу або об’єкту; форма результату залежить від імені.",
+      "mutation": "Читання атрибута зберігає дані. Виклик залежить від методу.",
+      "applies": "Доступ до властивості або дії",
+      "keywords": [
+        "крапка",
+        "атрибут",
+        "метод",
+        "дужки"
+      ],
+      "example": "value = 9\nshow_bits = value.bit_length\nprint(show_bits())",
+      "nonexample": "value.bit_length без дужок дає метод."
+    },
+    {
+      "name": "int.imag",
+      "signature": "n.imag",
+      "types": "int; повертає int 0.",
+      "mutation": "Ціле число зберігається.",
+      "applies": "Читання уявної частини цілого",
+      "keywords": [
+        "уявна частина",
+        "атрибут",
+        "imag"
+      ],
+      "example": "n = 7\nprint(n.imag)",
+      "nonexample": "n.imag() дає TypeError."
+    },
+    {
+      "name": "int.bit_length()",
+      "signature": "n.bit_length()",
+      "types": "int; повертає цілу кількість бітів для модуля.",
+      "mutation": "Ціле число зберігається.",
+      "applies": "Розмір цілого в двійковому записі",
+      "keywords": [
+        "біт",
+        "довжина",
+        "двійковий"
+      ],
+      "example": "n = -7\nprint(n.bit_length())",
+      "nonexample": "Для нуля метод повертає 0."
+    },
+    {
+      "name": "float.as_integer_ratio()",
+      "signature": "x.as_integer_ratio()",
+      "types": "Скінченний float; повертає пару int із додатним знаменником.",
+      "mutation": "float зберігається.",
+      "applies": "Точне відношення цілих для представленого float",
+      "keywords": [
+        "дріб",
+        "чисельник",
+        "знаменник",
+        "ratio"
+      ],
+      "example": "x = 0.75\nprint(x.as_integer_ratio())",
+      "nonexample": "Точність відношення стосується значення, яке зберігає float."
+    },
+    {
+      "name": "type()",
+      "signature": "type(value)",
+      "types": "Довільне значення; повертає тип.",
+      "mutation": "Значення зберігається.",
+      "applies": "Діагностика перед доступом до методу",
+      "keywords": [
+        "тип",
+        "type",
+        "перевірка"
+      ],
+      "example": "print(type(0.125))",
+      "nonexample": "Щоб показати тип, передай результат type у print."
+    },
+    {
+      "name": "help()",
+      "signature": "help(target)",
+      "types": "Функція, метод, тип чи навчальний модуль; повертає None.",
+      "mutation": "Виводить довідку в консоль.",
+      "applies": "Перевірка доступного методу та його аргументів",
+      "keywords": [
+        "довідка",
+        "help",
+        "підпис",
+        "документація"
+      ],
+      "example": "n = 8\nhelp(n.bit_length)",
+      "nonexample": "help(n.bit_length()) показує довідку для числа, яке повернув метод."
+    }
+  ],
+  "notes": [
+    "Без круглих дужок метод можна передати в help або зберегти для пізнішого виклику.",
+    "Постав значення у змінну перед зверненням через крапку. Це особливо зручно з числовими літералами.",
+    "as_integer_ratio повертає точне відношення для значення float, яке фактично зберігається."
+  ],
+  "summary": "Ти розрізняєш читання даних, посилання на дію та її виклик. Тип і довідка допомагають з’ясувати доступні операції, а числові методи можуть повертати кортеж.",
+  "skills": [
+    {
+      "id": "L14.practice",
+      "label": "Вибір атрибута й виклик методу"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "L14-E01",
+      "title": "Після крапки",
+      "prompt": "Запиши один рядок виводу.\n\nn = -4\nprint(n.imag, n.bit_length())",
+      "format": "prediction",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "Двійковий запис числа 4 — 100."
+      ],
+      "grade": {
+        "kind": "trace",
+        "answer": "0 3"
+      },
+      "hints": [
+        "Обидві частини стосуються int.",
+        "imag уже є числом.",
+        "bit_length рахує біти модуля.",
+        "Перший результат — 0."
+      ],
+      "feedback": {
+        "pass": "Атрибут повернув 0, а викликаний метод — 3.",
+        "fail": "Знак мінус не додає біта до bit_length."
+      }
+    },
+    {
+      "id": "L14-E02",
+      "title": "Довідка про метод",
+      "prompt": "Дано amount = 9. Яка команда покаже саме довідку про bit_length?",
+      "format": "choice",
+      "family": "documentation",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "Передай об’єкт методу як аргумент довідки."
+      ],
+      "grade": {
+        "kind": "choice",
+        "options": [
+          "help(amount.bit_length())",
+          "type(amount.bit_length())",
+          "help(amount.bit_length)",
+          "amount.bit_length()"
+        ],
+        "answer": 2
+      },
+      "hints": [
+        "Тобі потрібен вивід довідки.",
+        "Викликати сам bit_length перед цим зайве.",
+        "help приймає посилання на метод.",
+        "Шукай help із крапкою та без внутрішніх круглих дужок."
+      ],
+      "feedback": {
+        "pass": "help отримав саме метод.",
+        "fail": "Коли дужки ставляться після bit_length, довідка бачить уже число."
+      }
+    },
+    {
+      "id": "L14-E03",
+      "title": "Потрібний розмір цілого",
+      "prompt": "Дано integer типу int. Запиши вираз, який поверне кількість бітів модуля.",
+      "format": "recall",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "Для integer = -8 очікуємо 4."
+      ],
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Від’ємне число",
+            "setup": "integer = -8",
+            "expected": 4
+          },
+          {
+            "name": "Нуль",
+            "setup": "integer = 0",
+            "expected": 0
+          },
+          {
+            "name": "Додатне число",
+            "setup": "integer = 7",
+            "expected": 3
+          }
+        ]
+      },
+      "hints": [
+        "Дія доступна у самого числа.",
+        "Звернися до методу через крапку.",
+        "Назва методу bit_length.",
+        "integer.bit_length___"
+      ],
+      "feedback": {
+        "pass": "Викликано метод і отримано число бітів.",
+        "fail": "Перевір, що після назви методу є дужки."
+      }
+    },
+    {
+      "id": "L14-E04",
+      "title": "Полагодь розрахунок розміру",
+      "prompt": "Дано n типу int. Виправ код, щоб bits містив кількість бітів модуля n, а reserved — цю кількість плюс один резервний біт.",
+      "format": "code",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "bits = n.bit_length\nreserved = bits + 1",
+      "examples": [
+        "Для n = 7 очікуємо bits = 3, reserved = 4."
+      ],
+      "grade": {
+        "kind": "state",
+        "cases": [
+          {
+            "name": "Малий код",
+            "setup": "n = 7",
+            "state": {
+              "bits": 3,
+              "reserved": 4
+            }
+          },
+          {
+            "name": "Нульовий код",
+            "setup": "n = 0",
+            "state": {
+              "bits": 0,
+              "reserved": 1
+            }
+          },
+          {
+            "name": "Зі знаком",
+            "setup": "n = -16",
+            "state": {
+              "bits": 5,
+              "reserved": 6
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Якого типу значення зараз у bits?",
+        "Потрібен результат дії, щоб виконати +.",
+        "Застосуй дужки виклику методу.",
+        "bits = n.bit_length___"
+      ],
+      "feedback": {
+        "pass": "У bits тепер числовий результат виклику, тому додавання працює.",
+        "fail": "Посилання на метод не можна додати до числа."
+      }
+    },
+    {
+      "id": "L14-E05",
+      "title": "Знаменник точного відношення",
+      "prompt": "Дано x типу float. Запиши один вираз, що повертає лише знаменник точного відношення. В одній операції виклич потрібний метод, в іншій дістань елемент отриманого кортежу.",
+      "format": "recall",
+      "family": "ratio",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "Для x = 0.125 очікуємо 8."
+      ],
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Восьма частина",
+            "setup": "x = 0.125",
+            "expected": 8
+          },
+          {
+            "name": "Від’ємне число",
+            "setup": "x = -1.25",
+            "expected": 4
+          },
+          {
+            "name": "З нульовою дробовою частиною",
+            "setup": "x = 2.0",
+            "expected": 1
+          }
+        ],
+        "syntax": [
+          "Call",
+          "Subscript"
+        ]
+      },
+      "hints": [
+        "Знаменник — друга частина відношення.",
+        "Спочатку дістань пару, а потім вибери один елемент.",
+        "Метод as_integer_ratio() дає кортеж, індексація починається з нуля.",
+        "x.as_integer_ratio()[…]"
+      ],
+      "feedback": {
+        "pass": "Прочитано другий елемент пари після виклику методу.",
+        "fail": "Потрібне одне ціле число. Перевір позицію знаменника."
+      }
+    },
+    {
+      "id": "L14-E06",
+      "title": "Запиши частку у вигляді дробу",
+      "prompt": "Напиши fraction_label(value). value — скінченний float. Розпакуй його чисельник і знаменник та поверни один рядок у вигляді «чисельник/знаменник» без пробілів.",
+      "format": "code",
+      "family": "ratio",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "fraction_label(0.125) → \"1/8\"."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Восьма частина",
+            "args": [
+              0.125
+            ],
+            "expected": "1/8"
+          },
+          {
+            "name": "Від’ємна частка",
+            "args": [
+              -1.25
+            ],
+            "expected": "-5/4"
+          },
+          {
+            "name": "Нуль",
+            "args": [
+              0
+            ],
+            "expected": "0/1"
+          }
+        ],
+        "entry": "fraction_label"
+      },
+      "hints": [
+        "Спочатку отримай пару цілих.",
+        "Розпакуй її і перетвори обидва числа на текст.",
+        "Встав між текстовими частинами рядок \"/\".",
+        "numerator, denominator = value.___()\nreturn str(numerator) + \"/\" + str(___)"
+      ],
+      "feedback": {
+        "pass": "Результат показує обидві частини точного відношення з одним роздільником.",
+        "fail": "Перевір, що повертаєш рядок, а не друкуєш його або ділиш два числа."
+      }
+    },
+    {
+      "id": "L14-E07",
+      "title": "Підпис цілого числа",
+      "prompt": "Створи функцію profile_int(number). Поверни пару (уявна частина, кількість бітів модуля) як кортеж. number є цілим.",
+      "format": "code",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "profile_int(-9) → (0, 4)."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Від’ємне число",
+            "args": [
+              -9
+            ],
+            "expected": {
+              "$tuple": [
+                0,
+                4
+              ]
+            }
+          },
+          {
+            "name": "Нуль",
+            "args": [
+              0
+            ],
+            "expected": {
+              "$tuple": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "name": "Один біт",
+            "args": [
+              1
+            ],
+            "expected": {
+              "$tuple": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "entry": "profile_int"
+      },
+      "hints": [
+        "У пари два незалежні елементи.",
+        "Уявна частина вже доступна як атрибут.",
+        "Другий результат дістає метод, який треба викликати.",
+        "return number.imag, number.___()"
+      ],
+      "feedback": {
+        "pass": "Атрибут і результат методу повернуто як кортеж.",
+        "fail": "Постав круглі дужки після bit_length. Для imag вони не потрібні."
+      }
+    },
+    {
+      "id": "L14-E08",
+      "title": "Журнал довжин",
+      "prompt": "Напиши log_bits(entries, number), яка додає кількість бітів модуля number наприкінці початкового списку entries. Поверни нову довжину цього списку. number є цілим.",
+      "format": "code",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "Для entries = [2], number = 7 список стає [2, 3], функція повертає 2."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Доповнення журналу",
+            "args": [
+              [
+                2
+              ],
+              7
+            ],
+            "expected": 2,
+            "state": {
+              "$args": [
+                [
+                  2,
+                  3
+                ],
+                7
+              ]
+            }
+          },
+          {
+            "name": "Перший запис",
+            "args": [
+              [],
+              -8
+            ],
+            "expected": 1,
+            "state": {
+              "$args": [
+                [
+                  4
+                ],
+                -8
+              ]
+            }
+          },
+          {
+            "name": "Біти нуля",
+            "args": [
+              [
+                5,
+                3
+              ],
+              0
+            ],
+            "expected": 3,
+            "state": {
+              "$args": [
+                [
+                  5,
+                  3,
+                  0
+                ],
+                0
+              ]
+            }
+          }
+        ],
+        "entry": "log_bits"
+      },
+      "hints": [
+        "Знайди числовий результат через number.",
+        "Додай його методом на entries.",
+        "Довжину бери функцією len після додавання.",
+        "entries.append(number.___())\nreturn len(___)"
+      ],
+      "feedback": {
+        "pass": "Методи застосовано до об’єктів відповідного типу, а довжина враховує новий запис.",
+        "fail": "Перевір, на якому об’єкті викликається кожен метод, і не присвоюй результат append."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "L14-R01",
+      "title": "Ціле значення у вимірюванні",
+      "prompt": "Напиши is_whole(value) для скінченного float. Використай пару від as_integer_ratio() і поверни True, якщо знаменник дорівнює 1, інакше False.",
+      "format": "code",
+      "family": "ratio",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "is_whole(-2.0) → True, is_whole(0.125) → False."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Від’ємне ціле",
+            "args": [
+              -2
+            ],
+            "expected": true
+          },
+          {
+            "name": "Дріб",
+            "args": [
+              0.125
+            ],
+            "expected": false
+          },
+          {
+            "name": "Нуль",
+            "args": [
+              0
+            ],
+            "expected": true
+          },
+          {
+            "name": "Додатна дробова частина",
+            "args": [
+              3.5
+            ],
+            "expected": false
+          }
+        ],
+        "entry": "is_whole"
+      },
+      "hints": [
+        "Зверни увагу на знаменник, не на знак.",
+        "Візьми відношення цілих і дістань другий елемент.",
+        "Порівняння з одиницею поверне bool.",
+        "numerator, denominator = value.___()\nreturn denominator == ___"
+      ],
+      "feedback": {
+        "pass": "Відношення розрізняє цілі й дробові значення.",
+        "fail": "Потрібна перевірка знаменника. Чисельник може бути нулем."
+      }
+    },
+    {
+      "id": "L14-R02",
+      "title": "Кількість місць для коду",
+      "prompt": "Напиши fits(number, capacity) для цілого number та невід’ємного цілого capacity. Поверни True, якщо кількість бітів модуля number не перевищує capacity.",
+      "format": "code",
+      "family": "number-method",
+      "skills": [
+        "L14.practice"
+      ],
+      "prerequisites": [
+        "L13"
+      ],
+      "starter": "",
+      "examples": [
+        "fits(-8, 3) → False, fits(-8, 4) → True."
+      ],
+      "grade": {
+        "kind": "function",
+        "cases": [
+          {
+            "name": "Замало бітів",
+            "args": [
+              -8,
+              3
+            ],
+            "expected": false
+          },
+          {
+            "name": "Рівно потрібно",
+            "args": [
+              -8,
+              4
+            ],
+            "expected": true
+          },
+          {
+            "name": "Нуль бітів",
+            "args": [
+              0,
+              0
+            ],
+            "expected": true
+          },
+          {
+            "name": "Є запас",
+            "args": [
+              3,
+              8
+            ],
+            "expected": true
+          }
+        ],
+        "entry": "fits"
+      },
+      "hints": [
+        "Порівняй необхідний розмір і наявний.",
+        "bit_length поверне необхідні біти.",
+        "Точна рівність має проходити.",
+        "return number.bit_length() ___ capacity"
+      ],
+      "feedback": {
+        "pass": "Гранична рівність і випадок нуля враховані.",
+        "fail": "Використай <=, щоб дозволити точну рівність."
+      }
+    }
+  ],
+  "checkpoint": [
+    "L14-E03",
+    "L14-E04",
+    "L14-E05",
+    "L14-E06",
+    "L14-E07"
+  ],
+  "solutions": {
+    "L14-E01": {
+      "answer": "0 3",
+      "explanation": "Потрібні три біти для модуля 4. Уявна частина цілого дорівнює нулю."
+    },
+    "L14-E02": {
+      "answer": 2,
+      "explanation": "У help(amount.bit_length) обчислено доступ до методу, а виклик виконується тільки для help."
+    },
+    "L14-E03": {
+      "answer": "integer.bit_length()",
+      "explanation": "bit_length рахує біти модуля, а нуль обробляє як спеціальний випадок."
+    },
+    "L14-E04": {
+      "answer": "bits = n.bit_length()\nreserved = bits + 1",
+      "explanation": "Після виклику у bits лежить int. reserved є окремим обчисленим значенням."
+    },
+    "L14-E05": {
+      "answer": "x.as_integer_ratio()[1]",
+      "explanation": "Метод повертає пару, з якої індекс 1 дістає додатний знаменник."
+    },
+    "L14-E06": {
+      "answer": "def fraction_label(value):\n    numerator, denominator = float(value).as_integer_ratio()\n    return str(numerator) + \"/\" + str(denominator)",
+      "explanation": "Метод дає два числа. Перетворення str дозволяє склеїти їх через /. float(value) також підтримує цілий 0 як аргумент із тим самим значенням."
+    },
+    "L14-E07": {
+      "answer": "def profile_int(number):\n    return number.imag, number.bit_length()",
+      "explanation": "Доступ imag дає значення напряму. bit_length() обчислює цілу кількість бітів."
+    },
+    "L14-E08": {
+      "answer": "def log_bits(entries, number):\n    entries.append(number.bit_length())\n    return len(entries)",
+      "explanation": "Внутрішній виклик дає число, append додає його до списку, а len читає поточну довжину."
+    },
+    "L14-R01": {
+      "answer": "def is_whole(value):\n    numerator, denominator = value.as_integer_ratio()\n    return denominator == 1",
+      "explanation": "Метод повертає скорочене відношення. Знаменник 1 означає ціле число."
+    },
+    "L14-R02": {
+      "answer": "def fits(number, capacity):\n    return number.bit_length() <= capacity",
+      "explanation": "Порівняння застосовано до числового результату методу та наявної місткості."
+    }
+  }
+}

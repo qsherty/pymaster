@@ -1,0 +1,775 @@
+{
+  "id": "L28",
+  "level": 11,
+  "title": "Проєктування без шаблону",
+  "prerequisites": [
+    "L27"
+  ],
+  "introduced": [
+    "requirements",
+    "input/output",
+    "data model",
+    "function boundaries",
+    "tests"
+  ],
+  "reviewed": [
+    "Словник і вкладені дані",
+    "Чисті функції та assert",
+    "Цикли, фільтр і min з key"
+  ],
+  "objectives": [
+    "Підготувати короткий алгоритм за вимогами до програми",
+    "Обрати модель даних, межі відповідальності і тестові випадки",
+    "Обґрунтувати обробку порожнього набору та нічиєї"
+  ],
+  "skills": [
+    {
+      "id": "L28-application",
+      "label": "Проєктувати контракт функції та перевіряти його з нуля"
+    }
+  ],
+  "duration": 80,
+  "extension": true,
+  "mentor": {
+    "purpose": "Уяви програму для читального клубу, що підсумовує час читання. Перед кодом уточни, що таке запис, які записи враховуються, у якому вигляді потрібен підсумок і що станеться з порожнім списком.",
+    "syntax": "Напиши контракт словами: «отримую список словників з полями назва і хвилини; повертаю словник із сумою й кількістю». Окремо зафіксуй, чи можна змінювати передані дані. Контракт повідомляє, як користуватись функцією.",
+    "choice": "Список пасує, коли записи мають порядок і можуть повторюватись. Словник зручний для доступу за унікальним ключем; однакова назва як ключ може замінити попередній запис. Винеси в окрему функцію дію, яку можна перевірити на власних входах.",
+    "trace": "Для записів 6, 0, 14 і правила «рахуємо лише додатні» спочатку познач ті, що залишаються: 6 і 14. Потім отримай суму 20 та кількість 2. Без записів очікуй 0 та 0. Після складання прикладу переходь до реалізації.",
+    "repair": "Якщо функція рахує і друкує, а тест хоче прочитати результат, зроби обчислення окремою функцією з return. Сформулюй одну конкретну межу і приклад проти неї. Для порога 10 окремо спробуй 9, 10 і 11."
+  },
+  "examples": [
+    {
+      "title": "Спочатку поведінка, потім інтеграція",
+      "code": "def minutes_total(entries):\n    total = 0\n    for entry in entries:\n        if entry['minutes'] > 0:\n            total += entry['minutes']\n    return total\n\nassert minutes_total([]) == 0\nprint(minutes_total([{'minutes': 6}, {'minutes': 0}, {'minutes': 14}]))",
+      "expect": {
+        "stdout": "20\n"
+      },
+      "trace": [
+        "Початковий підсумок однаково підходить для порожнього і непорожнього списку.",
+        "Число 0 пропускаємо, додатні 6 і 14 дають 20."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "Контракт функції",
+      "signature": "вхід → результат, помилки й зміни",
+      "types": "Типи та обмеження погоджуються до реалізації",
+      "mutation": "Фіксуй, чи функція змінює вхід",
+      "applies": "Для задач і допоміжних функцій",
+      "keywords": [
+        "умова",
+        "контракт",
+        "очікування"
+      ],
+      "example": "def minutes_total(entries):\n    …",
+      "nonexample": "Поверну «щось корисне» — немає перевірного очікування."
+    },
+    {
+      "name": "Граничний тест",
+      "signature": "assert call(boundary) == expected",
+      "types": "Булевий вираз перевіряє дані на межі",
+      "mutation": "Піднімає AssertionError, якщо вираз хибний",
+      "applies": "Тести правил, меж і порожніх входів",
+      "keywords": [
+        "межа",
+        "тест",
+        "порожньо"
+      ],
+      "example": "assert minutes_total([]) == 0"
+    }
+  ],
+  "notes": [
+    "До коду випиши 4–7 кроків і по одному прикладу звичайного, порожнього та неоднозначного входу.",
+    "Тест має називати очікуваний результат до виконання програми.",
+    "Для коротких перевірок обчислення повертай структуроване значення, представлення залиш зовнішньому коду."
+  ],
+  "tasks": [
+    {
+      "id": "L28-E01",
+      "format": "prediction",
+      "title": "Повтор назви впливає на дані",
+      "prompt": "Передбач вивід.\n\nvisits = {'Оля': 10, 'Іван': 5}\nvisits['Оля'] = 4\nprint(len(visits), visits['Оля'])",
+      "grade": {
+        "kind": "trace",
+        "answer": "2 4"
+      },
+      "hints": [
+        "Подумай, чи це третій запис у цьому словнику.",
+        "Перевір наявність ключа перед присвоєнням.",
+        "Присвоєння за наявним ключем замінює значення.",
+        "Підрахуй ключі й прочитай поточне значення Олі."
+      ],
+      "feedback": {
+        "pass": "Словник має два ключі, і для Олі збережено останнє значення.",
+        "fail": "Якщо очікуєш 3, переглянь, чи ключ може повторитися в словнику."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e1",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E02",
+      "format": "recall",
+      "title": "Відбір точного порога",
+      "prompt": "Для переданих `rows` напиши один вираз, що повертає список хвилин від `cutoff` включно, у вхідному порядку. Кожен рядок — словник з ключем `minutes`.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "Нижче і на межі",
+            "expected": [
+              10,
+              17
+            ],
+            "setup": "rows = [{'minutes': 9}, {'minutes': 10}, {'minutes': 17}]\ncutoff = 10"
+          },
+          {
+            "name": "Порожній вхід",
+            "expected": [],
+            "setup": "rows = []\ncutoff = 0"
+          },
+          {
+            "name": "Поріг змінився",
+            "expected": [
+              2,
+              2
+            ],
+            "setup": "rows = [{'minutes': 2}, {'minutes': 1}, {'minutes': 2}]\ncutoff = 2"
+          }
+        ]
+      },
+      "hints": [
+        "Вибери значення з кожного запису, що проходить умову.",
+        "Проходь список один раз, поріг перевіряй перед включенням.",
+        "Генератор списку поєднує вираз, for та if.",
+        "[… for row in rows if … >= cutoff]"
+      ],
+      "feedback": {
+        "pass": "Фільтр зберігає порядок і пропускає рівно потрібні значення.",
+        "fail": "Поріг включний, і потрібна кількість хвилин, а не весь словник."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-select",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E03",
+      "format": "code",
+      "title": "Звіт читального клубу",
+      "prompt": "Створи `reading_stats(entries)`. Кожен запис має поля `title` і `minutes` (ціле число). Поверни словник з `total` і `count` для додатних тривалостей. Не змінюй входи.",
+      "grade": {
+        "kind": "function",
+        "entry": "reading_stats",
+        "cases": [
+          {
+            "name": "Дані з нулем",
+            "expected": {
+              "total": 20,
+              "count": 2
+            },
+            "args": [
+              [
+                {
+                  "title": "A",
+                  "minutes": 6
+                },
+                {
+                  "title": "B",
+                  "minutes": 0
+                },
+                {
+                  "title": "C",
+                  "minutes": 14
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Повторювані назви",
+            "expected": {
+              "total": 4,
+              "count": 2
+            },
+            "args": [
+              [
+                {
+                  "title": "A",
+                  "minutes": 1
+                },
+                {
+                  "title": "A",
+                  "minutes": 3
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Порожньо",
+            "expected": {
+              "total": 0,
+              "count": 0
+            },
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "Повернення нуля",
+            "expected": {
+              "total": 0,
+              "count": 0
+            },
+            "args": [
+              [
+                {
+                  "title": "A",
+                  "minutes": -2
+                }
+              ]
+            ],
+            "state": {
+              "$args": [
+                [
+                  {
+                    "title": "A",
+                    "minutes": -2
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Не потрібно групувати назви, рахуються записи.",
+        "Вибери додатні хвилини і лише потім рахуй.",
+        "sum та len працюють на одному відібраному списку.",
+        "def reading_stats(entries):\n    positive = …\n    return {'total': …, 'count': …}"
+      ],
+      "feedback": {
+        "pass": "Підсумок працює і для повторів, і для порожнього списку.",
+        "fail": "Перевір, чи не порахував нульові або від’ємні записи."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-aggregate",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E04",
+      "format": "code",
+      "title": "Перша найкоротша сесія",
+      "prompt": "Створи `first_shortest(entries)` для списку словників з `title` і додатними `minutes`. Поверни назву першої найкоротшої сесії. Для порожнього списку поверни None.",
+      "grade": {
+        "kind": "function",
+        "entry": "first_shortest",
+        "cases": [
+          {
+            "name": "Звичайна",
+            "expected": "Книга",
+            "args": [
+              [
+                {
+                  "title": "Гра",
+                  "minutes": 5
+                },
+                {
+                  "title": "Книга",
+                  "minutes": 3
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Нічия",
+            "expected": "Z",
+            "args": [
+              [
+                {
+                  "title": "Z",
+                  "minutes": 2
+                },
+                {
+                  "title": "A",
+                  "minutes": 2
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Порожня",
+            "expected": null,
+            "args": [
+              []
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Спершу визнач поведінку без кандидатів.",
+        "Порівняй за тривалістю, а віддай поле title.",
+        "min із key повертає перший початковий запис у нічию.",
+        "if not entries:\n    return None\nreturn min(entries, key=…)['title']"
+      ],
+      "feedback": {
+        "pass": "Знайдений запис дає назву, а нічию вирішує порядок.",
+        "fail": "min порожнього списку дасть ValueError, якщо пропустити guard."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e4",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E05",
+      "format": "code",
+      "title": "Три тести перед підключенням",
+      "prompt": "У середовищі визначено `level(minutes)`: від 30 хв повертає `'довга'`, для 1–29 — `'коротка'`, для 0 і менше — `'немає'`. Напиши assert для 0, 29 і 30 з точними очікуваними рядками. Перевірка підміняє реалізацію, щоб кожна з трьох помилок викликала AssertionError.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Правильна реалізація",
+            "setup": "def level(minutes):\n    if minutes <= 0:\n        return 'немає'\n    if minutes < 30:\n        return 'коротка'\n    return 'довга'",
+            "stdout": ""
+          },
+          {
+            "name": "Хибний нуль",
+            "setup": "def level(minutes):\n    if minutes < 30:\n        return 'коротка'\n    return 'довга'",
+            "error": "AssertionError"
+          },
+          {
+            "name": "Перед межею",
+            "setup": "def level(minutes):\n    if minutes <= 0:\n        return 'немає'\n    if minutes < 29:\n        return 'коротка'\n    return 'довга'",
+            "error": "AssertionError"
+          },
+          {
+            "name": "На межі",
+            "setup": "def level(minutes):\n    if minutes <= 0:\n        return 'немає'\n    if minutes <= 30:\n        return 'коротка'\n    return 'довга'",
+            "error": "AssertionError"
+          }
+        ]
+      },
+      "hints": [
+        "Визнач очікування вручну до запуску.",
+        "Кожна перевірка фіксує одну межу.",
+        "assert порівнює виклик функції з рядком.",
+        "assert level(…) == '…'"
+      ],
+      "feedback": {
+        "pass": "Три тести відрізнили правильне правило від трьох граничних помилок.",
+        "fail": "Перевір 0, 29 і 30 окремо, у тому числі значення на самій межі."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e5",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E06",
+      "format": "code",
+      "title": "Дві незалежні межі відповідальності",
+      "prompt": "Створи `ticket_cost(count, rate)` і `total_with_fee(count, rate, fee)`. Перша повертає вартість квитків; друга повертає ту саму вартість зі збором, якщо count > 0, інакше нуль. Надрукуй обидва результати для наданих `count`, `rate`, `fee`, по одному на рядок. Виклич ticket_cost у другій функції.",
+      "grade": {
+        "kind": "output",
+        "cases": [
+          {
+            "name": "Є бронь",
+            "setup": "count = 3\nrate = 12\nfee = 4",
+            "stdout": "36\n40\n"
+          },
+          {
+            "name": "Без квитків",
+            "setup": "count = 0\nrate = 2\nfee = 8",
+            "stdout": "0\n0\n"
+          },
+          {
+            "name": "Без збору",
+            "setup": "count = 3\nrate = 9\nfee = 0",
+            "stdout": "27\n27\n"
+          }
+        ]
+      },
+      "hints": [
+        "Дві функції мають різні контракти.",
+        "Відділи ціну квитків від правила збору.",
+        "Лише друга функція вирішує, чи додати fee.",
+        "def total_with_fee(count, rate, fee):\n    if …:\n        return 0\n    return ticket_cost(…) + fee"
+      ],
+      "feedback": {
+        "pass": "Збір не виникає без квитків, а спільна формула використовується двічі.",
+        "fail": "Перевір нуль квитків при ненульовому зборі."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e6",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-E07",
+      "format": "code",
+      "title": "Полагодь стирання повторів",
+      "prompt": "Функція `time_by_reader(entries)` має складати хвилини за іменами. Виправ її, щоб однаковий читач міг мати кілька записів. Вхід — список словників з `reader` та `minutes`.",
+      "grade": {
+        "kind": "function",
+        "entry": "time_by_reader",
+        "cases": [
+          {
+            "name": "Повтор",
+            "expected": {
+              "А": 8,
+              "Б": 4
+            },
+            "args": [
+              [
+                {
+                  "reader": "А",
+                  "minutes": 2
+                },
+                {
+                  "reader": "Б",
+                  "minutes": 4
+                },
+                {
+                  "reader": "А",
+                  "minutes": 6
+                }
+              ]
+            ]
+          },
+          {
+            "name": "Порожньо",
+            "expected": {},
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "Читач лише з нулем",
+            "expected": {
+              "А": 0
+            },
+            "args": [
+              [
+                {
+                  "reader": "А",
+                  "minutes": 0
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Присвоєння нового часу замінює попередній.",
+        "Створи початковий нуль лише для нового читача.",
+        "Використай in для ключа і += для накопичення.",
+        "if reader not in totals:\n    totals[reader] = 0\ntotals[reader] += …"
+      ],
+      "feedback": {
+        "pass": "Повторний ключ додає дані замість заміни.",
+        "fail": "Якщо відповідь показує лише останній час читача, повторно перевір оператор."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e7",
+      "starter": "def time_by_reader(entries):\n    totals = {}\n    for row in entries:\n        totals[row['reader']] = row['minutes']\n    return totals",
+      "examples": []
+    },
+    {
+      "id": "L28-E08",
+      "format": "code",
+      "title": "Зміна вимоги без зміни входу",
+      "prompt": "Створи `headlines(entries, limit)`: поверни назви статей, що мають щонайменше limit переглядів; після кожної назви додай `'!'`, коли переглядів удвічі більше за limit або ще більше. `limit` додатний, поля `title`, `views`. Збережи порядок.",
+      "grade": {
+        "kind": "function",
+        "entry": "headlines",
+        "cases": [
+          {
+            "name": "Змішаний список",
+            "expected": [
+              "B",
+              "C!"
+            ],
+            "args": [
+              [
+                {
+                  "title": "A",
+                  "views": 4
+                },
+                {
+                  "title": "B",
+                  "views": 5
+                },
+                {
+                  "title": "C",
+                  "views": 10
+                }
+              ],
+              5
+            ]
+          },
+          {
+            "name": "Порожній",
+            "expected": [],
+            "args": [
+              [],
+              3
+            ]
+          },
+          {
+            "name": "Дві межі",
+            "expected": [
+              "A",
+              "B!"
+            ],
+            "args": [
+              [
+                {
+                  "title": "A",
+                  "views": 3
+                },
+                {
+                  "title": "B",
+                  "views": 4
+                }
+              ],
+              2
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Є критерій відбору й окреме правило для позначки.",
+        "Спершу пропускай записи під порогом, потім перевір другий поріг.",
+        "append додає підготовлену назву один раз.",
+        "if entry['views'] >= limit:\n    title = …\n    if …:\n        title += '!'\n    selected.append(title)"
+      ],
+      "feedback": {
+        "pass": "Зміна представлення не впливає на вибір і порядок.",
+        "fail": "Назва на подвійному порозі вже має отримати позначку."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-e8",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "L28-R01",
+      "format": "recall",
+      "title": "Відбери ключ і значення",
+      "prompt": "Напиши один вираз, який будує новий словник з уже наданого `scores`, залишаючи учасників з балами 5 або більше.",
+      "grade": {
+        "kind": "expression",
+        "cases": [
+          {
+            "name": "На межі",
+            "expected": {
+              "Aya": 5
+            },
+            "setup": "scores = {'Aya': 5, 'Ben': 4}"
+          },
+          {
+            "name": "Порожній",
+            "expected": {},
+            "setup": "scores = {}"
+          },
+          {
+            "name": "Різні бали",
+            "expected": {
+              "Marta": 9,
+              "Halyna": 12
+            },
+            "setup": "scores = {'Marta': 9, 'Halyna': 12, 'Bohdan': 0}"
+          }
+        ]
+      },
+      "hints": [
+        "У результаті лишаються імена і бали.",
+        "Отримай пари з вхідного словника й перевір бали.",
+        "Використай items і генератор словника.",
+        "{person: score for … in scores.items() if …}"
+      ],
+      "feedback": {
+        "pass": "Новий словник зберігає відповідні пари без зміни входу.",
+        "fail": "Зверни увагу на тип результату та включність п’яти."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-select",
+      "starter": "",
+      "examples": []
+    },
+    {
+      "id": "L28-R02",
+      "format": "code",
+      "title": "Звіт вікна спостережень",
+      "prompt": "Створи `sensor_report(readings, limit)` для списку чисел. Поверни словник `{'above': кількість, 'below_or_equal': решта}` для значень строго вище limit. Враховуй повтори.",
+      "grade": {
+        "kind": "function",
+        "entry": "sensor_report",
+        "cases": [
+          {
+            "name": "Значення з межею",
+            "expected": {
+              "above": 1,
+              "below_or_equal": 3
+            },
+            "args": [
+              [
+                3,
+                5,
+                5,
+                9
+              ],
+              5
+            ]
+          },
+          {
+            "name": "Порожньо",
+            "expected": {
+              "above": 0,
+              "below_or_equal": 0
+            },
+            "args": [
+              [],
+              0
+            ]
+          },
+          {
+            "name": "Від’ємні",
+            "expected": {
+              "above": 1,
+              "below_or_equal": 2
+            },
+            "args": [
+              [
+                -2,
+                -3,
+                -3
+              ],
+              -3
+            ]
+          }
+        ]
+      },
+      "hints": [
+        "Усі спостереження належать рівно одній групі.",
+        "Підрахуй ті, що вище межі; решта може бути різницею.",
+        "Рівні межі входять у below_or_equal.",
+        "above = …\nreturn {'above': above, 'below_or_equal': …}"
+      ],
+      "feedback": {
+        "pass": "Дві групи разом містять усі спостереження.",
+        "fail": "Порівняй окремо значення на межі й повтори."
+      },
+      "prerequisites": [
+        "L27"
+      ],
+      "skills": [
+        "L28-application"
+      ],
+      "family": "L28-aggregate",
+      "starter": "",
+      "examples": []
+    }
+  ],
+  "checkpoint": [
+    "L28-E02",
+    "L28-E03",
+    "L28-E04",
+    "L28-E05",
+    "L28-E08"
+  ],
+  "summary": "Контракт і приклади визначають межу функції. Перевір цю межу до інтеграції і залишай додаткові рішення зовнішньому коду.",
+  "solutions": {
+    "L28-E01": {
+      "answer": "2 4",
+      "explanation": "Словник має два ключі, і для Олі збережено останнє значення."
+    },
+    "L28-E02": {
+      "answer": "[row['minutes'] for row in rows if row['minutes'] >= cutoff]",
+      "explanation": "Фільтр зберігає порядок і пропускає рівно потрібні значення."
+    },
+    "L28-E03": {
+      "answer": "def reading_stats(entries):\n    positive = [row['minutes'] for row in entries if row['minutes'] > 0]\n    return {'total': sum(positive), 'count': len(positive)}",
+      "explanation": "Підсумок працює і для повторів, і для порожнього списку."
+    },
+    "L28-E04": {
+      "answer": "def first_shortest(entries):\n    if not entries:\n        return None\n    def duration(row):\n        return row['minutes']\n    return min(entries, key=duration)['title']",
+      "explanation": "Знайдений запис дає назву, а нічию вирішує порядок."
+    },
+    "L28-E05": {
+      "answer": "assert level(0) == 'немає'\nassert level(29) == 'коротка'\nassert level(30) == 'довга'",
+      "explanation": "Три тести відрізнили правильне правило від трьох граничних помилок."
+    },
+    "L28-E06": {
+      "answer": "def ticket_cost(count, rate):\n    return count * rate\n\ndef total_with_fee(count, rate, fee):\n    if count <= 0:\n        return 0\n    return ticket_cost(count, rate) + fee\n\nprint(ticket_cost(count, rate))\nprint(total_with_fee(count, rate, fee))",
+      "explanation": "Збір не виникає без квитків, а спільна формула використовується двічі."
+    },
+    "L28-E07": {
+      "answer": "def time_by_reader(entries):\n    totals = {}\n    for row in entries:\n        reader = row['reader']\n        if reader not in totals:\n            totals[reader] = 0\n        totals[reader] += row['minutes']\n    return totals",
+      "explanation": "Повторний ключ додає дані замість заміни."
+    },
+    "L28-E08": {
+      "answer": "def headlines(entries, limit):\n    selected = []\n    for entry in entries:\n        if entry['views'] >= limit:\n            title = entry['title']\n            if entry['views'] >= 2 * limit:\n                title += '!'\n            selected.append(title)\n    return selected",
+      "explanation": "Зміна представлення не впливає на вибір і порядок."
+    },
+    "L28-R01": {
+      "answer": "{person: score for person, score in scores.items() if score >= 5}",
+      "explanation": "Новий словник зберігає відповідні пари без зміни входу."
+    },
+    "L28-R02": {
+      "answer": "def sensor_report(readings, limit):\n    above = len([value for value in readings if value > limit])\n    return {'above': above, 'below_or_equal': len(readings) - above}",
+      "explanation": "Дві групи разом містять усі спостереження."
+    }
+  }
+}

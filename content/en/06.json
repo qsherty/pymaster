@@ -1,0 +1,284 @@
+{
+  "title": "Documentation and functions as arguments",
+  "summary": "Use help to look up the function itself. Pass a function as key to compare by one criterion and return the original value.",
+  "id": "L06",
+  "objectives": [
+    "Read a signature and a docstring",
+    "Distinguish a function reference from the result of a call",
+    "Use the named key argument of max with a function you write"
+  ],
+  "reviewed": [
+    "Keyword arguments",
+    "Functions and local parameters",
+    "Remainder after division"
+  ],
+  "notes": [
+    "The help signature `round(number, ndigits=None)` shows that the second argument is optional.",
+    "Comparing by abs and returning the result of abs are different operations.",
+    "Use a named function as the rule. You can complete this lesson without anonymous functions."
+  ],
+  "skills": [
+    "Find a signature and pass a function as an argument"
+  ],
+  "mentor": {
+    "purpose": "Open the documentation when you know what you want a tool to do but cannot remember its parameters. When a selection criterion changes, you can pass it to a tool as a function. For example, let max find the largest candidate and write only the rule for comparing candidates.",
+    "syntax": "`help(round)` shows the documentation of the function. `help(round(2.4))` first computes the integer 2, then shows information about int. A string literal as the first statement in your own function is its documentation string, or docstring. A short docstring such as `\"\"\"Повертає довжину назви.\"\"\"` is enough for help to display. For a string, len returns the number of characters. We revisit its other uses in L10.",
+    "choice": "Pass `len` without parentheses in `max(\"Дуб\", \"Калина\", \"Ясен\", key=len)` so max can call it for each candidate. Calling len for one word immediately returns its length instead. Passing a function reference lets the receiving function apply that rule to different arguments.",
+    "trace": "The words `\"Дуб\"`, `\"Калина\"`, and `\"Ясен\"` have lengths 3, 6, and 4. The largest key is 6, so max returns the original word `\"Калина\"`. If candidates tie for the largest key, max returns the first of them.",
+    "repair": "Passing `key=abs(-4)` supplies a number where max needs a callable. Use `key=abs`. Calling `help()` without an argument opens interactive help in a standard Python session. In PyMaster, pass the object you want help with."
+  },
+  "examples": [
+    {
+      "title": "The longest name",
+      "trace": [
+        "We have already used the str type. For a string, len returns the number of characters.",
+        "The comparison key abs(-9) is 9. max returns the original candidate, -9."
+      ]
+    },
+    {
+      "title": "Passing a function",
+      "trace": [
+        "The local parameter rule refers to with_fee.",
+        "The call rule(20) runs with_fee with the argument 20."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "help",
+      "types": "Accepts an object and returns None.",
+      "mutation": "Prints documentation.",
+      "applies": "Use with a function, type, module, or other object.",
+      "nonexample": "help(round(2.4)) displays help for int.",
+      "keywords": [
+        "help",
+        "parameters",
+        "signature"
+      ]
+    },
+    {
+      "name": "Docstring",
+      "types": "A string literal becomes documentation.",
+      "mutation": "The documentation belongs to the function being defined.",
+      "applies": "A string literal as the first statement in a function body.",
+      "keywords": [
+        "description",
+        "help",
+        "documentation"
+      ]
+    },
+    {
+      "name": "max",
+      "types": "The key function accepts a candidate and returns its comparison key. max returns the original candidate.",
+      "mutation": "Leaves the arguments unchanged.",
+      "applies": "Compare candidates using a criterion.",
+      "nonexample": "max(-9, 4, key=abs(-9))",
+      "keywords": [
+        "largest",
+        "criterion",
+        "key",
+        "maximum"
+      ]
+    }
+  ],
+  "exercises": {
+    "L06-E01": {
+      "title": "What does max return?",
+      "prompt": "Which element does this code print?\n\nprint(max(3, -11, 7, key=abs))",
+      "examples": [],
+      "hints": [
+        "Find the largest distance from zero.",
+        "Compare the absolute values of all three numbers.",
+        "The return value is the original candidate from before applying abs.",
+        "The absolute values are 3, 11, and 7. Find the corresponding original number."
+      ],
+      "feedback": {
+        "pass": "The greatest absolute value belongs to -11.",
+        "fail": "11 is a comparison key, but it was not among the original candidates."
+      },
+      "explanation": "The greatest absolute value belongs to -11."
+    },
+    "L06-E02": {
+      "title": "Help for a function",
+      "prompt": "Write one expression that displays help for the supplied function `stamp`, whose description contains `Повертає код квитка.`. The check uses the output to verify that you passed the function itself.",
+      "examples": [],
+      "hints": [
+        "You need information about the function.",
+        "Give help a reference to stamp.",
+        "Inside the parentheses of help, write stamp without calling it.",
+        "help(…)"
+      ],
+      "feedback": {
+        "pass": "Help shows the function, its parameter, and the description written by its author.",
+        "fail": "Passing the result of the call shows information about the type of that result instead."
+      },
+      "explanation": "Help shows the function, its parameter, and the description written by its author.",
+      "caseNames": [
+        "Help for stamp"
+      ]
+    },
+    "L06-E03": {
+      "title": "Read the signature",
+      "prompt": "Help shows `round(number, ndigits=None)`. What can you infer from this signature?",
+      "examples": [],
+      "hints": [
+        "Find the parameter with a default value.",
+        "Compare number with ndigits=None.",
+        "The equals sign in a parameter declaration supplies a default value.",
+        "Identify the argument you can omit from the call."
+      ],
+      "feedback": {
+        "pass": "When ndigits is omitted, it takes its default value.",
+        "fail": "A signature describes how to call a function. Only one argument is required here."
+      },
+      "explanation": "When ndigits is omitted, it takes its default value.",
+      "options": [
+        "You must omit the first argument.",
+        "You must always pass exactly two arguments.",
+        "Passing ndigits causes an error.",
+        "You can omit the second argument."
+      ]
+    },
+    "L06-E04": {
+      "title": "Largest remainder",
+      "prompt": "Implement `largest_tail(a, b, c)`. Return the number with the largest remainder after division by 5. If candidates tie, return the first. Write a named rule and pass it to max without parentheses.",
+      "examples": [],
+      "hints": [
+        "Compare the remainders, then return an original number.",
+        "Write a helper function for a single candidate.",
+        "Pass the helper function’s name as key.",
+        "def largest_tail(a, b, c):\n    return max(a, b, c, key=…)"
+      ],
+      "feedback": {
+        "pass": "max returns the original number. On a tie, it returns the first one.",
+        "fail": "Return the candidate rather than the remainder itself. For -1, the remainder modulo 5 is 4."
+      },
+      "explanation": "max returns the original number. On a tie, it returns the first one.",
+      "caseNames": [
+        "Different remainders",
+        "Tie",
+        "Negative candidate"
+      ]
+    },
+    "L06-E05": {
+      "title": "Apply a rule and add a fee",
+      "prompt": "Define `prepare(rule, amount)`. Apply the supplied function rule to amount, add 3 to the result, and return the sum. After defining the function, print `prepare(double, 5)`. The checker varies which function is available as double.",
+      "examples": [],
+      "hints": [
+        "The test environment binds double to a different rule in each case.",
+        "After the definition, print the result of prepare(double, 5).",
+        "Inside prepare, call the rule parameter with amount.",
+        "def prepare(rule, amount):\n    return rule(…) + …\n\nprint(prepare(double, 5))"
+      ],
+      "feedback": {
+        "pass": "The second result changes because prepare calls the supplied rule.",
+        "fail": "Do not hard-code the doubling formula inside prepare."
+      },
+      "explanation": "The second result changes because prepare calls the supplied rule.",
+      "caseNames": [
+        "Double the amount",
+        "Make the amount positive"
+      ]
+    },
+    "L06-E06": {
+      "title": "Document the cargo function",
+      "prompt": "Define `cargo(weight)` with the docstring `Повертає вагу з упаковкою.`. The function returns weight + 2. Print the result for 5, then call help on the function itself.",
+      "examples": [],
+      "hints": [
+        "You need a working formula and a short docstring.",
+        "Put the string literal first in the body.",
+        "Print the result of cargo(5), then pass cargo to help.",
+        "def cargo(weight):\n    \"\"\"…\"\"\"\n    return …\n\nprint(…)\nhelp(…)"
+      ],
+      "feedback": {
+        "pass": "Help finds the string literal at the start of the function body.",
+        "fail": "A comment starting with # does not become the docstring."
+      },
+      "explanation": "Help finds the string literal at the start of the function body.",
+      "caseNames": [
+        "Return value and documentation"
+      ]
+    },
+    "L06-E07": {
+      "title": "Repair the selection rule",
+      "prompt": "Fix `farthest(a, b)` so it returns the value farthest from zero. On a tie, return the first argument.",
+      "examples": [],
+      "hints": [
+        "Look at the value supplied to key.",
+        "Calling `abs(a)` produces a number.",
+        "Pass the function abs itself.",
+        "return max(a, b, key=…)"
+      ],
+      "feedback": {
+        "pass": "As key, abs lets max compare candidates by their distance from zero.",
+        "fail": "key expects a callable."
+      },
+      "explanation": "As key, abs lets max compare candidates by their distance from zero.",
+      "caseNames": [
+        "Negative candidate is farther",
+        "Tie",
+        "Second candidate is farther"
+      ]
+    },
+    "L06-E08": {
+      "title": "Calculator with two pricing policies",
+      "prompt": "Define `apply_policy(price, policy)`, which returns the result of any supplied policy function. Write `loyal(price)` for a 15% discount using division (`/`) and `with_packaging(price)` to add 8. For the supplied integer `price`, print each result on its own line, in that order. For 100, print `85.0` and `108`.",
+      "examples": [],
+      "hints": [
+        "Each policy has its own formula.",
+        "Prepare the two functions first, then apply them through the shared function.",
+        "Pass loyal and with_packaging without parentheses.",
+        "def apply_policy(price, policy):\n    return …\n\nprint(apply_policy(price, …))"
+      ],
+      "feedback": {
+        "pass": "Each call applies the supplied policy.",
+        "fail": "Give apply_policy a function rather than a price you have already calculated."
+      },
+      "explanation": "Each call applies the supplied policy.",
+      "caseNames": [
+        "Regular price",
+        "Zero price"
+      ]
+    },
+    "L06-R01": {
+      "title": "Look up a function’s documentation",
+      "prompt": "The function `convert` has the description `Перераховує години в хвилини.`. Write an expression that displays its documentation.",
+      "examples": [],
+      "hints": [
+        "Look up the tool itself.",
+        "Pass the function to help without calling it.",
+        "Use parentheses for help, but no parentheses after convert.",
+        "help(…)"
+      ],
+      "feedback": {
+        "pass": "Help includes the docstring from the start of the function body.",
+        "fail": "Avoid displaying help for the number returned by convert."
+      },
+      "explanation": "Help includes the docstring from the start of the function body.",
+      "caseNames": [
+        "Help for convert"
+      ]
+    },
+    "L06-R02": {
+      "title": "Choose the date nearest the target",
+      "prompt": "Write `closest(a, b, target)`. Return whichever of the first two numbers is nearer to target, returning the first on a tie. `min` also accepts `key`. The rule function can be nested inside closest, where it can access target.",
+      "examples": [],
+      "hints": [
+        "Measure the distance to the target without a sign.",
+        "Write a rule that computes the distance for one candidate.",
+        "Use abs in the rule and min to select the candidate.",
+        "def closest(a, b, target):\n    def distance(value):\n        return …\n    return min(a, b, key=…)"
+      ],
+      "feedback": {
+        "pass": "The rule returns a distance. The outer function returns the original number.",
+        "fail": "Test a tie in which the first number is greater than the second."
+      },
+      "explanation": "The rule returns a distance. The outer function returns the original number.",
+      "caseNames": [
+        "Second candidate is closer",
+        "Equal distance",
+        "Exact match"
+      ]
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "title": "Branching",
+  "summary": "Decide whether you need one outcome or several independent actions. For one outcome, put the rules in priority order and test the boundaries.",
+  "id": "L09",
+  "objectives": [
+    "Write an if / elif / else chain",
+    "Order conditions that overlap",
+    "Compare nested and independent checks"
+  ],
+  "reviewed": [
+    "Conditions and Boolean expressions",
+    "Parameters and return",
+    "Inclusive boundaries"
+  ],
+  "notes": [
+    "An if / elif / else chain executes at most one branch. With separate if statements, each true condition can trigger its action.",
+    "Indentation defines nesting and determines which statement an else belongs to.",
+    "Write down concrete values at every boundary before running the code."
+  ],
+  "skills": [
+    "Turn rules into ordered branches"
+  ],
+  "mentor": {
+    "purpose": "A comparison gives you an answer. Use branching when an action depends on that answer. A ventilation system, for example, can be off, run normally, or operate at full power.",
+    "syntax": "`if condition:` opens the first block. Python checks the next `elif condition:` only if the previous conditions were false. `else:` has no condition and runs when no earlier branch matched. Align the headers, and indent the body under each header by four spaces.",
+    "choice": "Use an elif chain when there should be one outcome. Use two if statements when two independent actions may both happen. A nested if fits when the inner condition only makes sense after the outer one succeeds, such as checking an order after confirming the item is in stock.",
+    "trace": "At temperature 31, `temperature >= 29` is true, so the first branch returns \"максимум\". At 26, the first condition is false but `temperature >= 24` is true, returning \"норма\". At 23, both conditions are false and the else branch runs.",
+    "repair": "Checking `temperature >= 24` before `temperature >= 29` would send the highest temperatures into the broader branch first. Check your boundaries and indentation. An else belongs to the chain at the same indentation level."
+  },
+  "examples": [
+    {
+      "title": "Ventilation mode",
+      "trace": [
+        "The first branch handles the temperature 31.",
+        "24 reaches the middle branch; 23 reaches the final branch."
+      ]
+    },
+    {
+      "title": "Two independent actions",
+      "trace": [
+        "The first if runs and prints a request.",
+        "The second if is checked separately and prints a notification."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "if",
+      "types": "Evaluates a condition for truthiness.",
+      "mutation": "Runs its body if the condition is truthy.",
+      "applies": "Start a branch, independent check, or nested condition.",
+      "keywords": [
+        "if",
+        "action",
+        "nested check"
+      ]
+    },
+    {
+      "name": "elif / else",
+      "types": "elif tests a condition; else has no condition.",
+      "mutation": "The first matching branch is the only one that runs.",
+      "applies": "Follow an if, at the same indentation level.",
+      "nonexample": "else seats < 10:",
+      "keywords": [
+        "otherwise",
+        "classification",
+        "first matching branch"
+      ]
+    }
+  ],
+  "exercises": {
+    "L09-E01": {
+      "title": "First match and independent checks",
+      "prompt": "What will these branches print? Write the words in order, one per line.\n\nage = 25\nif age >= 18:\n    print('A')\nelif age >= 21:\n    print('B')\nif age >= 21:\n    print('C')",
+      "examples": [],
+      "hints": [
+        "The second if starts an independent check.",
+        "Python skips elif once a condition in its chain is true.",
+        "The first condition already matches 25.",
+        "Evaluate the A/B chain first, then check C."
+      ],
+      "feedback": {
+        "pass": "Branch A runs, then the independent if adds C.",
+        "fail": "Although 25 also satisfies age >= 21, it does not activate the elif branch."
+      },
+      "explanation": "Branch A runs, then the independent if adds C."
+    },
+    "L09-E02": {
+      "title": "Condition for the first branch",
+      "prompt": "Write only the Boolean expression for an if header. `total` must be 500 or more, and `has_stock` must be True.",
+      "examples": [],
+      "hints": [
+        "The branch requires both conditions.",
+        "The threshold includes 500.",
+        "Use and to combine the threshold and stock availability.",
+        "total … 500 and …"
+      ],
+      "feedback": {
+        "pass": "The expression checks both conditions at the boundaries.",
+        "fail": "The order total cannot replace the stock check, and stock cannot replace the order total check."
+      },
+      "explanation": "The expression checks both conditions at the boundaries.",
+      "caseNames": [
+        "In stock at the threshold",
+        "Total is too low",
+        "Out of stock"
+      ]
+    },
+    "L09-E03": {
+      "title": "Put the narrower condition first",
+      "prompt": "Order the five headers and actions: select premium from 1000, then standard from 500. Put `else:` last. Its body is already supplied later.",
+      "examples": [],
+      "hints": [
+        "Treat the largest totals separately.",
+        "Start with if and put its body immediately after the header.",
+        "Put the standard action below elif, then add else.",
+        "Narrow branch, broader branch, everything else."
+      ],
+      "feedback": {
+        "pass": "The first condition handles the correct subset.",
+        "fail": "Check each action’s indentation to make sure it belongs to the intended branch."
+      },
+      "explanation": "The first condition handles the correct subset."
+    },
+    "L09-E04": {
+      "title": "Shipping cost classifier",
+      "prompt": "Write `shipping(total)`. Return 0 for 1000 or more, 50 for 500 up to but excluding 1000, and 90 below 500. At exactly 500 and 1000, use the rate for the higher order-value tier.",
+      "examples": [],
+      "hints": [
+        "Assign exactly one rate to each total.",
+        "Check the highest threshold first.",
+        "Finish the remaining category with else or a final return.",
+        "def shipping(total):\n    if total >= …:\n        return …\n    elif …:\n        return …\n    return …"
+      ],
+      "feedback": {
+        "pass": "Both exact thresholds and all three categories passed.",
+        "fail": "1000 also satisfies >=500. Check the order of the branches."
+      },
+      "explanation": "Both exact thresholds and all three categories passed.",
+      "caseNames": [
+        "Starting value",
+        "Just below the middle tier",
+        "Middle threshold",
+        "Just below the upper tier",
+        "Upper threshold",
+        "Large total"
+      ]
+    },
+    "L09-E05": {
+      "title": "Order availability",
+      "prompt": "Define `order_status(total, available, category)`. When the item is unavailable, return `'немає'`. Otherwise, for category `'gift'` and a total of at least 300, return `'подарунок'`. Return `'звичайне'` for the remaining available orders.",
+      "examples": [],
+      "hints": [
+        "Handle the out-of-stock case first.",
+        "An early return leaves only in-stock orders for the remaining code.",
+        "For a gift, combine the two comparisons with and.",
+        "if not available:\n    return …\nif …:\n    return …\nreturn …"
+      ],
+      "feedback": {
+        "pass": "The stock check takes priority over category and total.",
+        "fail": "The gift category does not grant an exception to the stock requirement."
+      },
+      "explanation": "The stock check takes priority over category and total.",
+      "caseNames": [
+        "Out of stock regardless of category",
+        "Gift at the threshold",
+        "Below the threshold",
+        "Different category"
+      ]
+    },
+    "L09-E06": {
+      "title": "Apply only one discount",
+      "prompt": "Fix `saving(total)`. Return 30 for totals of 300 or more, 10 for totals from 100 through 299, and 0 otherwise. Apply only the largest applicable discount.",
+      "examples": [],
+      "hints": [
+        "Both initial conditions are true for large totals.",
+        "Connect the two conditions in one chain.",
+        "The highest threshold is already first. Change the second header.",
+        "if total >= 300:\n    saving_amount = 30\n… total >= 100:\n    saving_amount = 10"
+      ],
+      "feedback": {
+        "pass": "Only one discount branch runs.",
+        "fail": "An independent second if overwrites the larger discount."
+      },
+      "explanation": "Only one discount branch runs.",
+      "caseNames": [
+        "No discount",
+        "First threshold",
+        "Second threshold",
+        "Large total"
+      ]
+    },
+    "L09-E07": {
+      "title": "Notify different teams",
+      "prompt": "Given Boolean values `delayed` and `first_order`, print `'склад'` if the order is delayed and `'підтримка'` if it is the customer’s first order. When both conditions hold, print both words in that order, one per line.",
+      "examples": [],
+      "hints": [
+        "The two actions can both happen.",
+        "Check the two variables independently.",
+        "The second condition needs its own if.",
+        "if delayed:\n    print(…)\nif …:\n    print(…)"
+      ],
+      "feedback": {
+        "pass": "Both actions can run, in order.",
+        "fail": "elif skips the second action after the first branch runs."
+      },
+      "explanation": "Both actions can run, in order.",
+      "caseNames": [
+        "Both notifications",
+        "First order without a delay",
+        "Delayed order",
+        "No notifications"
+      ]
+    },
+    "L09-E08": {
+      "title": "Nested meeting-room check",
+      "prompt": "Define `meeting(available, remote)`. If the room is available and remote=True, return `'гібрид'`. If the room is available without remote, return `'кімната'`. If it is unavailable but remote=True, return `'онлайн'`. Otherwise return `'скасовано'`. Try a nested if.",
+      "examples": [],
+      "hints": [
+        "Start by separating the cases by room availability.",
+        "Check remote on each path.",
+        "The first nested if needs one more level of indentation.",
+        "if available:\n    if remote:\n        return …\n    return …\nif remote:\n    return …"
+      ],
+      "feedback": {
+        "pass": "All four combinations are handled separately.",
+        "fail": "If available always returns a room straight away, the nested check is unreachable."
+      },
+      "explanation": "All four combinations are handled separately.",
+      "caseNames": [
+        "Hybrid",
+        "Room only",
+        "Online",
+        "Cancelled"
+      ]
+    },
+    "L09-R01": {
+      "title": "Outside the time window",
+      "prompt": "For the given `minutes`, write an if condition that is True when minutes is strictly below 15 or is at least 60. Enter only the expression.",
+      "examples": [],
+      "hints": [
+        "The two conditions describe values on opposite sides of a window.",
+        "15 is excluded, but 60 is included.",
+        "Use or for the alternatives.",
+        "minutes … 15 or minutes … 60"
+      ],
+      "feedback": {
+        "pass": "The two comparisons identify both outside regions.",
+        "fail": "Test the exact values 15 and 60."
+      },
+      "explanation": "The two comparisons identify both outside regions.",
+      "caseNames": [
+        "Below the window",
+        "Start of the window",
+        "Outside the window"
+      ]
+    },
+    "L09-R02": {
+      "title": "Museum admission",
+      "prompt": "Write `admission(age, member)`. Members enter for free. For nonmembers, admission is free below age 7, costs 40 from age 7 through 17, and costs 80 for adults.",
+      "examples": [],
+      "hints": [
+        "Start with the visitors who do not have to pay.",
+        "Combine membership and the youngest age group as alternatives.",
+        "The second condition checks the upper boundary for the child rate.",
+        "if member or age < …:\n    return …\nelif age < …:\n    return …\nreturn …"
+      ],
+      "feedback": {
+        "pass": "Membership applies regardless of age, and both age thresholds passed.",
+        "fail": "Check ages 7 and 18 to verify the comparison operators."
+      },
+      "explanation": "Membership applies regardless of age, and both age thresholds passed.",
+      "caseNames": [
+        "Adult member",
+        "Young child",
+        "First paid age",
+        "Last child-rate age",
+        "Adult"
+      ]
+    }
+  }
+}

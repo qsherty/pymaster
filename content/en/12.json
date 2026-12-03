@@ -1,0 +1,415 @@
+{
+  "title": "Functions and list methods",
+  "summary": "You can choose between modifying a list, searching, sorting a copy, and calculating summaries.",
+  "id": "L12",
+  "objectives": [
+    "Distinguish between a list method that modifies the list and a function that returns a result.",
+    "Safely search for the first occurrence and remove the last element.",
+    "Collect a sorted copy, count items, and calculate summaries of numbers."
+  ],
+  "reviewed": [
+    "Negative indices, list modification, function calls, and return values."
+  ],
+  "notes": [
+    "The action of a method and its return value are separate concepts.",
+    "Use the 'in' check to prevent a ValueError when calling index.",
+    "Store the result of a sorted copy in a separate variable."
+  ],
+  "skills": [
+    "Search, modify, and summarize a list"
+  ],
+  "mentor": {
+    "purpose": "A list knows how to add or remove an item. Some common operations are available as functions for many types. In reports, it's often important to preserve the original order, while during editing, it's useful to intentionally modify the same list.",
+    "syntax": "data.append(value) calls a method on the list data, adds one item at the end, and returns None. data.pop() removes the last item and returns it. To remove an item at a particular position, pass its index to data.pop(index). The expression value in data returns True or False. data.index(value) returns the index of the first equal item. The functions len(data), sum(data), min(data), max(data), and sorted(data) accept a list as an argument.",
+    "choice": "To check for existence, use 'in'. To get a position, first check existence and then call index. To get a sorted list in ascending order, call sorted(). For sum, use sum(); for count, use len(); for min and max, use min() and max(). Before calling min, max, or pop, check that the list is not empty.",
+    "trace": "Start with cart = [\"яблука\"]. The call cart.append(\"чай\") modifies cart to [\"яблука\", \"чай\"] and returns None. removed = cart.pop() stores \"чай\" in removed, and cart is left with [\"яблука\"]. If you pass cart to sorted(cart), you get a new external list.",
+    "repair": "In cart = cart.append(\"чай\"), the right side first modifies the existing list, then the assignment links cart to None. Leave cart.append(\"чай\") as a separate command. If index searches for a missing value, a ValueError occurs. If pop receives an empty list or an out-of-bounds position, an IndexError occurs."
+  },
+  "examples": [
+    {
+      "title": "Visible change and return value",
+      "trace": [
+        "append added an item and returned None.",
+        "pop retrieved and removed the last item.",
+        "The first item remained in the list."
+      ]
+    },
+    {
+      "title": "Copy and summaries",
+      "trace": [
+        "sorted creates a new external list.",
+        "Checking speeds shows the initial order.",
+        "Four functions return count, sum, minimum, and maximum."
+      ]
+    },
+    {
+      "title": "First occurrence",
+      "trace": [
+        "The 'in' check determines presence.",
+        "index returns 0, the position of the first \"B\".",
+        "For a missing \"X\", a safe 'in' check returns False."
+      ]
+    },
+    {
+      "title": "Searching for a missing value",
+      "trace": [
+        "index attempts to find an equal value.",
+        "The list contains only \"чай\", so a ValueError occurs."
+      ]
+    },
+    {
+      "title": "Removing from an empty list",
+      "trace": [
+        "The list has no last position.",
+        "pop raises an IndexError."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "list.append()",
+      "types": "list and any value; returns None.",
+      "mutation": "Adds one element to an existing list.",
+      "applies": "Appending at the end",
+      "nonexample": "items = items.append(2) reassigns items to None.",
+      "keywords": [
+        "add",
+        "at the end",
+        "append"
+      ]
+    },
+    {
+      "name": "list.pop()",
+      "types": "list and an optional integer position; returns the removed element.",
+      "mutation": "Removes an element from the existing list.",
+      "applies": "Removes the last or specified element",
+      "nonexample": "Calling [].pop() raises an IndexError.",
+      "keywords": [
+        "remove",
+        "take out",
+        "pop"
+      ]
+    },
+    {
+      "name": "list.index()",
+      "types": "list and the searched value; returns an int.",
+      "mutation": "The list is preserved.",
+      "applies": "Position of the first matching element",
+      "nonexample": "[4, 1].index(8) raises a ValueError.",
+      "keywords": [
+        "find",
+        "first occurrence",
+        "position"
+      ]
+    },
+    {
+      "name": "in",
+      "types": "Element and list; returns a boolean.",
+      "mutation": "Stores data.",
+      "applies": "Presence check",
+      "nonexample": "in returns True, not a position.",
+      "keywords": [
+        "belongs to",
+        "is",
+        "contains",
+        "membership"
+      ]
+    },
+    {
+      "name": "len()",
+      "types": "list; returns an int.",
+      "mutation": "Stores data.",
+      "applies": "Number of elements",
+      "nonexample": "len([5, 5]) returns 2.",
+      "keywords": [
+        "length",
+        "count"
+      ]
+    },
+    {
+      "name": "sorted()",
+      "types": "list of comparable elements; returns a list.",
+      "mutation": "New outer list, input order is preserved.",
+      "applies": "Sort a copy",
+      "nonexample": "sorted([1, \"2\"]) raises TypeError.",
+      "keywords": [
+        "sorting",
+        "order",
+        "copy"
+      ]
+    },
+    {
+      "name": "sum()",
+      "types": "list of numbers; returns a number.",
+      "mutation": "Stores data.",
+      "applies": "sum of values",
+      "nonexample": "sum([]) returns 0.",
+      "keywords": [
+        "total",
+        "overall",
+        "sum"
+      ]
+    },
+    {
+      "name": "min()",
+      "types": "Non-empty list of comparable values; returns an element.",
+      "mutation": "Stores data.",
+      "applies": "Smallest element",
+      "nonexample": "min([]) raises ValueError.",
+      "keywords": [
+        "minimum",
+        "lower bound"
+      ]
+    },
+    {
+      "name": "max()",
+      "types": "Non-empty list of comparable values; returns an element.",
+      "mutation": "Stores data.",
+      "applies": "Largest element",
+      "nonexample": "max([]) raises ValueError.",
+      "keywords": [
+        "maximum",
+        "upper bound"
+      ]
+    }
+  ],
+  "exercises": {
+    "L12-E01": {
+      "title": "What does the change return?",
+      "prompt": "Write both lines.\n\ncart = [2, 5]\nadded = cart.append(7)\nremoved = cart.pop()\nprint(added, removed)\nprint(cart)",
+      "examples": [
+        "Record None exactly as Python displays it."
+      ],
+      "hints": [
+        "Track the state and result separately.",
+        "append adds 7, but returns None.",
+        "pop returns the removed element.",
+        "First line: None 7."
+      ],
+      "feedback": {
+        "pass": "The return values of methods and the final state match.",
+        "fail": "Check where the number 7 remains after pop."
+      },
+      "explanation": "added equals None, removed equals 7, and cart is now [2, 5]."
+    },
+    "L12-E02": {
+      "title": "Sorted copy",
+      "prompt": "What expression gives all elements of data in a new list in ascending order?",
+      "examples": [
+        "For [3, 1, 2], all three values are needed."
+      ],
+      "hints": [
+        "Three values must be preserved.",
+        "min and sum return a single number.",
+        "The sorting function creates a list.",
+        "Look for the call to sorted."
+      ],
+      "feedback": {
+        "pass": "sorted creates an ordered list.",
+        "fail": "Pay attention to the type of result in each option."
+      },
+      "explanation": "sorted(data) returns a list. The other choices each return a single value.",
+      "options": [
+        "min(data)",
+        "sum(data)",
+        "data[-1]",
+        "sorted(data)"
+      ]
+    },
+    "L12-E03": {
+      "title": "Is there a record?",
+      "prompt": "Given name and guests. Write one expression that returns True only when name is one of the elements in guests.",
+      "examples": [
+        "For name = \"Богдан\", guests = [\"Ада\", \"Богдан\"] expect True."
+      ],
+      "hints": [
+        "The answer should be yes or no.",
+        "Place the searched element on the left side.",
+        "Use the 'in' operator.",
+        "name ___ guests"
+      ],
+      "feedback": {
+        "pass": "The expression checks equality with a whole list element, including an empty list.",
+        "fail": "Check the order of operands in 'in'."
+      },
+      "explanation": "The 'in' operator compares name with elements in the guests list.",
+      "caseNames": [
+        "The guest is present",
+        "Another name",
+        "Empty list."
+      ]
+    },
+    "L12-E04": {
+      "title": "Fix the addition to the catalog",
+      "prompt": "Given catalog and label. Fix the code so that the original list is modified and remains accessible as catalog. Add one label at the end.",
+      "examples": [
+        "For [\"учора\"] and \"сьогодні\" expect [\"учора\", \"сьогодні\"]."
+      ],
+      "hints": [
+        "The method modifies the list itself.",
+        "Check what append returns.",
+        "To keep the name linked to the list, do not assign the result of the call.",
+        "catalog.append(___)"
+      ],
+      "feedback": {
+        "pass": "The name catalog and the second reference see the added element.",
+        "fail": "If catalog becomes None, remove the assignment of the append result."
+      },
+      "explanation": "A separate append call modifies the list. Its None result is not stored anywhere.",
+      "caseNames": [
+        "Empty catalog",
+        "Empty catalog"
+      ]
+    },
+    "L12-E05": {
+      "title": "Cancel the last request",
+      "prompt": "Write undo(requests). Remove the last element from the original list and return it. For [], return None and keep the list.",
+      "examples": [
+        "undo([\"А\", \"Б\"]) returns \"Б\" and changes requests to [\"А\"]."
+      ],
+      "hints": [
+        "Consider the empty list before removal.",
+        "For a non-empty list, removal is needed from the right side.",
+        "pop removes and returns an element.",
+        "if len(requests) == 0:\n    return None\nreturn requests.___()"
+      ],
+      "feedback": {
+        "pass": "The exact removed value is returned, and the empty case is safe.",
+        "fail": "Check both the returned value and the list after the call."
+      },
+      "explanation": "pop() works without an explicit index and returns the item it removes.",
+      "caseNames": [
+        "Multiple requests",
+        "Single request",
+        "No requests"
+      ]
+    },
+    "L12-E06": {
+      "title": "Summary of temperatures",
+      "prompt": "Write readings_summary(values). For a non-empty list, return a list [count, sum, minimum, maximum]. For [], return [0, 0, None, None].",
+      "examples": [
+        "readings_summary([7, -2, 3]) → [3, 8, -2, 7]."
+      ],
+      "hints": [
+        "The response has four positions.",
+        "Count must be distinguished from sum.",
+        "Do not call min() or max() on an empty list.",
+        "return [len(values), ___(values), ___(values), ___(values)]"
+      ],
+      "feedback": {
+        "pass": "The report correctly handles numbers, a single zero value, and empty cases.",
+        "fail": "Missing data and a list containing just zero require different responses."
+      },
+      "explanation": "For a non-empty list, each position in the report is computed by a separate function.",
+      "caseNames": [
+        "Different indicators",
+        "One zero",
+        "Empty input"
+      ]
+    },
+    "L12-E07": {
+      "title": "Search for the first occurrence",
+      "prompt": "Write first_position(labels, target). Return the index of the first target. If it doesn't exist, return -1. labels is a list of strings.",
+      "examples": [
+        "first_position([\"x\", \"y\", \"x\"], \"x\") → 0."
+      ],
+      "hints": [
+        "Check for absence separately.",
+        "Start by using 'in'.",
+        "index automatically finds the first match.",
+        "if target in labels:\n    return labels.___(target)"
+      ],
+      "feedback": {
+        "pass": "The first match and absence of a value produce different results without error.",
+        "fail": "If a ValueError occurs, check the safety condition before using index."
+      },
+      "explanation": "in makes the index branch safe. Python counts the found position from zero.",
+      "caseNames": [
+        "There is a duplicate",
+        "There is a second one",
+        "There is none",
+        "Empty list."
+      ]
+    },
+    "L12-E08": {
+      "title": "List of tariffs for printing",
+      "prompt": "Given costs. Store a sorted copy in ordered and the original sum in total. Leave costs unchanged.",
+      "examples": [
+        "[6, 1, 5] → ordered = [1, 5, 6], total = 12."
+      ],
+      "hints": [
+        "Need separate names for the two results.",
+        "The sorting function returns a copy.",
+        "The sum of an empty list is zero.",
+        "ordered = ___(costs)\ntotal = ___(costs)"
+      ],
+      "feedback": {
+        "pass": "The summary and sorting are performed without altering the original order.",
+        "fail": "Do not replace costs with the sorted result."
+      },
+      "explanation": "The sorted and sum functions return independent results, stored under two different names.",
+      "caseNames": [
+        "Different order",
+        "Repeat and zero",
+        "Empty list."
+      ]
+    },
+    "L12-R01": {
+      "title": "Return the record to the end of the queue",
+      "prompt": "Write put_back(tasks). For a list with at least two elements, remove the first one, append it to the end of the same list, and return it. If there is only one or no elements, return None without modifying the list.",
+      "examples": [
+        "put_back([\"а\", \"б\", \"в\"]) returns \"а\" and changes the list to [\"б\", \"в\", \"а\"]."
+      ],
+      "hints": [
+        "Check the count before making changes.",
+        "Removing at position 0 returns the first element.",
+        "Save the return value of pop and pass it to append.",
+        "first = tasks.pop(___)\ntasks.append(___)\nreturn first"
+      ],
+      "feedback": {
+        "pass": "The first task moves to the end, preserving the positions of the others.",
+        "fail": "pop without an argument takes the last element. Here, position 0 is needed."
+      },
+      "explanation": "First, pop(0) removes the head of the queue, then append adds the same value to the end.",
+      "caseNames": [
+        "A regular queue",
+        "Two records",
+        "One record",
+        "Empty input"
+      ]
+    },
+    "L12-R02": {
+      "title": "Add the name only once",
+      "prompt": "Write add_unique(names, new_name). If the value already exists, leave the list unchanged and return False. Otherwise, add it to the end and return True.",
+      "examples": [
+        "add_unique([\"Оля\"], \"Іра\") returns True and updates the list to [\"Оля\", \"Іра\"]."
+      ],
+      "hints": [
+        "Separate search from modification.",
+        "If the value exists, return the result of append.",
+        "If the value is missing, append needs to be called once.",
+        "if new_name in names:\n    return False\nnames.append(___)"
+      ],
+      "feedback": {
+        "pass": "The list is populated only with new values.",
+        "fail": "The return value of append is None. Return your own boolean result instead."
+      },
+      "explanation": "The 'in' check prevents duplicates, and True or False indicates whether the list has changed.",
+      "caseNames": [
+        "New name",
+        "Existing name",
+        "First entry"
+      ]
+    }
+  },
+  "project": {
+    "title": "shopping list",
+    "length": "6–12 lines",
+    "prompt": "Prepare a list with two items. Add a third item, remove the last addition using a list method, and show the name of the removed item. Check for the presence of «чай» before searching its position, and display a sorted copy.",
+    "checks": [
+      "For [\"сіль\", \"чай\"], after adding and removing 'apple', the original items maintain their order.",
+      "The removal method returns 'apple'.",
+      "For a list without tea, there is no ValueError."
+    ]
+  }
+}

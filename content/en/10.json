@@ -1,0 +1,322 @@
+{
+  "title": "Lists and indexing",
+  "summary": "Indices pinpoint individual positions. Length lets you check the bounds, and successive lookups let you access nested structures.",
+  "id": "L10",
+  "objectives": [
+    "Create a list and read an element by position.",
+    "Choose a positive or negative index and check the bounds safely.",
+    "Break a nested lookup into a sequence of simple steps."
+  ],
+  "reviewed": [
+    "Conditions and Boolean values.",
+    "Functions with arguments and return."
+  ],
+  "notes": [
+    "An index is a position. The element at that position can happen to equal the index itself.",
+    "If the list can be empty, handle that case before reading its first or last element.",
+    "Read each pair of brackets in a nested lookup as a separate step."
+  ],
+  "skills": [
+    "Access items by position in lists"
+  ],
+  "mentor": {
+    "purpose": "When you have several related values, it is useful to give them one name. A list keeps elements in order. A position tells you where to look. The value there may be a number, text, or even another list.",
+    "syntax": "In `places = [\"Міст\", \"Вокзал\", \"Порт\"]`, square brackets create the list and commas separate its elements. After a name, square brackets look up an element. `places[0]` reads the first item, `places[-1]` the last, and `places[-2]` the second-to-last. `len(places)` returns the number of elements. Use parentheses to call len and square brackets to index a list.",
+    "choice": "Use a nonnegative index to count from the start. Use a negative index to count from the end. Check `len(data)` before reading the first or last element if the list could be empty.",
+    "trace": "In `seats = [[\"А\", \"Б\"], [\"В\", \"Г\"]]`, the expression `seats[1]` retrieves the second row `[\"В\", \"Г\"]`. A second lookup, `[0]`, retrieves the first value `\"В\"` in that row. Read one pair of brackets at a time.",
+    "repair": "For three elements, valid indices are 0, 1, 2 or -3, -2, -1. `data[len(data)]` raises IndexError because the number of elements is one higher than the last nonnegative index. For a nonempty list, use `data[-1]` or `data[len(data) - 1]`."
+  },
+  "examples": [
+    {
+      "title": "First and last stops",
+      "trace": [
+        "len returns 3.",
+        "Index 0 selects \"Міст\", -1 selects \"Порт\", and -2 selects \"Вокзал\"."
+      ]
+    },
+    {
+      "title": "Lists inside a list",
+      "trace": [
+        "The first index chooses the second row.",
+        "The next index reads the first value of that row."
+      ]
+    },
+    {
+      "title": "Outside the list",
+      "trace": [
+        "len(days) is 2.",
+        "Index 2 is outside the bounds of the list."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "List",
+      "types": "Accepts elements of different types and produces a list.",
+      "mutation": "Creates a new list.",
+      "applies": "Ordered data or nested rows.",
+      "nonexample": "Empty square brackets create a list of length zero.",
+      "keywords": [
+        "list",
+        "collection",
+        "nested list"
+      ]
+    },
+    {
+      "name": "Indexing and negative indexes",
+      "types": "A list and an integer index → the element at that position.",
+      "mutation": "Looking up an element leaves the list unchanged.",
+      "applies": "Index 0 starts from the left. Index -1 starts from the right.",
+      "nonexample": "[\"А\", \"Б\"][2] raises IndexError.",
+      "keywords": [
+        "position",
+        "first",
+        "last",
+        "index",
+        "negative indexing",
+        "get the last element"
+      ]
+    },
+    {
+      "name": "len()",
+      "types": "list → int.",
+      "mutation": "Leaves the input unchanged.",
+      "applies": "Count elements at the current level.",
+      "nonexample": "len on a list of lists counts the inner lists. It does not add up their lengths.",
+      "keywords": [
+        "how many",
+        "length",
+        "size"
+      ]
+    }
+  ],
+  "exercises": {
+    "L10-E01": {
+      "title": "Readings on the display",
+      "prompt": "Write the single output line.\n\nreadings = [40, 10, 15, 20]\nprint(readings[0], readings[-2], len(readings))",
+      "examples": [
+        "print separates its arguments with spaces."
+      ],
+      "hints": [
+        "Find the first element.",
+        "For the second index, count from the end.",
+        "len counts elements in the outer list.",
+        "The line begins with 40."
+      ],
+      "feedback": {
+        "pass": "The first element is 40, the second-to-last is 15, and the length is 4.",
+        "fail": "For -2, count two positions from the right edge."
+      },
+      "explanation": "40 is at index 0, 15 is at index -2, and the list has length 4."
+    },
+    "L10-E02": {
+      "title": "Venue and seat",
+      "prompt": "Given `hall = [[30, 31], [40, 41], [50, 51]]`, which expression returns 41?",
+      "examples": [
+        "41 is the second value in the second row."
+      ],
+      "hints": [
+        "Choose the row first.",
+        "The second row has index 1.",
+        "Start counting at zero again inside that row.",
+        "Look for hall[1][___]."
+      ],
+      "feedback": {
+        "pass": "The two indices lead to the number.",
+        "fail": "The first index picks a row. The second picks a position in that row."
+      },
+      "explanation": "hall[1] returns [40, 41], then [1] retrieves 41.",
+      "options": [
+        "hall[2][1]",
+        "hall[1][1]",
+        "hall[1][0]",
+        "hall[2]"
+      ]
+    },
+    "L10-E03": {
+      "title": "Second-to-last element",
+      "prompt": "Given `queue` with two or more entries, write one expression that returns the second-to-last value.",
+      "examples": [
+        "For [\"Міст\", \"Ринок\", \"Вокзал\"], expect \"Ринок\"."
+      ],
+      "hints": [
+        "Start counting from the end.",
+        "Move one position to the left of the last element.",
+        "The last element has index -1.",
+        "queue[___]"
+      ],
+      "feedback": {
+        "pass": "The expression reads the second-to-last position for every valid length.",
+        "fail": "Try your answer with two elements and again with four."
+      },
+      "explanation": "Index -2 is always one position to the left of the last element.",
+      "caseNames": [
+        "Stops",
+        "Two entries",
+        "Queue of four"
+      ]
+    },
+    "L10-E04": {
+      "title": "Fix the last-element lookup",
+      "prompt": "Given a nonempty `readings` list, fix the boundary error so that `last` holds the last element.",
+      "examples": [
+        "For [2, 4, 6], expect last = 6."
+      ],
+      "hints": [
+        "The length tells you how many elements there are.",
+        "With length 3, the last nonnegative index is 2.",
+        "Subtract one from len or use a negative index from the end.",
+        "last = readings[___]"
+      ],
+      "feedback": {
+        "pass": "The lookup also works for a one-element list.",
+        "fail": "Compare the final index and len for a list with one item."
+      },
+      "explanation": "Index -1 works for every nonempty list without calculating the length.",
+      "caseNames": [
+        "Three readings",
+        "One reading",
+        "Stations"
+      ]
+    },
+    "L10-E05": {
+      "title": "Nested lookup",
+      "prompt": "Given `grid` with at least two nonempty rows, write one expression for the last value in the second row.",
+      "examples": [
+        "For [[3], [5, 8, 9]], expect 9."
+      ],
+      "hints": [
+        "Split the lookup into two steps.",
+        "First choose the row by position.",
+        "For the second lookup, count from the end of that row.",
+        "grid[1][___]"
+      ],
+      "feedback": {
+        "pass": "Separate indices select the row and then its edge.",
+        "fail": "First check what grid[1] returns."
+      },
+      "explanation": "grid[1] returns the list for the second row. Then -1 acts within that list.",
+      "caseNames": [
+        "Rows of different lengths",
+        "Extra row"
+      ]
+    },
+    "L10-E06": {
+      "title": "First and last readings",
+      "prompt": "Write `first_last(data)`. For a nonempty list, return a new list with two elements: the first and the last. For an empty list, return []. If there is only one element, return it twice.",
+      "examples": [
+        "first_last([10, 20, 30]) → [10, 30]."
+      ],
+      "hints": [
+        "Handle the empty case first.",
+        "After the check, read both ends.",
+        "Use a list literal like [value, value] for the result.",
+        "def first_last(data):\n    if len(data) == 0:\n        return []\n    return [data[___], data[___]]"
+      ],
+      "feedback": {
+        "pass": "The function returns the requested elements and leaves the input list unchanged.",
+        "fail": "Handle [] before attempting any indexing."
+      },
+      "explanation": "The length check protects the lookups. For a one-element list, both indices refer to the same position.",
+      "caseNames": [
+        "Several numbers",
+        "One entry",
+        "Empty list",
+        "Names"
+      ]
+    },
+    "L10-E07": {
+      "title": "Sensor reading",
+      "prompt": "Write `reading_at(rows, row_pos, col_pos)` to return the reading from the given row and column. The checks provide valid indices, including negative ones.",
+      "examples": [
+        "reading_at([[14, 15], [20, 21, 22]], 1, -1) → 22."
+      ],
+      "hints": [
+        "Use the supplied positions.",
+        "The outer index selects the row list.",
+        "The inner index retrieves an element of the selected list.",
+        "def reading_at(rows, row_pos, col_pos):\n    return rows[___][___]"
+      ],
+      "feedback": {
+        "pass": "The lookup reads the requested column from the requested row.",
+        "fail": "Keep the indices in order. Choose the row first."
+      },
+      "explanation": "The first lookup returns a list, which supports the second lookup.",
+      "caseNames": [
+        "End of a long row",
+        "One element",
+        "Count from the end"
+      ]
+    },
+    "L10-E08": {
+      "title": "Bookshelf boundaries",
+      "prompt": "Write `shelf_label(shelves, number)`. Shelves are numbered from 1. Return the first book on the selected shelf, or `\"порожньо\"` if the shelf is empty. The supplied shelf number always exists.",
+      "examples": [
+        "shelf_label([[], [\"Атлас\", \"Гори\"]], 2) → \"Атлас\"."
+      ],
+      "hints": [
+        "The user counts from 1, while Python indices start at 0.",
+        "Turn the shelf number into a list index.",
+        "Check the length of the selected shelf before using [0].",
+        "shelf = shelves[number - ___]\nif len(shelf) == ___:\n    return \"порожньо\""
+      ],
+      "feedback": {
+        "pass": "The function handles one-based numbering and empty shelves.",
+        "fail": "First convert the number into an index, then check the selected shelf."
+      },
+      "explanation": "The first shelf has index 0. Its length tells you whether it contains a first book.",
+      "caseNames": [
+        "Second shelf",
+        "Empty first shelf",
+        "Third shelf"
+      ]
+    },
+    "L10-R01": {
+      "title": "Titles on the program",
+      "prompt": "Write `second_and_last(shows)`. If there are at least two shows, return a list containing the second and last shows. Otherwise return an empty list.",
+      "examples": [
+        "second_and_last([\"А\", \"Б\"]) → [\"Б\", \"Б\"]."
+      ],
+      "hints": [
+        "Check the minimum length.",
+        "Count from zero to find the second item.",
+        "Use -1 to read the last item.",
+        "if len(shows) < ___:\n    return []\nreturn [shows[___], shows[-1]]"
+      ],
+      "feedback": {
+        "pass": "The function reads both positions only when the list is long enough.",
+        "fail": "With two shows, the second and last positions coincide."
+      },
+      "explanation": "The len check guards access to the second element. After the check, both positions are guaranteed to exist.",
+      "caseNames": [
+        "Two shows",
+        "Four shows",
+        "One show",
+        "No shows"
+      ]
+    },
+    "L10-R02": {
+      "title": "Length of the final day’s list",
+      "prompt": "Write `closing_count(calendar)` for a nonempty list of days. Each day is a list of events. Return the number of events on the last day. That day can be empty.",
+      "examples": [
+        "closing_count([[\"сесія\"], []]) → 0."
+      ],
+      "hints": [
+        "Find the last day first.",
+        "You need the length of the event list inside that day.",
+        "Call len after indexing.",
+        "return len(calendar[___])"
+      ],
+      "feedback": {
+        "pass": "The function counts events on the final day.",
+        "fail": "len(calendar) counts days. Use the list of events instead."
+      },
+      "explanation": "Index -1 returns the inner list for the last day, then len counts its elements.",
+      "caseNames": [
+        "Quiet day",
+        "Two events",
+        "One day"
+      ]
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "title": "String methods and formatting",
+  "summary": "You split an input string into separate values, safely search for fragments, and build a text result in a specified format.",
+  "id": "L20",
+  "objectives": [
+    "Split text into parts, join them, or select based on boundaries.",
+    "Collect a signature from strings and numbers and handle the missing fragment.",
+    "Produce a report that formats the price, proportion, and total separately."
+  ],
+  "reviewed": [
+    "String immutability, conditions, list comprehensions, max(key=...) and print with sep."
+  ],
+  "notes": [
+    "text.split() and text.split(\" \") behave differently when there are several consecutive spaces.",
+    "The separator in join is placed before the dot. Elements must be strings.",
+    "Format after calculations. .1% takes a fraction between 0 and 1 for standard percentages from zero to one hundred."
+  ],
+  "skills": [
+    "Transform, select, and format text"
+  ],
+  "mentor": {
+    "purpose": "Input text often arrives in one line, but processing requires individual words or names. First, split the text, then convert necessary parts to the same case, and only after calculations build a readable signature.",
+    "syntax": "text.upper() and text.lower() return a string with the new case and leave the original string unchanged. text.index(part) returns the starting index of the first match. text.startswith(prefix) and text.endswith(suffix) check the beginning and end. text.split() splits on runs of whitespace and leaves out empty fields at the start and end. text.split(\",\") splits on commas and keeps empty fields. In \" / \".join(words), the separator calls the method and every item in words must be a string.",
+    "choice": "If only existence is needed, use part in text. For the first position after checking, call index. To check only boundaries, use startswith or endswith. Both print(a, b, sep=\" / \") and join insert a separator between values, but print immediately outputs, while join returns the text. To add a number to a label via +, convert it first using str.",
+    "trace": "In \"Ціна {:.2f}; частка {:.1%}; записів {:,}\".format(12.5, 0.125, 1200), three fields receive three arguments from left to right. .2f shows two digits after the decimal. .1% converts a fraction to a percentage and shows one digit after the decimal. A comma in {:,} separates thousands. Result: 'Price 12.50; portion 12.5%; records 1,200'.",
+    "repair": "\" / \".join([3, 7]) causes a TypeError. Convert numbers individually, for example, [str(number) for number in values]. Searching with text.index(\"не знайдено\") raises ValueError if the fragment is not present. Before calling max(words, key=len), check for the presence of words. key=len uses length for comparison and returns the actual word. In case of equal length, max returns the first word with the longest length."
+  },
+  "examples": [
+    {
+      "title": "Two ways of splitting",
+      "trace": [
+        "Without an argument, split groups whitespace.",
+        "An explicit comma between adjacent separators creates an empty field.",
+        "join inserts a separator between strings."
+      ]
+    },
+    {
+      "title": "Selection by start and end",
+      "trace": [
+        "lower returns a separate string.",
+        "Ends are checked independently.",
+        "index returns the position of the first dot."
+      ]
+    },
+    {
+      "title": "Price, share, and thousands",
+      "trace": [
+        "The order of arguments matches the order of fields.",
+        "Precision and percentages are part of formatting.",
+        "The second print separates its arguments with /."
+      ]
+    },
+    {
+      "title": "Error mixing types",
+      "trace": [
+        "The separator must be of type str.",
+        "One element is an int, so join raises a TypeError."
+      ]
+    },
+    {
+      "title": "No position exists",
+      "trace": [
+        "index looks for a colon.",
+        "No match occurs, so ValueError is raised."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "str.upper()",
+      "types": "str; returns a string.",
+      "mutation": "Returns a new value.",
+      "applies": "Text in uppercase",
+      "nonexample": "Calling without assignment does not overwrite the original string.",
+      "keywords": [
+        "Upper case",
+        "Capital letters"
+      ]
+    },
+    {
+      "name": "str.lower()",
+      "types": "str; returns a string.",
+      "mutation": "The original text is preserved.",
+      "applies": "Simple comparison in the same case",
+      "nonexample": "lower does not remove spaces.",
+      "keywords": [
+        "case",
+        "lowercase letters",
+        "Normalization"
+      ]
+    },
+    {
+      "name": "str.index()",
+      "types": "Two str; returns an int.",
+      "mutation": "Strings are preserved.",
+      "applies": "Position of the start of the first fragment",
+      "nonexample": "\"кн-17\".index(\":\") raises ValueError.",
+      "keywords": [
+        "position",
+        "Search",
+        "index"
+      ]
+    },
+    {
+      "name": "str.startswith()",
+      "types": "Two str; returns a boolean.",
+      "mutation": "The original text is preserved.",
+      "applies": "Check for whole string start",
+      "nonexample": "\"проєкт-акт\".startswith(\"акт\") returns False.",
+      "keywords": [
+        "Prefix",
+        "Starts with"
+      ]
+    },
+    {
+      "name": "str.endswith()",
+      "types": "Two str; returns a boolean.",
+      "mutation": "The original text is preserved.",
+      "applies": "Search for extension or suffix",
+      "nonexample": "\"план.txt.bak\".endswith(\".txt\") returns False.",
+      "keywords": [
+        "suffix",
+        "ends with",
+        "extension"
+      ]
+    },
+    {
+      "name": "str.split()",
+      "types": "str and optional non-empty delimiter; returns list[str].",
+      "mutation": "Creates a list.",
+      "applies": "Fields from one line",
+      "nonexample": "\"\", i.e. an empty string, cannot be passed as a delimiter.",
+      "keywords": [
+        "split",
+        "words",
+        "delimiter"
+      ]
+    },
+    {
+      "name": "str.join()",
+      "types": "Delimiter str and sequence str; returns str.",
+      "mutation": "Creates text, elements are preserved.",
+      "applies": "Storage of a single text with a delimiter",
+      "nonexample": "\" / \".join([1, 2]) gives TypeError.",
+      "keywords": [
+        "concatenate",
+        "join",
+        "delimiter"
+      ]
+    },
+    {
+      "name": "str() and concatenation",
+      "types": "Two str after conversion; returns str.",
+      "mutation": "Creates a new value.",
+      "applies": "Label with a number and text",
+      "nonexample": "\"Зал \" + 7 gives TypeError.",
+      "keywords": [
+        "concatenation",
+        "signature",
+        "conversion"
+      ]
+    },
+    {
+      "name": "str.format()",
+      "types": "String template with regular arguments; returns a string.",
+      "mutation": "Template and arguments are preserved.",
+      "applies": "Templates, decimal digits, and percentages",
+      "nonexample": "{:.1%} expects a fraction, so 12.5 becomes 1250.0%.",
+      "keywords": [
+        "format",
+        "precision",
+        "percentages",
+        "thousands"
+      ]
+    },
+    {
+      "name": "print with separator",
+      "types": "Arbitrary a and b, text sep; returns None.",
+      "mutation": "Writes to the console.",
+      "applies": "Separator between printed arguments",
+      "nonexample": "sep is not added after the last argument.",
+      "keywords": [
+        "sep",
+        "console",
+        "delimiter"
+      ]
+    }
+  ],
+  "exercises": {
+    "L20-E01": {
+      "title": "Case and delimiter handling",
+      "prompt": "Predict the single line of output.\n\nsource = \"ДоБА\"\nprint(source.lower(), source.upper(), source, sep=\"|\")",
+      "examples": [
+        "Include the | character between arguments."
+      ],
+      "hints": [
+        "The order of arguments matters.",
+        "lower and upper work with the original source.",
+        "No method modifies the source.",
+        "The first fragment is 'day'."
+      ],
+      "feedback": {
+        "pass": "The initial case of the third fragment is preserved.",
+        "fail": "Methods return values, which are then used as arguments by print."
+      },
+      "explanation": "Two transformations produce different results, and sep adds | only between them."
+    },
+    "L20-E02": {
+      "title": "Define the file format",
+      "prompt": "What condition checks if filename ends with \".txt\" regardless of case?",
+      "examples": [
+        "\"План.TXT\" should pass, while \"План.txt.bak\" should not."
+      ],
+      "hints": [
+        "There are two requirements: case and right boundary.",
+        "First, prepare a copy in lowercase.",
+        "Check for completion, not for appearance in any position.",
+        "A chain like lower().endswith(...) is needed."
+      ],
+      "feedback": {
+        "pass": "The condition accounts for the suffix and case.",
+        "fail": "Check both given names."
+      },
+      "explanation": "lower creates a normalized string, and endswith tests its right end.",
+      "options": [
+        "\".txt\" in filename.lower()",
+        "filename.lower().endswith(\".txt\")",
+        "filename.endswith(\".txt\")",
+        "filename.lower().startswith(\".txt\")"
+      ]
+    },
+    "L20-E03": {
+      "title": "Split the markers by comma",
+      "prompt": "Given raw. Write an expression for a list of fields, separated by commas. Preserve empty fields if commas are adjacent or at the end.",
+      "examples": [
+        "\"A,,B,\" → [\"A\", \"\", \"B\", \"\"]."
+      ],
+      "hints": [
+        "The result should be a list.",
+        "Indicate a comma as an explicit delimiter.",
+        "split with a specific delimiter preserves empty fields.",
+        "raw.___(\",\")"
+      ],
+      "feedback": {
+        "pass": "Empty fields and whitespaces within them are preserved.",
+        "fail": "With no argument, split() splits on runs of whitespace."
+      },
+      "explanation": "The method with an explicit comma defines fields between exact positions of this symbol.",
+      "caseNames": [
+        "Empty fields",
+        "There is a space",
+        "Empty text"
+      ]
+    },
+    "L20-E04": {
+      "title": "Fix the label with numbers",
+      "prompt": "Given counts as a list of integers. Fix the code so that label has the form 'Places: ', followed by all numbers separated by « / ». For [] it should remain 'Places: '.",
+      "examples": [
+        "[2, 7] → \"Місця: 2 / 7\"."
+      ],
+      "hints": [
+        "join combines only strings.",
+        "Prepare a list of string representations.",
+        "For each number, call str().",
+        "parts = [str(value) for value in ___]\nlabel = \"Місця: \" + \" / \".join(parts)"
+      ],
+      "feedback": {
+        "pass": "The delimiter goes between string values, and the label remains even for [].",
+        "fail": "Transform each element, not the entire list at once."
+      },
+      "explanation": "List comprehension prepares strings that join combines into one concatenation.",
+      "caseNames": [
+        "Two numbers",
+        "Empty list.",
+        "Negative and zero"
+      ]
+    },
+    "L20-E05": {
+      "title": "Filter names",
+      "prompt": "Write select_names(names, prefix). Return a new list of output names that start with prefix, case-insensitively. Preserve their order and original spelling.",
+      "examples": [
+        "select_names([\"Анна\", \"олег\", \"АНДРІЙ\"], \"ан\") → [\"Анна\", \"АНДРІЙ\"]."
+      ],
+      "hints": [
+        "Normalize both sides for comparison.",
+        "You need the exact start of the string.",
+        "Add the original name, not its lowercase version.",
+        "if name.lower().startswith(prefix.lower()):\n    matched.append(___)"
+      ],
+      "feedback": {
+        "pass": "The filter checks only the beginning and preserves original names.",
+        "fail": "Use startswith and add the original name."
+      },
+      "explanation": "lower creates comparison texts. The selected result contains original names.",
+      "caseNames": [
+        "Different cases",
+        "Match only inside",
+        "Empty condition",
+        "No names"
+      ]
+    },
+    "L20-E06": {
+      "title": "Prepare the pricing report",
+      "prompt": "Write receipt(price, rate, total) that returns the string 'Price X; discount Y; units Z'. Use str.format(). X should have two digits after the decimal point, Y shows the rate as a percentage with one digit after the decimal, Z separates thousands with commas.",
+      "examples": [
+        "receipt(12.5, 0.125, 1200) → \"Ціна 12.50; знижка 12.5%; одиниць 1,200\"."
+      ],
+      "hints": [
+        "Three template fields are needed.",
+        "The order of fields and the order of arguments match.",
+        "For price use .2f, for rate use .1%, for quantity use a comma for thousands.",
+        "\"Ціна {:.2f}; знижка ___; одиниць ___\".format(price, rate, total)"
+      ],
+      "feedback": {
+        "pass": "All three values must be properly formatted, even for zero or millions.",
+        "fail": "Pass rate as a fraction. The % specifier already multiplies it by one hundred."
+      },
+      "explanation": "Formatting is performed separately for each field using its specifier.",
+      "caseNames": [
+        "Floating point data",
+        "Zero",
+        "Large order"
+      ]
+    },
+    "L20-E07": {
+      "title": "Find a colon without exception",
+      "prompt": "Write colon_position(text). Return the index of the first colon, or -1 if there is none.",
+      "examples": [
+        "colon_position(\"код: а: б\") → 3."
+      ],
+      "hints": [
+        "Check for presence before index",
+        "The first match can have index 0",
+        "Return -1 only from the branch without match",
+        "if \":\" in text:\n    return text.___(\":\" )\nreturn -1"
+      ],
+      "feedback": {
+        "pass": "The first position is preserved, absence does not cause ValueError",
+        "fail": "Do not discard index 0 as a false result"
+      },
+      "explanation": "in checks for presence, then index safely returns the position",
+      "caseNames": [
+        "Two matches",
+        "Match at the beginning",
+        "There is none",
+        "Empty input"
+      ]
+    },
+    "L20-E08": {
+      "title": "Short message statistics",
+      "prompt": "Write stats(text). Split the text by whitespace using split(). Return the string 'Words: N; longest: WORD'. If there are no words, substitute WORD with '-'. In case of equal maximum length, choose the first word.",
+      "examples": [
+        "stats(\"  сад  поле  \") → \"Слів: 2; найдовше: поле\"."
+      ],
+      "hints": [
+        "First, prepare the list of words",
+        "Define the answer for an empty list",
+        "Use max with key=len to select by length",
+        "words = text.split()\nlongest = \"—\"\nif words:\n    longest = max(words, key=___)"
+      ],
+      "feedback": {
+        "pass": "Empty text and equal length have defined behavior",
+        "fail": "Compute max only when the list of words is non-empty"
+      },
+      "explanation": "split ignores whitespace, and max with key=len returns the actual word.",
+      "caseNames": [
+        "Repeated whitespace skips",
+        "Same length",
+        "No words"
+      ]
+    },
+    "L20-R01": {
+      "title": "Unify whitespaces in the title",
+      "prompt": "Write compact(title). Return the title words in uppercase, joined by a hyphen. For empty or whitespace-only title, return \"\".",
+      "examples": [
+        "compact(\"  старе\\tмісто  \") → \"СТАРЕ-МІСТО\"."
+      ],
+      "hints": [
+        "Remove extra whitespaces using split.",
+        "Need all words in uppercase.",
+        "Join the list using the string method \"-\".",
+        "return \"-\".join(title.upper().___())"
+      ],
+      "feedback": {
+        "pass": "A hyphen goes strictly between words, and an empty list gives an empty string.",
+        "fail": "Call split without arguments to handle tabs and line breaks."
+      },
+      "explanation": "The first method changes case, the second gives a list of words, the third joins those words.",
+      "caseNames": [
+        "Tab character",
+        "One fragment",
+        "Only line breaks"
+      ]
+    },
+    "L20-R02": {
+      "title": "A statistics strip",
+      "prompt": "Write status(done, total). total is a positive integer, done is a non-negative integer not greater than total. Return 'Completed X of Y (Z)', where X and Y are formatted with thousand separators, and Z is the percentage with one digit after the decimal point.",
+      "examples": [
+        "status(2500, 4000) → \"Виконано 2,500 з 4,000 (62.5%)\"."
+      ],
+      "hints": [
+        "Calculate the completion ratio.",
+        "Three substitutions are needed.",
+        "The first two fields group thousands, and the third displays the ratio as a percentage.",
+        "\"Виконано {:,} з {:,} ({:.1%})\".format(done, total, ___)"
+      ],
+      "feedback": {
+        "pass": "Numbers and the ratio are formatted independently.",
+        "fail": "Check that you pass the ratio done / total to the third field."
+      },
+      "explanation": "The first fields show absolute numbers, while the third displays the regular fraction in the required format.",
+      "caseNames": [
+        "Part completed",
+        "Completed",
+        "Not executed"
+      ]
+    }
+  },
+  "project": {
+    "title": "String parser",
+    "length": "lines 8–15",
+    "prompt": "Create a function that takes a string, splits it into words using split(), counts the words, and finds the longest word using max(words, key=len). Return a formatted summary. A word is considered a sequence between whitespace characters; do not modify punctuation during counting.",
+    "checks": [
+      "«  station  river  » gives three words and «station».",
+      "The input “home garden” gives two words and returns “garden” as the first word with the maximum length.",
+      "An empty or whitespace-only string returns zero words and a clear label instead of the longest word."
+    ]
+  }
+}
